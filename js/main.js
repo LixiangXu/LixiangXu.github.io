@@ -622,6 +622,7 @@
        Course Repo         -> https://github.com/owner/name/tree/main/psy210    (shown whenever "repo" is set;
                                                                                   the whole repo when there is no path)
        links.syllabus: "syllabus.pdf" -> https://owner.github.io/name/psy210/syllabus.pdf
+       Card logo           -> https://owner.github.io/name/psy210/logo.png      ("logo" overrides; "logo": false hides it)
      Relative values resolve inside the course folder; any link may instead be a full URL. */
   const TERM_ORDER = { winter: 0, spring: 1, summer: 2, fall: 3, autumn: 3 };
   const termKey = (t) => {
@@ -653,6 +654,7 @@
       labs: resolve(L.labs, tree && `${tree}labs`),
       repo: L.repo ? resolve(L.repo, path ? tree.replace(/\/$/, "") : repoRoot) : (path ? tree.replace(/\/$/, "") : repoRoot),
       syllabus: resolve(L.syllabus, site && `${site}syllabus.html`),
+      logo: c.logo === false ? "" : resolve(c.logo || true, site && `${site}logo.png`),
     };
   }
 
@@ -687,12 +689,19 @@
         return `
         <article class="card hoverable course-card filter-item" style="animation-delay:${Math.min(i, 8) * 45}ms">
           <div class="card-body">
-            <div class="course-top">
-              <span class="course-code">${esc(c.code)}</span>
-              <span class="course-badges">${c.level ? `<span class="badge plain level">${esc(c.level)}</span>` : ""}${badge(c.role)}</span>
+            <div class="course-head">
+              <div class="course-logo${links.logo ? "" : " fallback"}" aria-hidden="true">
+                ${links.logo ? `<img src="${esc(links.logo)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('fallback');this.remove()">` : ""}${icon(c.repo ? "cap" : "brain")}
+              </div>
+              <div class="course-head-text">
+                <div class="course-top">
+                  <span class="course-code">${esc(c.code)}</span>
+                  <span class="course-badges">${c.level ? `<span class="badge plain level">${esc(c.level)}</span>` : ""}${badge(c.role)}</span>
+                </div>
+                <h3>${esc(c.title)}</h3>
+                ${c.institution ? `<div class="institution">${esc(c.institution)}</div>` : ""}
+              </div>
             </div>
-            <h3>${esc(c.title)}</h3>
-            ${c.institution ? `<div class="institution">${esc(c.institution)}</div>` : ""}
             <div class="term-badges" aria-label="Terms taught">${c.terms.map((t) => `<span class="term-badge">${esc(t)}</span>`).join('<span class="term-sep" aria-hidden="true">•</span>')}</div>
             <p>${inlineMd(c.summary)}</p>
             <div class="tags">${(c.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>

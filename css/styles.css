@@ -517,11 +517,23 @@ button { font: inherit; color: inherit; }
 }
 .course-card .card-body { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 24px 26px 26px; }
 .course-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.course-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; align-items: center; }
+.course-head-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.course-logo {
+  position: relative; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  filter: drop-shadow(0 6px 12px rgba(20, 26, 46, .18));
+  transition: transform .6s var(--ease);
+}
+.course-logo img { width: 100%; height: 100%; object-fit: contain; }
+.course-logo svg { display: none; width: 34px; height: 34px; color: var(--teal); }
+.course-logo.fallback { background: radial-gradient(circle at 30% 30%, var(--surface), var(--surface-2)); border: 1px solid var(--line-strong); filter: none; }
+.course-logo.fallback svg { display: block; }
+.course-card:hover .course-logo { transform: rotate(-8deg) scale(1.04); }
 .course-code { font-family: var(--font-mono); font-size: .82rem; font-weight: 600; color: var(--teal); letter-spacing: .04em; }
 .course-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .badge.level { color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); }
 .course-card h3 { margin: 0; font-size: 1.4rem; }
-.course-card .institution { font-size: .88rem; color: var(--ink-2); font-weight: 500; margin-top: -6px; }
+.course-card .institution { font-size: .88rem; color: var(--ink-2); font-weight: 500; margin-top: -4px; }
 .term-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .term-badge {
   font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-ink);
@@ -545,7 +557,7 @@ button { font: inherit; color: inherit; }
 .course-btn.primary { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-sm); }
 .course-btn.primary:hover { color: var(--bg); background: var(--ink); box-shadow: var(--shadow-md); }
 .course-btn.primary .ext { opacity: .7; }
-@media (max-width: 400px) { .course-actions { grid-template-columns: 1fr; } }
+@media (max-width: 400px) { .course-actions { grid-template-columns: 1fr; } .course-head { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; } .course-logo { width: 64px; height: 64px; } }
 
 /* ---------- 13. Publications ---------- */
 .pub-year { display: grid; grid-template-columns: 110px 1fr; gap: 24px; margin-bottom: 40px; }
