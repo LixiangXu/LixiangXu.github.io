@@ -661,11 +661,15 @@
   async function renderCourses() {
     const grid = $("#courses-list");
     try {
-      const courses = (await loadJSON("data/courses.json")).map((c) => ({
+      const all = (await loadJSON("data/courses.json")).map((c) => ({
         ...c,
         terms: (c.terms || []).slice().sort((a, b) => termKey(a) - termKey(b)),
       }));
-      courses.sort((a, b) => Math.max(0, ...b.terms.map(termKey)) - Math.max(0, ...a.terms.map(termKey)));
+      all.sort((a, b) => Math.max(0, ...b.terms.map(termKey)) - Math.max(0, ...a.terms.map(termKey)));
+      // Mentorships are listed as plain bullets below the course cards, not as cards.
+      const isMentor = (c) => /mentor/i.test(c.role || "");
+      const courses = all.filter((c) => !isMentor(c));
+      renderMentoring(all.filter(isMentor));
       const state = { q: "", year: "", level: "", tag: "" };
 
       const yearSel = $("#year-filter");
@@ -722,6 +726,17 @@
       };
       draw();
     } catch (err) { showError(grid, err); }
+  }
+
+  function renderMentoring(items) {
+    const wrap = $("#mentoring");
+    if (!wrap || !items.length) return;
+    const span = (t) => (t.length > 1 ? `${t[0]} – ${t[t.length - 1]}` : t[0] || "");
+    $("#mentor-list").innerHTML = items.map((m) => `
+      <li><strong>${esc(m.title)}</strong>
+        <span class="mentor-meta">${[m.institution, span(m.terms)].filter(Boolean).map(esc).join(" · ")}</span>
+        <span class="mentor-what">${inlineMd(m.summary || "")}</span></li>`).join("");
+    wrap.hidden = false;
   }
 
   /* ==================================================================

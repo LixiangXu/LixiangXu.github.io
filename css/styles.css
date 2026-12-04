@@ -557,6 +557,14 @@ button { font: inherit; color: inherit; }
 .course-btn.primary { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-sm); }
 .course-btn.primary:hover { color: var(--bg); background: var(--ink); box-shadow: var(--shadow-md); }
 .course-btn.primary .ext { opacity: .7; }
+.mentoring { margin-top: 56px; }
+.mentoring h2 { font-size: 1.6rem; margin: 0 0 14px; }
+.mentor-list { margin: 0; padding-left: 1.2em; max-width: 820px; }
+.mentor-list li { margin-bottom: 14px; color: var(--ink-2); }
+.mentor-list li::marker { color: var(--accent); }
+.mentor-list strong { color: var(--ink); font-weight: 600; }
+.mentor-meta { color: var(--muted); font-size: .88rem; margin-left: 6px; }
+.mentor-what { display: block; font-size: .95rem; }
 @media (max-width: 400px) { .course-actions { grid-template-columns: 1fr; } .course-head { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; } .course-logo { width: 64px; height: 64px; } }
 
 /* ---------- 13. Publications ---------- */
