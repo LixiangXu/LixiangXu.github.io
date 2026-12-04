@@ -1,0 +1,98 @@
+[
+  {
+    "title": "The reward value of social and non-social engagement",
+    "status": "Ongoing",
+    "thumbnail": "assets/projects/social-reward-rl.svg",
+    "summary": "How do people value both social and non-social engagement? This project, started in July 2026, uses computational reinforcement-learning models of people's choices in an online learning task to estimate the reward value of each kind of engagement. The online study is ongoing.",
+    "tags": [
+      "Reinforcement learning",
+      "Computational modeling",
+      "Social reward",
+      "Online experiments",
+      "Emotion"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Neural codes for abstract and sensory threat imminence",
+    "status": "Ongoing",
+    "thumbnail": "assets/projects/threat-imminence.svg",
+    "summary": "How does the brain represent a threat that is close in *time or probability* compared with one that is physically close? Combines online predation games with fMRI to track how decision circuits switch between reward-seeking and risk aversion.",
+    "tags": [
+      "fMRI",
+      "Decision-making",
+      "Threat",
+      "Computational modeling"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Online predation games for threat decision-making",
+    "status": "Completed",
+    "thumbnail": "assets/projects/predation-game.svg",
+    "summary": "Browser-based predation games with varying threat conditions, used to collect behavioral decisions from hundreds of online participants. The Unity version was built with Caltech SURF student Noah Okada.",
+    "tags": [
+      "Behavioral experiments",
+      "Unity",
+      "Online data collection",
+      "Threat"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Salience of distractors during natural language perception",
+    "status": "Ongoing",
+    "thumbnail": "assets/projects/distractor-saliency.svg",
+    "summary": "Narrative stories overlaid with natural sounds, used to measure which distractors capture attention. Thousands of behavioral sessions on Gorilla and Prolific feed regression models that guide follow-up fMRI and EEG experiments.",
+    "tags": [
+      "Language",
+      "Attention",
+      "EEG",
+      "fMRI",
+      "Regression"
+    ],
+    "links": {}
+  },
+  {
+    "title": "A natural language fMRI dataset",
+    "status": "Open Source",
+    "thumbnail": "assets/projects/language-dataset.svg",
+    "summary": "A large public fMRI dataset of participants listening to hours of natural spoken stories, designed for training and benchmarking voxelwise encoding models.",
+    "tags": [
+      "Open data",
+      "Naturalistic fMRI",
+      "Encoding models",
+      "Language"
+    ],
+    "links": {
+      "paper": "https://doi.org/10.1038/s41597-023-02437-z",
+      "data": "https://openneuro.org/datasets/ds003020"
+    }
+  },
+  {
+    "title": "Sparse experimental design for encoding models",
+    "status": "Ongoing",
+    "thumbnail": "assets/projects/sparse-design.svg",
+    "summary": "Uses the shared response model to pool information across subjects, so good language encoding models can be trained even when each person is scanned on only a small set of stimuli.",
+    "tags": [
+      "Encoding models",
+      "Shared response model",
+      "Experiment design",
+      "Machine learning"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Geometry of the cortical surface",
+    "status": "Completed",
+    "thumbnail": "assets/projects/cortical-geometry.svg",
+    "summary": "Heat-kernel methods for measuring interior distances inside complex 3D shapes such as the human cortex, and a better biharmonic approximation that samples landmarks at saddle points.",
+    "tags": [
+      "Computational geometry",
+      "Cortex",
+      "Heat kernel",
+      "Python"
+    ],
+    "links": {}
+  }
+]

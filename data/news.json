@@ -1,0 +1,63 @@
+[
+  {
+    "date": "2026-12",
+    "category": "Project",
+    "text": "Our online study is now running! It uses **computational reinforcement-learning models** to estimate how people value both social and non-social engagement."
+  },
+  {
+    "date": "2026-12",
+    "category": "Website",
+    "text": "Redesigned this website: projects, publications, teaching and blog posts are now generated from simple data files."
+  },
+  {
+    "date": "2026-07",
+    "category": "Project",
+    "text": "Started a new project at Wake Forest on how people value social and non-social engagement, using **computational reinforcement-learning models**."
+  },
+  {
+    "date": "2026-07",
+    "category": "Position",
+    "text": "Joined the **Department of Psychology at Wake Forest University** as a Teacher-Scholar Postdoctoral Fellow, working with Prof. Christian Waugh."
+  },
+  {
+    "date": "2025-12",
+    "category": "Position",
+    "text": "Finished my postdoc in Dean Mobbs' Fear Lab at Caltech."
+  },
+  {
+    "date": "2023-12",
+    "category": "Teaching",
+    "text": "Workshop: **fMRI preprocessing with fMRIPrep and HPC**."
+  },
+  {
+    "date": "2023-08",
+    "category": "Publication",
+    "text": "*A natural language fMRI dataset for voxelwise encoding models* is out in **Scientific Data**. The full dataset is openly available.",
+    "link": "https://doi.org/10.1038/s41597-023-02437-z"
+  },
+  {
+    "date": "2023-04",
+    "category": "Talk",
+    "text": "Talk at the **Caltech SDN symposium**: *Threat proximity, probability and safety distance.*"
+  },
+  {
+    "date": "2022-11",
+    "category": "Talk",
+    "text": "Presented *Brain representations of distracting sounds during continuous story listening* at **SfN 2022**."
+  },
+  {
+    "date": "2022-07",
+    "category": "Position",
+    "text": "Started as a postdoc in Dean Mobbs' **Fear Lab at Caltech**. Also mentoring a SURF student who is building a Unity predation game for online threat experiments."
+  },
+  {
+    "date": "2022-06",
+    "category": "Milestone",
+    "text": "Completed my **Ph.D. in Physics** at UT Austin, advised by Alex Huth."
+  },
+  {
+    "date": "2019-10",
+    "category": "Talk",
+    "text": "Presented at **SfN 2019** on sparse experimental design for encoding models."
+  }
+]

@@ -1,0 +1,247 @@
+[
+  {
+    "title": "Overlapping and distinct neural codes for abstract and sensory imminence",
+    "authors": [
+      "Lixiang Xu",
+      "Noah Okada",
+      "Molina Zhang",
+      "Dean Mobbs"
+    ],
+    "venue": "In preparation",
+    "year": "In Preparation",
+    "type": "Manuscript",
+    "keywords": [
+      "threat",
+      "imminence",
+      "fMRI",
+      "decision-making"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Saliency of distractors during natural language perception",
+    "authors": [
+      "Lixiang Xu",
+      "Liberty Hamilton",
+      "Alexander G. Huth"
+    ],
+    "venue": "In preparation",
+    "year": "In Preparation",
+    "type": "Manuscript",
+    "keywords": [
+      "language",
+      "attention",
+      "distractors",
+      "EEG",
+      "fMRI"
+    ],
+    "links": {}
+  },
+  {
+    "title": "Sparse experimental design for brain data",
+    "authors": [
+      "Lixiang Xu",
+      "Amanda I. LeBel",
+      "Alexander G. Huth"
+    ],
+    "venue": "In preparation",
+    "year": "In Preparation",
+    "type": "Manuscript",
+    "keywords": [
+      "encoding models",
+      "shared response model",
+      "experiment design"
+    ],
+    "links": {}
+  },
+  {
+    "title": "A natural language fMRI dataset for voxelwise encoding models",
+    "authors": [
+      "Amanda LeBel",
+      "Lauren Wagner",
+      "Shailee Jain",
+      "Aneesh Adhikari-Desai",
+      "Bhavin Gupta",
+      "Allyson Morgenthal",
+      "Jerry Tang",
+      "Lixiang Xu",
+      "Alexander G. Huth"
+    ],
+    "venue": "Scientific Data",
+    "volume": "10",
+    "pages": "555",
+    "year": 2023,
+    "month": 8,
+    "type": "Journal",
+    "keywords": [
+      "dataset",
+      "fMRI",
+      "language",
+      "encoding models",
+      "open data"
+    ],
+    "links": {
+      "doi": "10.1038/s41597-023-02437-z",
+      "preprint": "https://doi.org/10.1101/2022.09.22.509104",
+      "data": "https://openneuro.org/datasets/ds003020"
+    },
+    "bibtex": "@article{lebel2023natural,\n  title   = {A natural language fMRI dataset for voxelwise encoding models},\n  author  = {LeBel, Amanda and Wagner, Lauren and Jain, Shailee and Adhikari-Desai, Aneesh and Gupta, Bhavin and Morgenthal, Allyson and Tang, Jerry and Xu, Lixiang and Huth, Alexander G.},\n  journal = {Scientific Data},\n  volume  = {10},\n  number  = {1},\n  pages   = {555},\n  year    = {2023},\n  doi     = {10.1038/s41597-023-02437-z}\n}"
+  },
+  {
+    "title": "Neutral and charged inter-valley biexcitons in monolayer MoSe2",
+    "authors": [
+      "K. Hao",
+      "J. F. Specht",
+      "P. Nagler",
+      "L. Xu",
+      "K. Tran",
+      "A. Singh",
+      "C. K. Dass",
+      "C. Schüller",
+      "T. Korn",
+      "M. Richter",
+      "A. Knorr",
+      "X. Li",
+      "G. Moody"
+    ],
+    "venue": "Nature Communications",
+    "volume": "8",
+    "pages": "15552",
+    "year": 2017,
+    "month": 6,
+    "type": "Journal",
+    "keywords": [
+      "physics",
+      "excitons",
+      "2D materials",
+      "spectroscopy"
+    ],
+    "links": {
+      "doi": "10.1038/ncomms15552"
+    },
+    "bibtex": "@article{hao2017neutral,\n  title   = {Neutral and charged inter-valley biexcitons in monolayer MoSe2},\n  author  = {Hao, K. and Specht, J. F. and Nagler, P. and Xu, L. and Tran, K. and Singh, A. and Dass, C. K. and Sch{\\\"u}ller, C. and Korn, T. and Richter, M. and Knorr, A. and Li, X. and Moody, G.},\n  journal = {Nature Communications},\n  volume  = {8},\n  pages   = {15552},\n  year    = {2017},\n  doi     = {10.1038/ncomms15552}\n}"
+  },
+  {
+    "title": "Trion valley coherence in monolayer semiconductors",
+    "authors": [
+      "K. Hao",
+      "L. Xu",
+      "F. Wu",
+      "P. Nagler",
+      "K. Tran",
+      "X. Ma",
+      "C. Schüller",
+      "T. Korn",
+      "A. H. MacDonald",
+      "G. Moody",
+      "X. Li"
+    ],
+    "venue": "2D Materials",
+    "volume": "4(2)",
+    "pages": "025105",
+    "year": 2017,
+    "month": 5,
+    "type": "Journal",
+    "keywords": [
+      "physics",
+      "trions",
+      "valley coherence",
+      "2D materials"
+    ],
+    "links": {
+      "doi": "10.1088/2053-1583/aa70f9"
+    },
+    "bibtex": "@article{hao2017trion,\n  title   = {Trion valley coherence in monolayer semiconductors},\n  author  = {Hao, K. and Xu, L. and Wu, F. and Nagler, P. and Tran, K. and Ma, X. and Sch{\\\"u}ller, C. and Korn, T. and MacDonald, A. H. and Moody, G. and Li, X.},\n  journal = {2D Materials},\n  volume  = {4},\n  number  = {2},\n  pages   = {025105},\n  year    = {2017},\n  doi     = {10.1088/2053-1583/aa70f9}\n}"
+  },
+  {
+    "title": "Coherent and incoherent coupling dynamics between neutral and charged excitons in monolayer MoSe2",
+    "authors": [
+      "K. Hao",
+      "L. Xu",
+      "P. Nagler",
+      "A. Singh",
+      "K. Tran",
+      "C. K. Dass",
+      "C. Schüller",
+      "T. Korn",
+      "X. Li",
+      "G. Moody"
+    ],
+    "venue": "Nano Letters",
+    "volume": "16(8)",
+    "pages": "5109–5113",
+    "year": 2016,
+    "month": 7,
+    "type": "Journal",
+    "keywords": [
+      "physics",
+      "excitons",
+      "trions",
+      "coherent spectroscopy"
+    ],
+    "links": {
+      "doi": "10.1021/acs.nanolett.6b02041"
+    },
+    "bibtex": "@article{hao2016coherent,\n  title   = {Coherent and Incoherent Coupling Dynamics between Neutral and Charged Excitons in Monolayer MoSe2},\n  author  = {Hao, K. and Xu, L. and Nagler, P. and Singh, A. and Tran, K. and Dass, C. K. and Sch{\\\"u}ller, C. and Korn, T. and Li, X. and Moody, G.},\n  journal = {Nano Letters},\n  volume  = {16},\n  number  = {8},\n  pages   = {5109--5113},\n  year    = {2016},\n  doi     = {10.1021/acs.nanolett.6b02041}\n}"
+  },
+  {
+    "title": "Direct measurement of exciton valley coherence in monolayer WSe2",
+    "authors": [
+      "K. Hao",
+      "G. Moody",
+      "F. Wu",
+      "C. K. Dass",
+      "L. Xu",
+      "C. H. Chen",
+      "M. Y. Li",
+      "A. H. MacDonald",
+      "X. Li"
+    ],
+    "venue": "Nature Physics",
+    "volume": "12",
+    "pages": "677–682",
+    "year": 2016,
+    "month": 2,
+    "type": "Journal",
+    "keywords": [
+      "physics",
+      "valley coherence",
+      "excitons",
+      "2D materials"
+    ],
+    "links": {
+      "doi": "10.1038/nphys3674"
+    },
+    "bibtex": "@article{hao2016direct,\n  title   = {Direct measurement of exciton valley coherence in monolayer WSe2},\n  author  = {Hao, K. and Moody, G. and Wu, F. and Dass, C. K. and Xu, L. and Chen, C. H. and Li, M. Y. and MacDonald, A. H. and Li, X.},\n  journal = {Nature Physics},\n  volume  = {12},\n  pages   = {677--682},\n  year    = {2016},\n  doi     = {10.1038/nphys3674}\n}"
+  },
+  {
+    "title": "Coherent quantum dynamics of excitons in monolayer transition metal dichalcogenides",
+    "authors": [
+      "G. Moody",
+      "K. Hao",
+      "C. K. Dass",
+      "A. Singh",
+      "L. Xu",
+      "K. Tran",
+      "C. H. Chen",
+      "M. Y. Li",
+      "L. J. Li",
+      "G. Clark",
+      "G. Berghäuser",
+      "E. Malic",
+      "A. Knorr",
+      "X. Xu",
+      "X. Li"
+    ],
+    "venue": "Proceedings of SPIE (International Society for Optics and Photonics)",
+    "year": 2016,
+    "type": "Conference",
+    "keywords": [
+      "physics",
+      "excitons",
+      "coherent dynamics",
+      "TMDs"
+    ],
+    "links": {}
+  }
+]

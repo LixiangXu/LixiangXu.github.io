@@ -1,0 +1,215 @@
+{
+  "name": "Lixiang Xu",
+  "initials": "LX",
+  "logo": {
+    "light": "assets/logo-light.png",
+    "dark": "assets/logo-dark.png"
+  },
+  "title": "Teacher-Scholar Postdoctoral Fellow",
+  "affiliation": "Wake Forest University · Department of Psychology",
+  "location": "Winston-Salem, NC",
+  "portrait": "assets/profile.jpg",
+  "authorNames": [
+    "Lixiang Xu",
+    "L. Xu",
+    "Xu, L.",
+    "Xu, Lixiang"
+  ],
+  "bio": [
+    "I'm a computational neuroscientist and a **Teacher-Scholar Postdoctoral Fellow** in the Department of Psychology at Wake Forest University, working with Prof. Christian Waugh. I combine behavioral experiments, fMRI, EEG and machine learning to study how the human brain handles emotion, threat and natural language.",
+    "Before Wake Forest, I was a postdoc in Dean Mobbs' Fear Lab at Caltech, studying decision-making under threat. I earned my Ph.D. in Physics at UT Austin. I started in the ultrafast optics of 2D materials, then moved to neuroscience in 2018 to build language encoding models with Alex Huth."
+  ],
+  "links": {
+    "scholar": "",
+    "github": "https://github.com/LixiangXu",
+    "osf": "",
+    "orcid": "",
+    "x": "",
+    "linkedin": "",
+    "email": "xul@wfu.edu"
+  },
+  "journey": [
+    {
+      "stage": "Current",
+      "title": "Teacher-Scholar Postdoctoral Fellow",
+      "institution": "Wake Forest University",
+      "lab": "Department of Psychology",
+      "advisor": "Prof. Christian Waugh",
+      "dates": "Jul 2026 – present",
+      "icon": "star",
+      "current": true,
+      "highlights": [
+        "Research on emotion and affective processing using behavioral, fMRI and EEG methods.",
+        "Teaching in the Department of Psychology as part of the Teacher-Scholar program."
+      ]
+    },
+    {
+      "stage": "Postdoc",
+      "title": "Postdoctoral Scholar, Computational Imaging",
+      "institution": "California Institute of Technology",
+      "lab": "Fear Lab",
+      "advisor": "Prof. Dean Mobbs",
+      "dates": "Jul 2022 – Dec 2025",
+      "icon": "brain",
+      "highlights": [
+        "Designed online predation games with varying threat conditions and collected behavioral data from hundreds of participants.",
+        "Ran MRI studies of how decision circuits switch between reward-seeking and risk-averse modes.",
+        "Mentored a Caltech SURF student building a Unity predation game for online threat experiments.",
+        "Presented work on threat proximity, probability and safety distance at the Caltech SDN symposium (2023)."
+      ]
+    },
+    {
+      "stage": "Ph.D.",
+      "title": "Ph.D. in Physics",
+      "institution": "University of Texas at Austin",
+      "lab": "Huth Lab",
+      "advisor": "Prof. Alexander G. Huth",
+      "dates": "Sep 2014 – Jun 2022",
+      "icon": "cap",
+      "highlights": [
+        "2018–2022, Huth Lab: language encoding models, a sparse experimental design using the shared response model, and the salience of distractors in fMRI and EEG.",
+        "Co-author of a public natural-language fMRI dataset for voxelwise encoding models (*Scientific Data*, 2023).",
+        "Developed heat-kernel interior distances on the human cortex and an improved biharmonic approximation using saddle-point landmarks.",
+        "2014–2017, Prof. Elaine Li's group: ultrafast quantum dynamics of excitons in monolayer WSe₂ and MoSe₂, with papers in *Nature Physics*, *Nature Communications* and *Nano Letters*."
+      ]
+    },
+    {
+      "stage": "Undergraduate",
+      "title": "B.S. in Physics",
+      "institution": "University of Science and Technology of China",
+      "lab": "Hefei National Laboratory for Physical Science at the Microscale",
+      "advisor": "Prof. Zhensheng Yuan",
+      "dates": "Sep 2010 – May 2014",
+      "icon": "atom",
+      "highlights": [
+        "Built optical lattices to trap ultracold atoms and simulate Bose–Einstein condensates; studied atomic-clock applications in ultracold experiments.",
+        "Summer 2013: photoluminescence spectroscopy of semiconductor materials with Prof. Chih-Kang (Ken) Shih at UT Austin.",
+        "National Outstanding Undergraduate (2014), National Scholarship (2013), and Second Prize in the Chinese Mathematical Society's college mathematics competition (2012)."
+      ]
+    }
+  ],
+  "venn": {
+    "sets": [
+      {
+        "id": "brain",
+        "label": "Human Brain",
+        "color": "teal"
+      },
+      {
+        "id": "lm",
+        "label": "Language Models",
+        "color": "violet"
+      },
+      {
+        "id": "emotion",
+        "label": "Emotion",
+        "color": "terra"
+      }
+    ],
+    "items": [
+      {
+        "label": "fMRI & EEG",
+        "sets": [
+          "brain"
+        ],
+        "description": "Measuring brain activity with functional MRI and EEG, from preprocessing pipelines to analysis on high-performance clusters."
+      },
+      {
+        "label": "Cortical geometry",
+        "sets": [
+          "brain"
+        ],
+        "description": "Heat-kernel interior distances and biharmonic approximations on the cortical surface."
+      },
+      {
+        "label": "NLP features",
+        "sets": [
+          "lm"
+        ],
+        "description": "Word embeddings and language-model representations as quantitative descriptions of natural language."
+      },
+      {
+        "label": "Machine learning",
+        "sets": [
+          "lm"
+        ],
+        "description": "Regularized regression, deep learning (PyTorch, TensorFlow) and statistical modeling."
+      },
+      {
+        "label": "Social reward",
+        "sets": [
+          "emotion"
+        ],
+        "description": "How people value social and non-social engagement, estimated with reinforcement-learning models of choice."
+      },
+      {
+        "label": "Affective disorders",
+        "sets": [
+          "emotion"
+        ],
+        "description": "How emotion and emotion regulation go awry in anxiety and related disorders."
+      },
+      {
+        "label": "Encoding models",
+        "sets": [
+          "brain",
+          "lm"
+        ],
+        "description": "Voxelwise encoding models that use language-model features to predict brain responses to natural stories."
+      },
+      {
+        "label": "Naturalistic listening",
+        "sets": [
+          "brain",
+          "lm"
+        ],
+        "description": "Naturalistic story-listening experiments, the salience of distractors, and sparse experimental designs using the shared response model."
+      },
+      {
+        "label": "Threat & fear",
+        "sets": [
+          "brain",
+          "emotion"
+        ],
+        "description": "Neural codes for abstract and sensory threat imminence (Fear Lab, Caltech)."
+      },
+      {
+        "label": "Decision-making",
+        "sets": [
+          "brain",
+          "emotion"
+        ],
+        "description": "How decision circuits switch between reward-seeking and risk aversion as danger approaches."
+      },
+      {
+        "label": "Emotion in language",
+        "sets": [
+          "lm",
+          "emotion"
+        ],
+        "description": "Using language models to measure emotional content in speech and text."
+      },
+      {
+        "label": "Emotion regulation",
+        "sets": [
+          "lm",
+          "emotion"
+        ],
+        "description": "How people regulate emotion through language, for example by reappraising a situation or putting feelings into words, and how language models can measure these strategies."
+      },
+      {
+        "label": "Computational modeling",
+        "sets": [
+          "brain",
+          "lm",
+          "emotion"
+        ],
+        "description": "The common thread: reinforcement-learning, encoding and machine-learning models that turn behavior, brain data and language into testable quantities."
+      }
+    ],
+    "overview": {
+      "title": "Where brain, language and emotion meet",
+      "text": "I build computational models to understand how the human brain processes emotion and language, from fear and decisions under threat to emotion regulation and natural story listening. Language models serve both as tools for measuring meaning and as models to compare against the brain."
+    }
+  }
+}

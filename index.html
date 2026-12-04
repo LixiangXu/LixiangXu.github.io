@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lixiang Xu · Computational Neuroscience</title>
+  <meta name="description" content="Lixiang Xu — computational neuroscientist studying emotion, threat and language with fMRI, EEG and machine learning.">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1020" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Lixiang Xu · Computational Neuroscience">
+  <meta property="og:description" content="Lixiang Xu — computational neuroscientist studying emotion, threat and language with fMRI, EEG and machine learning.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid" id="hero" aria-live="polite">
+        <div class="skeleton" style="aspect-ratio:1;border-radius:50%"></div>
+        <div><div class="skeleton"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="interests">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Research</div><h2>Research interests</h2></div>
+          <p>My work brings together the human brain, language models and emotion. Many of the questions I care most about sit where they overlap.</p>
+        </div>
+        <div class="venn" id="interests-venn"></div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Path</div><h2>Academic journey</h2></div>
+          <p>From quantum optics to cognitive neuroscience. Click a stage for details.</p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Updates</div><h2>Latest news</h2></div>
+          <div class="news-filter chips" id="news-filter" aria-label="Filter news by category"></div>
+        </div>
+        <div class="news-layout" id="news-list" aria-live="polite"><div class="skeleton"></div></div>
+        <div class="load-more" id="news-more" hidden><button type="button" class="btn btn-ghost">Show more news</button></div>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

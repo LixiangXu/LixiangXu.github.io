@@ -1,0 +1,78 @@
+{
+  "pdf": "assets/CV_Lixiang_2026.pdf",
+  "updated": "2026-04-17",
+  "sections": [
+    {
+      "title": "Appointments",
+      "entries": [
+        { "when": "Jul 2026 – present", "title": "Teacher-Scholar Postdoctoral Fellow", "where": "Department of Psychology, **Wake Forest University**, Winston-Salem, NC", "detail": "PI: Prof. Christian Waugh" },
+        { "when": "Jul 2022 – Dec 2025", "title": "Postdoctoral Scholar Research Associate in Computational Imaging", "where": "**California Institute of Technology**, Pasadena, CA", "detail": "PI: Prof. Dean Mobbs" }
+      ]
+    },
+    {
+      "title": "Education",
+      "entries": [
+        { "when": "Sep 2014 – Jun 2022", "title": "Ph.D. in Physics", "where": "**University of Texas at Austin**, Austin, TX", "detail": "Advisor: Prof. Alexander G. Huth" },
+        { "when": "Sep 2010 – May 2014", "title": "B.S. in Physics", "where": "**University of Science and Technology of China**, Hefei, Anhui, China", "detail": "Advisor: Prof. Zhensheng Yuan" }
+      ]
+    },
+    {
+      "title": "Research Experience",
+      "entries": [
+        { "when": "Jul 2022 – Dec 2025", "title": "Fear Lab", "where": "Caltech · PI: Dean Mobbs", "detail": "Human behavior and neural responses during decision-making under threat. Designed predation games with varying threat conditions, collected behavioral data online, and used MRI to show how decision circuits switch between reward-seeking and risk-averse functions." },
+        { "when": "Jan 2018 – Jun 2022", "title": "Huth Lab", "where": "UT Austin · Advisor: Alexander G. Huth", "detail": "Salience of distractors in natural language perception (fMRI, EEG, large-scale online behavior); shared response models and sparse experimental design for language encoding models; heat-kernel interior distances on the cortex; improved biharmonic approximation using saddle-point landmarks." },
+        { "when": "Sep 2014 – Jun 2017", "title": "Light Matter Interactions at the Nano Scale", "where": "UT Austin · Adviser: Xiaoqin (Elaine) Li", "detail": "Quantum light–matter interactions in atomically thin materials such as WSe₂ and MoSe₂." },
+        { "when": "Jun 2013 – Sep 2013", "title": "Nanoelectronic Materials Research Group", "where": "UT Austin · Adviser: Chih-Kang (Ken) Shih", "detail": "Measured excitation states of semiconductor materials with photoluminescence spectroscopy." },
+        { "when": "Jan 2012 – Apr 2014", "title": "Hefei National Laboratory for Physical Science at the Microscale", "where": "USTC · Adviser: Zhensheng Yuan", "detail": "Optical lattices for trapping ultracold atoms and simulating Bose–Einstein condensates; atomic-clock applications in ultracold experiments; simulations of light diffraction through ultra-small slits." }
+      ]
+    },
+    {
+      "title": "Publications",
+      "source": "publications"
+    },
+    {
+      "title": "Conference Presentations",
+      "entries": [
+        { "when": "Apr 2023", "title": "Threat proximity, probability and safety distance", "where": "Caltech SDN Symposium" },
+        { "when": "Nov 2022", "title": "Brain representations of distracting sounds during continuous story listening", "where": "Society for Neuroscience" },
+        { "when": "Oct 2019", "title": "Sparse experimental design for encoding models", "where": "Society for Neuroscience" },
+        { "when": "Mar 2017", "title": "Neutral and charged inter-valley biexcitons in monolayer transition metal dichalcogenides", "where": "American Physical Society" }
+      ]
+    },
+    {
+      "title": "Teaching, Workshops & Mentorship",
+      "entries": [
+        { "when": "Dec 2023", "title": "fMRI preprocessing with fMRIPrep and HPC", "where": "Workshop" },
+        { "when": "Jul – Sep 2022", "title": "Noah Okada", "where": "Caltech SURF program", "detail": "Designed a predation game in Unity for studying threat-related decision-making online." },
+        { "when": "Jan 2021 – Feb 2022", "title": "Daniel Naves", "where": "Huth Lab, UT Austin", "detail": "Explored geometric characteristics of the human cortex to interpret brain connectivity." }
+      ]
+    },
+    {
+      "title": "Honors & Scholarships",
+      "entries": [
+        { "when": "2014", "title": "National Outstanding Undergraduate", "where": "USTC" },
+        { "when": "2013", "title": "National Scholarship", "where": "USTC" },
+        { "when": "2012", "title": "Second Prize, College Students Mathematical Competition", "where": "Chinese Mathematical Society" }
+      ]
+    },
+    {
+      "title": "Skills",
+      "open": false,
+      "entries": [
+        { "when": "Proficient", "title": "Python, PyTorch, TensorFlow, MATLAB" },
+        { "when": "Familiar", "title": "JavaScript, HTML/CSS, Godot" },
+        { "when": "Languages", "title": "English (fluent), Chinese (advanced)" }
+      ]
+    },
+    {
+      "title": "Grants & Funding",
+      "open": false,
+      "entries": []
+    },
+    {
+      "title": "Service",
+      "open": false,
+      "entries": []
+    }
+  ]
+}

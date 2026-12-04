@@ -1,0 +1,57 @@
+[
+  {
+    "code": "WORKSHOP",
+    "title": "fMRI Preprocessing with fMRIPrep and HPC",
+    "term": "Fall",
+    "year": 2023,
+    "role": "Workshop",
+    "institution": "",
+    "level": "",
+    "summary": "Workshop (Dec 2023) on preprocessing fMRI data with fMRIPrep on high-performance computing clusters.",
+    "tags": ["fMRI", "Neuroimaging methods", "HPC"],
+    "links": {}
+  },
+  {
+    "code": "SURF",
+    "title": "Designing a Predation Game for Online Threat Research",
+    "term": "Summer",
+    "year": 2022,
+    "role": "Research Mentor",
+    "institution": "Caltech SURF",
+    "level": "Undergraduate",
+    "summary": "Mentored Noah Okada in building a Unity predation game to study threat-related decision-making online.",
+    "tags": ["Mentorship", "Game design", "Decision-making"],
+    "links": {}
+  },
+  {
+    "code": "MENTOR",
+    "title": "Geometric Characteristics of the Human Cortex",
+    "term": "Spring",
+    "year": 2021,
+    "role": "Research Mentor",
+    "institution": "UT Austin · Huth Lab",
+    "level": "Undergraduate",
+    "summary": "Mentored Daniel Naves (Jan 2021 – Feb 2022) in exploring the cortex's geometry to help interpret brain connectivity.",
+    "tags": ["Mentorship", "Computational geometry", "Connectivity"],
+    "links": {}
+  },
+  {
+    "draft": true,
+    "code": "PSY 000",
+    "title": "TEMPLATE: copy this entry, fill it in, and delete the \"draft\" line to publish",
+    "term": "Fall",
+    "year": 2026,
+    "role": "Instructor of Record",
+    "institution": "Wake Forest University",
+    "level": "Undergraduate",
+    "summary": "One- or two-sentence overview of the course.",
+    "tags": ["Psychology"],
+    "links": {
+      "syllabus": "assets/courses/psy000/syllabus.pdf",
+      "slides": "https://example.com/slides",
+      "labs": "https://example.com/labs",
+      "demos": "https://example.com/demo",
+      "code": "https://github.com/LixiangXu/psy000"
+    }
+  }
+]

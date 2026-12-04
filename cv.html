@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV · Lixiang Xu</title>
+  <meta name="description" content="Curriculum vitae of Lixiang Xu — interactive and PDF versions.">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1020" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="CV · Lixiang Xu">
+  <meta property="og:description" content="Curriculum vitae of Lixiang Xu — interactive and PDF versions.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cv">
+  <main id="main">
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="eyebrow">Curriculum Vitae</div>
+        <h1>Curriculum <em>vitae</em></h1>
+        <p id="cv-updated">Browse it interactively below, or grab the PDF.</p>
+      </div>
+    </section>
+    <section class="container">
+      <div class="card cv-bar">
+        <div class="tabs" role="tablist" aria-label="CV format">
+          <button class="tab" role="tab" type="button" data-tab="html" aria-selected="true" aria-controls="cv-html">Interactive</button>
+          <button class="tab" role="tab" type="button" data-tab="pdf" aria-selected="false" aria-controls="cv-pdf">PDF</button>
+        </div>
+        <div class="cv-actions">
+          <a class="btn btn-primary" data-cv-pdf href="assets/CV_Lixiang_2026.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download PDF</a>
+          <a class="btn btn-ghost" data-cv-pdf href="assets/CV_Lixiang_2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>Open fullscreen</a>
+        </div>
+      </div>
+
+      <div id="cv-html" role="tabpanel" aria-label="Interactive CV">
+        <div class="card cv-header" id="cv-header"><div class="skeleton" style="height:96px"></div></div>
+        <div class="cv-toggle-all"><button type="button" class="pill-link" id="cv-toggle-all">Collapse all</button></div>
+        <div id="cv-sections"><div class="skeleton"></div></div>
+      </div>
+
+      <div id="cv-pdf" role="tabpanel" aria-label="PDF CV" hidden>
+        <div class="card pdf-card">
+          <iframe class="pdf-frame" id="pdf-frame" title="CV (PDF)" data-src="assets/CV_Lixiang_2026.pdf#view=FitH" loading="lazy"></iframe>
+          <div class="pdf-fallback">
+            <p>Inline PDF viewing isn’t supported well on small screens.</p>
+            <a class="btn btn-primary" data-cv-pdf href="assets/CV_Lixiang_2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>Open the PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

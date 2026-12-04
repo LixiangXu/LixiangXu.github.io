@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "sample-post",
+    "title": "Fitting a voxelwise encoding model with ridge regression",
+    "date": "2026-04-17",
+    "category": "Model Testing",
+    "summary": "A from-scratch walkthrough of the workhorse of naturalistic fMRI: build stimulus features, add delays for the hemodynamic response, choose the ridge penalty, and test on held-out data.",
+    "readTime": 8,
+    "tags": ["fMRI", "encoding models", "Python", "regression"]
+  }
+]
