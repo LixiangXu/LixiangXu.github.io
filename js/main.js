@@ -513,7 +513,7 @@
     tl.innerHTML = (profile.journey || [])
       .map((j, i) => {
         const ic = j.icon || STAGE_ICONS[norm(j.stage)] || "briefcase";
-        const open = j.current ? "true" : "false";
+        const open = "true";
         return `
         <li class="tl-item reveal${j.current ? " current" : ""}">
           <button type="button" class="card hoverable tl-card" aria-expanded="${open}" aria-controls="tl-more-${i}">
@@ -613,53 +613,106 @@
   /* ==================================================================
      PAGE: Courses / Teaching
      ================================================================== */
+  /* Teaching is a hub: each course card links out to the course's GitHub repository (a spoke).
+     Several courses can share one repository, each in its own subfolder ("path").
+     For "repo": "owner/name", optional "path": "psy210", optional "branch" (default "main").
+     The folder can also go straight into "repo": "owner/name/psy210".
+       links.slides: true  -> https://owner.github.io/name/psy210/slides/       (Quarto + Revealjs on GitHub Pages)
+       links.labs: true    -> https://github.com/owner/name/tree/main/psy210/labs
+       Course Repo         -> https://github.com/owner/name/tree/main/psy210    (shown whenever "repo" is set;
+                                                                                  the whole repo when there is no path)
+       links.syllabus: "syllabus.pdf" -> https://owner.github.io/name/psy210/syllabus.pdf
+     Relative values resolve inside the course folder; any link may instead be a full URL. */
   const TERM_ORDER = { winter: 0, spring: 1, summer: 2, fall: 3, autumn: 3 };
+  const termKey = (t) => {
+    const y = Number((String(t).match(/\d{4}/) || [0])[0]);
+    const season = (String(t).match(/winter|spring|summer|fall|autumn/i) || [""])[0].toLowerCase();
+    return y * 10 + (TERM_ORDER[season] ?? 0);
+  };
+  const termYears = (terms) => unique((terms || []).flatMap((t) => String(t).match(/\d{4}/g) || []));
+
+  function courseLinks(c) {
+    // "repo" may also carry the folder: "owner/name/sub/folder" is the same as repo "owner/name" + path "sub/folder"
+    const [owner, name, ...rest] = String(c.repo || "").replace(/^https?:\/\/github\.com\//, "").split("/").filter(Boolean);
+    const has = !!(owner && name);
+    const branch = c.branch || "main";
+    const path = [...rest, ...String(c.path || "").split("/")].filter(Boolean).join("/");
+    const sub = path ? `${path}/` : "";
+    const site = has ? `https://${owner.toLowerCase()}.github.io/${name}/${sub}` : "";
+    const repoRoot = has ? `https://github.com/${owner}/${name}` : "";
+    const tree = has ? `${repoRoot}/tree/${branch}/${sub}` : "";
+    const L = c.links || {};
+    const resolve = (v, conventional) => {
+      if (!v) return "";
+      if (v === true) return conventional;
+      if (/^(https?:)?\/\//.test(v) || v.startsWith("/") || v.startsWith("assets/")) return v;
+      return site ? site + v.replace(/^\.?\//, "") : v;
+    };
+    return {
+      slides: resolve(L.slides, site && `${site}slides/`),
+      labs: resolve(L.labs, tree && `${tree}labs`),
+      repo: L.repo ? resolve(L.repo, path ? tree.replace(/\/$/, "") : repoRoot) : (path ? tree.replace(/\/$/, "") : repoRoot),
+      syllabus: resolve(L.syllabus, site && `${site}syllabus.html`),
+    };
+  }
+
   async function renderCourses() {
-    const wrap = $("#courses-list");
+    const grid = $("#courses-list");
     try {
-      const courses = (await loadJSON("data/courses.json")).slice().sort((a, b) =>
-        b.year - a.year || (TERM_ORDER[norm(b.term)] ?? 0) - (TERM_ORDER[norm(a.term)] ?? 0));
-      const state = { q: "", year: "", role: "", tag: "" };
+      const courses = (await loadJSON("data/courses.json")).map((c) => ({
+        ...c,
+        terms: (c.terms || []).slice().sort((a, b) => termKey(a) - termKey(b)),
+      }));
+      courses.sort((a, b) => Math.max(0, ...b.terms.map(termKey)) - Math.max(0, ...a.terms.map(termKey)));
+      const state = { q: "", year: "", level: "", tag: "" };
 
       const yearSel = $("#year-filter");
-      const roleSel = $("#role-filter");
-      fillSelect(yearSel, unique(courses.map((c) => String(c.year))), "All years");
-      fillSelect(roleSel, unique(courses.map((c) => c.role)), "All roles");
+      const levelSel = $("#level-filter");
+      fillSelect(yearSel, unique(courses.flatMap((c) => termYears(c.terms))).sort((a, b) => b - a), "All years");
+      fillSelect(levelSel, unique(courses.map((c) => c.level)), "All levels");
       yearSel.addEventListener("change", () => { state.year = yearSel.value; draw(); });
-      roleSel.addEventListener("change", () => { state.role = roleSel.value; draw(); });
+      levelSel.addEventListener("change", () => { state.level = levelSel.value; draw(); });
       chipGroup($("#tag-chips"), unique(courses.flatMap((c) => c.tags || [])).sort(), (v) => { state.tag = v; draw(); }, { allLabel: "All topics" });
       $("#search").addEventListener("input", debounce((e) => { state.q = norm(e.target.value.trim()); draw(); }));
 
-      const card = (c, i) => `
+      const ACTIONS = [
+        ["slides", "Live Slides", "slides", "primary"],
+        ["labs", "Labs & Analysis", "lab", ""],
+        ["repo", "Course Repo", "github", ""],
+        ["syllabus", "Syllabus", "syllabus", ""],
+      ];
+      const card = (c, i) => {
+        const links = courseLinks(c);
+        const actions = ACTIONS.filter(([k]) => links[k]);
+        return `
         <article class="card hoverable course-card filter-item" style="animation-delay:${Math.min(i, 8) * 45}ms">
           <div class="card-body">
-            <div class="course-top"><span class="course-code">${esc(c.code)}</span>${badge(c.role)}</div>
+            <div class="course-top">
+              <span class="course-code">${esc(c.code)}</span>
+              <span class="course-badges">${c.level ? `<span class="badge plain level">${esc(c.level)}</span>` : ""}${badge(c.role)}</span>
+            </div>
             <h3>${esc(c.title)}</h3>
-            <div class="course-term">${esc(c.term)} ${esc(c.year)}${c.institution ? ` · <span class="institution">${esc(c.institution)}</span>` : ""}${c.level ? ` · ${esc(c.level)}` : ""}</div>
+            ${c.institution ? `<div class="institution">${esc(c.institution)}</div>` : ""}
+            <div class="term-badges" aria-label="Terms taught">${c.terms.map((t) => `<span class="term-badge">${esc(t)}</span>`).join('<span class="term-sep" aria-hidden="true">•</span>')}</div>
             <p>${inlineMd(c.summary)}</p>
             <div class="tags">${(c.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-            ${Object.values(c.links || {}).some(Boolean) ? `<div class="card-footer pill-links">${linkPills(c.links, ["syllabus", "slides", "labs", "demos", "code", "data", "video"])}</div>` : ""}
+            ${actions.length ? `<div class="course-actions">${actions.map(([k, label, ic, kind]) =>
+              `<a class="course-btn ${kind}" href="${esc(links[k])}" target="_blank" rel="noopener">${icon(ic)}<span>${label}</span>${icon("external", "ext")}</a>`).join("")}</div>` : ""}
           </div>
         </article>`;
+      };
 
       const draw = () => {
         const list = courses.filter((c) =>
-          (!state.year || String(c.year) === state.year) &&
-          (!state.role || c.role === state.role) &&
+          (!state.year || termYears(c.terms).includes(state.year)) &&
+          (!state.level || c.level === state.level) &&
           (!state.tag || (c.tags || []).includes(state.tag)) &&
-          (!state.q || norm([c.code, c.title, c.summary, c.role, c.institution, c.term, c.year, ...(c.tags || [])].join(" ")).includes(state.q)));
+          (!state.q || norm([c.code, c.title, c.summary, c.role, c.level, c.institution, ...c.terms, ...(c.tags || [])].join(" ")).includes(state.q)));
         $("#result-count").textContent = countLabel(list.length, courses.length, "course");
-        if (!list.length) { wrap.innerHTML = `<div class="grid">${emptyState("courses")}</div>`; return; }
-        const years = unique(list.map((c) => c.year));
-        let idx = 0;
-        wrap.innerHTML = years.map((y) => `
-          <section class="term-group">
-            <h2 class="term-heading">${esc(y)}</h2>
-            <div class="grid grid-3">${list.filter((c) => c.year === y).map((c) => card(c, idx++)).join("")}</div>
-          </section>`).join("");
+        grid.innerHTML = list.length ? list.map(card).join("") : emptyState("courses");
       };
       draw();
-    } catch (err) { showError(wrap, err); }
+    } catch (err) { showError(grid, err); }
   }
 
   /* ==================================================================
@@ -935,7 +988,7 @@
           <p>${esc(profile.title)} · ${esc(profile.affiliation)}</p>
           <div class="cv-contact">${contact}</div>
         </div>`;
-      if (cv.updated) $("#cv-updated").textContent = `Last updated ${fmtDate(cv.updated, true)}`;
+      if (cv.updated) $("#cv-updated").textContent = `Last updated ${fmtDate(cv.updated, true)}.`;
 
       let pubs = [];
       if ((cv.sections || []).some((s) => s.source === "publications")) {

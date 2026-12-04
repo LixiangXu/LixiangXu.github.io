@@ -9,7 +9,7 @@ tags: [fMRI, encoding models, Python, regression]
 
 Voxelwise encoding models ask a simple question: **can we predict a brain response from a description of the stimulus?** If a model built on some feature space (word embeddings, sound spectrograms, threat distance) predicts a voxel's activity on data it has never seen, that feature space captures something the voxel cares about.
 
-This post builds the whole pipeline in about 60 lines of NumPy. Use it as a template for your own posts: it has headings, a blockquote, a table, inline and display math, and highlighted code.
+Below, I build the whole pipeline in about 60 lines of NumPy.
 
 ## The model
 
@@ -104,6 +104,3 @@ print(f"median r = {np.median(r):.3f}, voxels with r > 0.1: {(r > 0.1).mean():.1
 
 A useful sanity check: shuffle the stimulus features in time (in blocks, to keep autocorrelation) and refit. The resulting null distribution of $r$ tells you which voxels are reliably predicted.
 
----
-
-*To add a post of your own:* copy this file into `blogs/your-slug.md`, edit the front matter at the top, and add a matching entry to `data/blogs.json`.

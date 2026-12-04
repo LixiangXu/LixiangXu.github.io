@@ -1,57 +1,106 @@
 [
   {
+    "draft": true,
+    "code": "PSY 000",
+    "title": "TEMPLATE: copy this entry, fill it in, and delete the \"draft\" line to publish",
+    "institution": "Wake Forest University",
+    "level": "Undergraduate",
+    "role": "Instructor of Record",
+    "terms": [
+      "Fall 2026",
+      "Spring 2027"
+    ],
+    "summary": "One- or two-sentence overview of the syllabus: what students learn and how.",
+    "tags": [
+      "Psychology",
+      "Statistics",
+      "R"
+    ],
+    "repo": "LixiangXu/teaching",
+    "path": "psy000",
+    "links": {
+      "slides": true,
+      "labs": true,
+      "syllabus": "syllabus.pdf"
+    }
+  },
+  {
+    "code": "PSY 221",
+    "title": "Cognitive Psychology",
+    "institution": "Wake Forest University",
+    "level": "Undergraduate",
+    "role": "Instructor of Record",
+    "terms": [
+      "Fall 2026",
+      "Spring 2027"
+    ],
+    "summary": "How the mind works, from perception and attention through memory, language and imagery to decision-making, problem solving and social cognition. Each week students take part in an online behavioral experiment, analyze their own data and write a short lab report. A semester-long *Cognitive Lens* project then applies the course's frameworks to an everyday moment caught on video.",
+    "tags": [
+      "Cognitive science",
+      "Perception & attention",
+      "Memory",
+      "Language",
+      "Decision-making",
+      "Experimental methods"
+    ],
+    "repo": "LixiangXu/teaching/PSY-221",
+    "links": {
+      "slides": true,
+      "labs": "https://lixiangxu.github.io/Cognitive-Psychology-labs/",
+      "syllabus": "syllabus.pdf"
+    }
+  },
+  {
     "code": "WORKSHOP",
     "title": "fMRI Preprocessing with fMRIPrep and HPC",
-    "term": "Fall",
-    "year": 2023,
-    "role": "Workshop",
     "institution": "",
     "level": "",
+    "role": "Workshop",
+    "terms": [
+      "Fall 2023"
+    ],
     "summary": "Workshop (Dec 2023) on preprocessing fMRI data with fMRIPrep on high-performance computing clusters.",
-    "tags": ["fMRI", "Neuroimaging methods", "HPC"],
+    "tags": [
+      "fMRI",
+      "Neuroimaging methods",
+      "HPC"
+    ],
     "links": {}
   },
   {
     "code": "SURF",
     "title": "Designing a Predation Game for Online Threat Research",
-    "term": "Summer",
-    "year": 2022,
-    "role": "Research Mentor",
     "institution": "Caltech SURF",
     "level": "Undergraduate",
+    "role": "Research Mentor",
+    "terms": [
+      "Summer 2022"
+    ],
     "summary": "Mentored Noah Okada in building a Unity predation game to study threat-related decision-making online.",
-    "tags": ["Mentorship", "Game design", "Decision-making"],
+    "tags": [
+      "Mentorship",
+      "Game design",
+      "Decision-making"
+    ],
     "links": {}
   },
   {
     "code": "MENTOR",
     "title": "Geometric Characteristics of the Human Cortex",
-    "term": "Spring",
-    "year": 2021,
-    "role": "Research Mentor",
     "institution": "UT Austin · Huth Lab",
     "level": "Undergraduate",
+    "role": "Research Mentor",
+    "terms": [
+      "Spring 2021",
+      "Fall 2021",
+      "Spring 2022"
+    ],
     "summary": "Mentored Daniel Naves (Jan 2021 – Feb 2022) in exploring the cortex's geometry to help interpret brain connectivity.",
-    "tags": ["Mentorship", "Computational geometry", "Connectivity"],
+    "tags": [
+      "Mentorship",
+      "Computational geometry",
+      "Connectivity"
+    ],
     "links": {}
-  },
-  {
-    "draft": true,
-    "code": "PSY 000",
-    "title": "TEMPLATE: copy this entry, fill it in, and delete the \"draft\" line to publish",
-    "term": "Fall",
-    "year": 2026,
-    "role": "Instructor of Record",
-    "institution": "Wake Forest University",
-    "level": "Undergraduate",
-    "summary": "One- or two-sentence overview of the course.",
-    "tags": ["Psychology"],
-    "links": {
-      "syllabus": "assets/courses/psy000/syllabus.pdf",
-      "slides": "https://example.com/slides",
-      "labs": "https://example.com/labs",
-      "demos": "https://example.com/demo",
-      "code": "https://github.com/LixiangXu/psy000"
-    }
   }
 ]
