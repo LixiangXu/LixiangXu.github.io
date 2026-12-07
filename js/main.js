@@ -925,7 +925,13 @@
 
   async function renderBlogs() {
     const slug = new URLSearchParams(location.search).get("post");
-    if (slug) return renderPost(slug);
+    if (slug) {
+      // Each post is its own page for search engines.
+      const url = `https://lixiangxu.github.io/blogs.html?post=${encodeURIComponent(slug)}`;
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+      document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+      return renderPost(slug);
+    }
 
     const grid = $("#posts-grid");
     try {
