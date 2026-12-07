@@ -196,9 +196,51 @@
   }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
+    syncCommentsTheme(t);
     try { localStorage.setItem("theme", t); } catch (_) { /* private mode */ }
     const btn = $(".theme-toggle");
     if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  /* ------------------------------------------------------------------
+     Comments (giscus, backed by GitHub Discussions)
+     ------------------------------------------------------------------ */
+  const GISCUS = {
+    repo: "LixiangXu/LixiangXu.github.io",
+    repoId: "MDEwOlJlcG9zaXRvcnkyMTc2MTYyMDU=",
+    category: "Announcements",
+    categoryId: "DIC_kwDODPiPTc4DM5ju",
+  };
+  function giscusTheme(t) { return t === "dark" ? "dark" : "light"; }
+  function loadComments(slug) {
+    const section = $("#comments");
+    if (!section) return;
+    const host = $(".giscus", section);
+    host.innerHTML = "";
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    Object.assign(s.dataset, {
+      ...GISCUS,
+      mapping: "specific",
+      term: slug,
+      strict: "1",
+      reactionsEnabled: "1",
+      emitMetadata: "0",
+      inputPosition: "top",
+      theme: giscusTheme(currentTheme()),
+      lang: "en",
+      loading: "lazy",
+    });
+    s.crossOrigin = "anonymous";
+    s.async = true;
+    host.appendChild(s);
+    section.hidden = false;
+  }
+  function syncCommentsTheme(t) {
+    const frame = document.querySelector("iframe.giscus-frame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme(t) } } }, "https://giscus.app");
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -950,6 +992,8 @@
           <div>${older ? `<a class="back-link" href="blogs.html?post=${encodeURIComponent(older.slug)}">${icon("arrowLeft")}${esc(older.title)}</a>` : ""}</div>
           <div>${newer ? `<a class="back-link" href="blogs.html?post=${encodeURIComponent(newer.slug)}">${esc(newer.title)}${icon("arrowRight")}</a>` : ""}</div>`;
       }
+
+      loadComments(slug);
 
       const bar = $(".reader-progress");
       const onScroll = () => {

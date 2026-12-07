@@ -618,6 +618,8 @@ button { font: inherit; color: inherit; }
 .reader header h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); margin: 14px 0 14px; }
 .reader header .summary { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; color: var(--muted); }
 .reader header { padding-bottom: 28px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
+.comments { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.comments h2 { font-size: 1.6rem; margin: 0 0 20px; }
 
 .prose { font-size: 1.07rem; line-height: 1.8; color: var(--ink-2); }
 .prose h2 { font-size: 1.85rem; margin: 2em 0 .6em; }
