@@ -736,7 +736,8 @@
         const links = courseLinks(c);
         const actions = ACTIONS.filter(([k]) => links[k]);
         return `
-        <article class="card hoverable course-card filter-item" style="animation-delay:${Math.min(i, 8) * 45}ms">
+        <article class="card hoverable course-card filter-item${links.page ? " linked" : ""}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+          ${links.page ? `<span class="card-glow" aria-hidden="true"></span>` : ""}
           <div class="card-body">
             <div class="course-head">
               <div class="course-logo${links.logo ? "" : " fallback"}" aria-hidden="true">
@@ -747,7 +748,7 @@
                   <span class="course-code">${esc(c.code)}</span>
                   <span class="course-badges">${c.level ? `<span class="badge plain level">${esc(c.level)}</span>` : ""}${badge(c.role)}</span>
                 </div>
-                <h3>${links.page ? `<a class="course-title-link" href="${esc(links.page)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}</h3>
+                <h3>${links.page ? `<a class="course-title-link" href="${esc(links.page)}" aria-label="${esc(`${c.code} ${c.title}: course page`)}">${esc(c.title)}${icon("arrowRight", "go")}</a>` : esc(c.title)}</h3>
                 ${c.institution ? `<div class="institution">${esc(c.institution)}</div>` : ""}
               </div>
             </div>
@@ -770,6 +771,33 @@
         grid.innerHTML = list.length ? list.map(card).join("") : emptyState("courses");
       };
       draw();
+
+      // Cards with a course page: the whole card opens it (the title link is stretched over the card).
+      // A soft spotlight follows the pointer, and a click plays a short ripple before the page changes.
+      grid.addEventListener("pointermove", (e) => {
+        const el = e.target.closest(".course-card.linked");
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+      grid.addEventListener("click", (e) => {
+        const a = e.target.closest(".course-title-link");
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const el = a.closest(".course-card");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        e.preventDefault();
+        const r = el.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "card-ripple";
+        const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
+        ripple.style.left = `${x}px`; ripple.style.top = `${y}px`;
+        el.prepend(ripple);   // behind the card content
+        el.classList.add("opening");
+        setTimeout(() => { location.href = a.href; }, 320);
+      });
+      // Coming back with the browser's Back button can restore the page mid-animation: reset it.
+      addEventListener("pageshow", () => $$(".course-card.opening").forEach((el) => { el.classList.remove("opening"); el.querySelector(".card-ripple")?.remove(); }));
     } catch (err) { showError(grid, err); }
   }
 
