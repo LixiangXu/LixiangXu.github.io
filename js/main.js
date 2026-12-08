@@ -663,6 +663,7 @@
        links.labs: true    -> https://github.com/owner/name/tree/main/psy210/labs
        Course Repo         -> https://github.com/owner/name/tree/main/psy210    (shown whenever "repo" is set;
                                                                                   the whole repo when there is no path)
+       links.page: true    -> https://owner.github.io/name/psy210/              (course home page; the card title links to it)
        links.syllabus: "syllabus.pdf" -> https://owner.github.io/name/psy210/syllabus.pdf
        Card logo           -> https://owner.github.io/name/psy210/logo.png      ("logo" overrides; "logo": false hides it)
      Relative values resolve inside the course folder; any link may instead be a full URL. */
@@ -697,6 +698,7 @@
       repo: L.repo ? resolve(L.repo, path ? tree.replace(/\/$/, "") : repoRoot) : (path ? tree.replace(/\/$/, "") : repoRoot),
       syllabus: resolve(L.syllabus, site && `${site}syllabus.html`),
       logo: c.logo === false ? "" : resolve(c.logo || true, site && `${site}logo.png`),
+      page: resolve(L.page, site),
     };
   }
 
@@ -745,7 +747,7 @@
                   <span class="course-code">${esc(c.code)}</span>
                   <span class="course-badges">${c.level ? `<span class="badge plain level">${esc(c.level)}</span>` : ""}${badge(c.role)}</span>
                 </div>
-                <h3>${esc(c.title)}</h3>
+                <h3>${links.page ? `<a class="course-title-link" href="${esc(links.page)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title)}</h3>
                 ${c.institution ? `<div class="institution">${esc(c.institution)}</div>` : ""}
               </div>
             </div>

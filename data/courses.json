@@ -45,6 +45,7 @@
     ],
     "repo": "LixiangXu/teaching/PSY-221",
     "links": {
+      "page": true,
       "slides": true,
       "labs": "https://lixiangxu.github.io/Cognitive-Psychology-labs/",
       "syllabus": "Syllabus_PSY221A_2026Fall.pdf"
