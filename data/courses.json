@@ -51,6 +51,7 @@
     }
   },
   {
+    "draft": true,
     "code": "WORKSHOP",
     "title": "fMRI Preprocessing with fMRIPrep and HPC",
     "institution": "",

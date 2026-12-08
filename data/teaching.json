@@ -1,0 +1,90 @@
+{
+  "philosophy": {
+    "title": "Teaching Philosophy",
+    "intro": "Students understand the mind and brain best when they experience a phenomenon first and then work out how science explains it. Every course I teach is built around two commitments: **interactive learning** and **hands-on experience**.",
+    "principles": [
+      {
+        "title": "Interactive learning in every class",
+        "points": [
+          "Lectures are conversations, not monologues: live demonstrations, polls, short quizzes and small-group discussions run through every session.",
+          "This builds in the retrieval practice and spacing that learning research recommends, and it shows me in real time what students understand.",
+          "*Example:* in [Defuse the Bomb](https://lixiangxu.github.io/Cognitive-Psychology-labs/lab.html?id=defuse-the-bomb), pairs of students must talk each other through defusing a bomb, one seeing the bomb and the other only the manual, and discover firsthand how conversation partners build common ground."
+        ]
+      },
+      {
+        "title": "How we know, not just what we know",
+        "points": [
+          "I teach the logic of research: what was manipulated, what was measured, and which explanations remain open.",
+          "The goal is for students to read and question a new study, not to memorize an old one."
+        ]
+      },
+      {
+        "title": "Hands-on experience",
+        "points": [
+          "Students take part in experiments, collect data and analyze it themselves before we turn to the theory, so every concept is anchored in something they have done.",
+          "Projects carry the same idea beyond the classroom, asking students to explain moments from their own everyday lives with the course's ideas.",
+          "*Example:* in PSY 221 Cognitive Psychology, each week begins with an online experiment that students analyze and write up, and a semester-long *Cognitive Lens* project explains an everyday moment caught on video."
+        ]
+      },
+      {
+        "title": "Current research and tools, including AI",
+        "points": [
+          "Each topic connects foundational work to recent findings and methods, from neuroimaging to large language models.",
+          "AI is treated both as something to study and as a learning aid used openly and responsibly."
+        ]
+      },
+      {
+        "title": "Open and inclusive by design",
+        "points": [
+          "Slides, experiments and analysis code are freely available online.",
+          "Activities are designed so that students from every background can take part fully."
+        ]
+      }
+    ]
+  },
+  "policies": {
+    "title": "Course Policies",
+    "intro": "Clear, consistent expectations let students focus on learning. These policies apply across my courses and set out how I handle **academic integrity**, **AI use**, attendance, deadlines and accessibility.",
+    "items": [
+      {
+        "title": "Academic Integrity and Honesty",
+        "points": [
+          "Students are expected to uphold the standards of honesty and integrity in the Wake Forest [Undergraduate Honor Code](https://bulletin.wfu.edu/undergraduate/).",
+          "Cheating and plagiarism in any form are not tolerated.",
+          "Collaboration and discussion are encouraged, but individual writing, lab submissions and exams must be each student's own work."
+        ]
+      },
+      {
+        "title": "Artificial Intelligence Policy",
+        "points": [
+          "Generative AI tools such as Gemini or ChatGPT are welcome as learning aids: to explore questions, brainstorm ideas and deepen understanding.",
+          "Using AI to write or draft any part of a lab report or exam response is not allowed.",
+          "All submitted work must reflect the student's own analysis and critical thinking."
+        ]
+      },
+      {
+        "title": "Attendance and Class Engagement",
+        "points": [
+          "Attendance is not graded directly, but regular attendance and active participation are essential to success in the course.",
+          "Class discussions unpack the logic and methods behind each week's lab, and lectures cover recent findings that go beyond the textbook."
+        ]
+      },
+      {
+        "title": "Late Policy",
+        "points": [
+          "All assignments are due on time.",
+          "Lab participation checks confirm the experiment was done before we discuss it in class, so late checks cannot receive credit.",
+          "Lab reports submitted within 48 hours of the deadline receive at most 50% credit. Reports more than 48 hours late are not graded."
+        ]
+      },
+      {
+        "title": "Valuing Disability, Equality and Inclusion",
+        "points": [
+          "I am committed to diversity, inclusion and the spirit of *Pro Humanitate*, following the Wake Forest [Non-Discrimination Statement](https://policy.wfu.edu/non-discrimination-statement/).",
+          "Students who need formal accommodations are encouraged to contact the [Center for Learning, Access, and Student Success (CLASS)](https://class.wfu.edu/) early in the semester, so we can put the right support in place together.",
+          "Beyond formal accommodations, students are always welcome to talk with me about making the classroom more supportive, inclusive and equitable."
+        ]
+      }
+    ]
+  }
+}

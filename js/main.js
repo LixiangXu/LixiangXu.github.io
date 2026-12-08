@@ -702,6 +702,7 @@
 
   async function renderCourses() {
     const grid = $("#courses-list");
+    renderApproach();
     try {
       const all = (await loadJSON("data/courses.json")).map((c) => ({
         ...c,
@@ -768,6 +769,33 @@
       };
       draw();
     } catch (err) { showError(grid, err); }
+  }
+
+  /** Teaching philosophy and course policies as collapsible panels (data/teaching.json). */
+  async function renderApproach() {
+    const wrap = $("#approach");
+    if (!wrap) return;
+    try {
+      const t = await loadJSON("data/teaching.json");
+      const panel = (title, sub, intro, points) => `
+        <details class="card approach-item">
+          <summary><span><span class="approach-title">${esc(title)}</span>${sub ? `<span class="approach-sub">${esc(sub)}</span>` : ""}</span>${icon("chevron")}</summary>
+          <div class="approach-body">
+            ${intro ? `<p>${inlineMd(intro)}</p>` : ""}
+            <ul>${(points || []).map((p) => `<li>${inlineMd(p)}</li>`).join("")}</ul>
+          </div>
+        </details>`;
+      // Two parallel columns, each with a title, a short intro and its collapsible panels.
+      const column = (key, sec, list) => {
+        if (!sec) return;
+        if (sec.title) $(`#${key}-title`).textContent = sec.title;
+        $(`#${key}-intro`).innerHTML = sec.intro ? inlineMd(sec.intro) : "";
+        $(`#${key}`).innerHTML = (list || []).map((p) => panel(p.title, "", p.intro, p.points)).join("");
+      };
+      column("philosophy", t.philosophy, t.philosophy?.principles);
+      column("policies", t.policies, t.policies?.items);
+      wrap.hidden = false;
+    } catch (err) { /* the section simply stays hidden */ }
   }
 
   function renderMentoring(items) {

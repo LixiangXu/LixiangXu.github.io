@@ -557,6 +557,35 @@ button { font: inherit; color: inherit; }
 .course-btn.primary { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-sm); }
 .course-btn.primary:hover { color: var(--bg); background: var(--ink); box-shadow: var(--shadow-md); }
 .course-btn.primary .ext { opacity: .7; }
+/* Two parallel columns: titles, intros and panel lists share rows so they line up. */
+.approach { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; column-gap: 28px; margin-bottom: 48px; }
+.approach-col { display: contents; }
+.approach-col:nth-child(1) > * { grid-column: 1; }
+.approach-col:nth-child(2) > * { grid-column: 2; }
+.approach-col > h2 { grid-row: 1; }
+.approach-col > .approach-intro { grid-row: 2; }
+.approach-col > .approach-list { grid-row: 3; align-self: start; }
+.approach h2 { font-size: 1.6rem; margin: 0 0 14px; }
+.approach-item { margin-bottom: 10px; overflow: hidden; }
+.approach-intro { margin: 0 0 14px; font-size: .95rem; color: var(--ink-2); }
+.approach-intro strong { color: var(--ink); }
+.approach-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px; }
+.approach-item summary::-webkit-details-marker { display: none; }
+.approach-item summary:hover .approach-title { color: var(--accent); }
+.approach-title { display: block; font-weight: 600; color: var(--ink); transition: color .2s; }
+.approach-sub { display: block; font-size: .84rem; color: var(--muted); margin-top: 1px; }
+.approach-item summary svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .3s var(--ease); }
+.approach-item[open] summary svg { transform: rotate(180deg); }
+.approach-item[open] summary { border-bottom: 1px solid var(--line); }
+.approach-body { padding: 14px 20px 18px; font-size: .95rem; color: var(--ink-2); }
+.approach-body p { margin: 0 0 10px; }
+.approach-body ul { margin: 0; padding-left: 1.15em; }
+.approach-body li { margin-bottom: 8px; }
+.approach-body li:last-child { margin-bottom: 0; }
+.approach-body li::marker { color: var(--accent); }
+.approach-body strong { color: var(--ink); }
+.approach-body a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) { .approach { display: block; } .approach-col { display: block; } .approach-col + .approach-col { margin-top: 28px; } }
 .mentoring { margin-top: 56px; }
 .mentoring h2 { font-size: 1.6rem; margin: 0 0 14px; }
 .mentor-list { margin: 0; padding-left: 1.2em; max-width: 820px; }
