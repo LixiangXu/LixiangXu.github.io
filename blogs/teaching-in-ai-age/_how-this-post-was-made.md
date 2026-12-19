@@ -72,7 +72,7 @@ Add a reading navigation bar (section heads) on the right side for convenience
 Most of the work after the first draft was short requests like these:
 
 ::: {.prompt data-tool="Claude Code"}
-- for the student report and final exam first page, the row "bayesian inference" leaks the question content, hide it for me in this blog
+- for the student report and final exam first page, the row "[…]" leaks the question content, hide it for me in this blog
 - for the example of student report, for the class final exam grades distribution, mean, median, each parts, just use those similar to the real one.
 - some contents "What I expected, and what I got" and "Textbook and syllabus" were updated. Help me rephrase and simplify them
 - add underlines to some keywords/contents, such as mosaic style, concept map. replace the bold key words with underlines because the section heads or bulletin heads are bold
