@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-19",
+    "category": "Teaching",
+    "text": "New blog post: *Teaching Cognitive Psychology with AI: From Zero to End*. How I used **Claude Code and Gemini** to build PSY 221 end to end, from the syllabus and slides to in-class games, labs, exams and a report for every student, with the prompts I actually typed.",
+    "link": "blogs/teaching-in-ai-age/"
+  },
+  {
     "date": "2026-12",
     "category": "Project",
     "text": "Our online study is now running! It uses **computational reinforcement-learning models** to estimate how people value both social and non-social engagement."
