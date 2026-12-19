@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "category": "Teaching",
+    "date": "2026-12-19",
+    "image": "https://lixiangxu.github.io/blogs/teaching-in-ai-age/images/slide-todays-map.jpg",
+    "readTime": 25,
+    "slug": "teaching-in-ai-age",
+    "summary": "How I used AI to plan and build a whole undergraduate course: syllabus, lecture outlines, slides, in-class games, quizzes, Psychopy labs and their analysis, exams, study maps and a personal report for every student. With the prompts I actually typed.",
+    "tags": [
+      "AI",
+      "vibe coding",
+      "vibe teaching",
+      "Claude Code",
+      "Gemini",
+      "NotebookLM",
+      "Quarto",
+      "reveal.js",
+      "PsychoPy",
+      "PSY 221",
+      "cognitive psychology",
+      "prompts"
+    ],
+    "title": "Teaching Cognitive Psychology with AI: From Zero to End"
+  }
+]

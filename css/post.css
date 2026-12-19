@@ -34,7 +34,7 @@
 .prose .center { text-align: center; }
 .prose .lead   { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.6; color: var(--ink); }
 .prose .smallcaps { font-variant: small-caps; }
-.prose .underline { text-decoration: underline; text-decoration-color: var(--accent); }
+.prose u, .prose .underline { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
 
 /* ---------- Callouts: ::: {.callout-tip} ---------- */
 .note-box {
@@ -89,6 +89,68 @@
   display: block; width: 100%; min-height: 420px; margin: 1.8em 0; border: 1px solid var(--line-strong);
   border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm);
 }
+
+/* Columns: :::: {.columns} with ::: {.column width="40%"} inside; stacked on phones */
+.prose .columns { display: flex; gap: 28px; align-items: center; margin: 1.6em 0; }
+.prose .columns > .column > :first-child { margin-top: 0; }
+.prose .columns > .column > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .prose .columns { flex-direction: column; } .prose .columns > .column { width: 100% !important; } }
+
+/* Live embed with a caption: ::: {.live-embed} holding an {=html} iframe, then the caption text */
+.prose .live-embed { margin: 1.8em 0; }
+.prose .live-embed iframe { display: block; width: 100%; height: 520px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.prose .live-embed iframe.tall { height: 640px; }
+.prose .live-embed iframe.short { height: 440px; }
+.prose .live-embed > p { margin: .7em 0 0; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+.prose .live-embed > p strong { color: var(--ink); }
+@media (max-width: 640px) { .prose .live-embed iframe, .prose .live-embed iframe.tall { height: 460px; } }
+
+/* A prompt as it was typed: ::: {.prompt} */
+.prose .prompt {
+  position: relative; margin: 1.6em 0; padding: 30px 20px 14px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--violet);
+  font-family: var(--font-mono); font-size: .84rem; line-height: 1.65; color: var(--ink-2);
+  overflow-wrap: anywhere; /* long file names wrap instead of widening the page on phones */
+}
+.prose .prompt::before {
+  content: "Prompt"; position: absolute; top: 8px; left: 20px; font-family: var(--font-sans);
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--violet);
+}
+.prose .prompt[data-tool]::before { content: "Prompt · " attr(data-tool); }
+.prose .prompt p { margin: 0 0 .7em; }
+.prose .prompt ul, .prose .prompt ol { margin: 0 0 .7em; padding-left: 1.3em; }
+.prose .prompt li { margin: .15em 0; }
+.prose .prompt > :nth-last-child(2):not(.prompt-copy) { margin-bottom: 0; }
+.prose .prompt > :last-child { margin-bottom: 0; }
+/* Copy icon in a prompt box's top-right corner (added by main.js) */
+.prose .prompt { padding-right: 48px; }
+.prose .prompt-copy {
+  position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0;
+  display: grid; place-items: center; border-radius: 8px; cursor: pointer;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  opacity: .55; transition: opacity .15s, color .15s, background .15s, border-color .15s;
+}
+.prose .prompt-copy svg { width: 16px; height: 16px; }
+.prose .prompt:hover .prompt-copy, .prose .prompt-copy:focus-visible { opacity: 1; }
+.prose .prompt-copy:hover { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.prose .prompt-copy.copied { opacity: 1; color: var(--green); }
+@media (hover: none) { .prose .prompt-copy { opacity: .8; } }
+
+/* The AI's reply to a prompt: ::: {.reply data-tool="Gemini"}; set in the body font, not mono */
+.prose .reply {
+  position: relative; margin: -0.8em 0 1.6em 28px; padding: 30px 20px 14px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  font-size: .92rem; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere;
+}
+.prose .reply::before {
+  content: "Reply"; position: absolute; top: 8px; left: 20px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+.prose .reply[data-tool]::before { content: "Reply · " attr(data-tool); }
+.prose .reply p { margin: 0 0 .7em; }
+.prose .reply ol, .prose .reply ul { margin: 0 0 .7em; padding-left: 1.3em; }
+.prose .reply > :last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .prose .reply { margin-left: 12px; } }
 
 /* ---------- Tabs: ::: {.panel-tabset} ---------- */
 .prose .panel-tabset { margin: 1.8em 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
@@ -146,6 +208,31 @@
 .post-toc li { margin: .2em 0; }
 .post-toc a { color: var(--ink-2); }
 .post-toc a:hover { color: var(--accent-ink); }
+.post-toc a.active { color: var(--accent-ink); font-weight: 600; }
+
+/* Wide screens: the contents become a sticky rail to the right of the text column,
+   with the section in view highlighted (js/main.js, renderPost). */
+@media (min-width: 1300px) {
+  .reader:has(> .post-toc) .post-toc {
+    position: fixed; top: calc(var(--header-h) + 40px); left: calc(50% + 404px); z-index: 10;
+    width: 230px; max-height: calc(100vh - var(--header-h) - 80px); overflow-y: auto;
+    margin: 0; padding: 4px 0 4px 16px; border: 0; border-left: 1px solid var(--line);
+    border-radius: 0; background: none; font-size: .86rem; line-height: 1.4;
+  }
+  .reader:has(> .post-toc) .post-toc ul { padding-left: 0; list-style: none; }
+  .reader:has(> .post-toc) .post-toc ul ul { padding-left: .9em; }
+  .reader:has(> .post-toc) .post-toc li { margin: .45em 0; }
+  .reader:has(> .post-toc) .post-toc a { color: var(--muted); text-decoration: none; display: block; }
+  .reader:has(> .post-toc) .post-toc a:hover,
+  .reader:has(> .post-toc) .post-toc a.active { color: var(--accent-ink); }
+  .reader:has(> .post-toc) .post-toc a.active { position: relative; }
+  .reader:has(> .post-toc) .post-toc a.active::before {
+    content: ""; position: absolute; left: -17px; top: 0; bottom: 0; width: 2px; background: var(--accent);
+  }
+  /* keep wide figures clear of the rail: a centred figure can't pass the text column on the right */
+  .reader:has(> .post-toc) .prose .wide,
+  .reader:has(> .post-toc) .prose img.wide { width: 100%; left: 0; transform: none; }
+}
 
 /* ---------- Footnotes, definition lists, task lists ---------- */
 .prose section.footnotes { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
@@ -157,3 +244,23 @@
 .prose ul.task-list input { margin-right: .5em; accent-color: var(--accent); }
 .tippy-box[data-theme~="light-border"] { font-size: .88rem; }
 
+
+/* A collapsed appendix at the end of a post: raw <details class="post-appendix"> around included Markdown */
+.prose details.post-appendix {
+  margin: 3em 0 1em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.prose details.post-appendix > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px; font-family: var(--font-serif); font-size: 1.15rem; color: var(--ink);
+}
+.prose details.post-appendix > summary::-webkit-details-marker { display: none; }
+.prose details.post-appendix > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); transition: transform .25s ease;
+}
+.prose details.post-appendix[open] > summary::after { transform: rotate(-135deg); }
+.prose details.post-appendix > summary:hover { color: var(--accent); }
+.prose details.post-appendix[open] > summary { border-bottom: 1px solid var(--line); }
+.prose details.post-appendix > :not(summary) { margin-left: 20px; margin-right: 20px; }
+.prose details.post-appendix > :last-child { margin-bottom: 20px; }

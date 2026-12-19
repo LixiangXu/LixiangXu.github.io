@@ -5,7 +5,26 @@
 //    live site never shows draft text. `quarto preview` leaves drafts readable.
 
 const SITE = "https://lixiangxu.github.io";
-const fullRender = Deno.env.get("QUARTO_PROJECT_RENDER_ALL") === "1";
+// Quarto sets QUARTO_PROJECT_RENDER_ALL whenever the files rendered are all the project's inputs.
+// With a single post that includes `quarto preview`, and Quarto tells the script nothing else,
+// so look for "preview" in the command lines of the processes that started this script.
+async function launchedByPreview(): Promise<boolean> {
+  let pid = Deno.ppid;
+  for (let i = 0; i < 6 && pid > 1; i++) {
+    try {
+      const out = await new Deno.Command("ps", { args: ["-o", "ppid=,command=", "-p", String(pid)] }).output();
+      const line = new TextDecoder().decode(out.stdout).trim();
+      const m = line.match(/^(\d+)\s+(.*)$/);
+      if (!m) return false;
+      if (/\bquarto(\.js)?\b.*\spreview(\s|$)/.test(m[2])) return true;
+      pid = Number(m[1]);
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+const fullRender = Deno.env.get("QUARTO_PROJECT_RENDER_ALL") === "1" && !(await launchedByPreview());
 
 type Post = {
   slug: string; title: string; date: string; category: string; summary: string;

@@ -66,6 +66,7 @@
     brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
     star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>',
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   };
   const icon = (name, cls = "") =>
@@ -1029,6 +1030,66 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Contents: highlight the section being read (the last heading above the upper third of the screen)
+    const tocLinks = $$(".post-toc a[href^='#']");
+    if (tocLinks.length) {
+      const targets = tocLinks
+        .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))) }))
+        .filter((t) => t.el);
+      let ticking = false;
+      const spy = () => {
+        ticking = false;
+        const line = window.innerHeight / 3;
+        let current = null;
+        for (const t of targets) if (t.el.getBoundingClientRect().top <= line) current = t;
+        tocLinks.forEach((a) => a.classList.toggle("active", !!current && a === current.a));
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+      spy();
+    }
+
+    // Prompt boxes (::: {.prompt}): a copy icon in the top-right corner, as on GitHub code blocks
+    $$(".prose .prompt").forEach((box) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "prompt-copy";
+      btn.setAttribute("aria-label", "Copy prompt");
+      btn.title = "Copy";
+      btn.innerHTML = icon("copy");
+      btn.addEventListener("click", async () => {
+        // Plain text as typed: paragraphs apart by a blank line, list items as "- " lines (indented when nested)
+        const flat = (el) => el.textContent.replace(/\s+/g, " ").trim();
+        const list = (ul, depth) => [...ul.children].map((li) => {
+          const own = [...li.childNodes].filter((n) => !(n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName)));
+          const line = "  ".repeat(depth) + "- " + own.map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+          const sub = [...li.children].filter((c) => /^(UL|OL)$/.test(c.tagName)).map((c) => list(c, depth + 1));
+          return [line, ...sub].join("\n");
+        }).join("\n");
+        const text = [...box.children]
+          .filter((c) => !c.classList.contains("prompt-copy"))
+          .map((c) => (/^(UL|OL)$/.test(c.tagName) ? list(c, 0) : flat(c)))
+          .filter(Boolean).join("\n\n");
+        let ok = true;
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const ta = Object.assign(document.createElement("textarea"), { value: text });
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand("copy"); ta.remove();
+        }
+        if (!ok) return;
+        btn.innerHTML = icon("check");
+        btn.classList.add("copied");
+        btn.setAttribute("aria-label", "Copied");
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => {
+          btn.innerHTML = icon("copy");
+          btn.classList.remove("copied");
+          btn.setAttribute("aria-label", "Copy prompt");
+        }, 1600);
+      });
+      box.appendChild(btn);
+    });
   }
 
   /* ==================================================================

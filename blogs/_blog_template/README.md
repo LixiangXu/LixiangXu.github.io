@@ -40,9 +40,10 @@ The folder name is the address: `blogs/kyoto-trip/` → `https://lixiangxu.githu
   `noindex` and is left out of `sitemap.xml`.
 - **`quarto preview`:** shows the whole draft, so you can keep writing.
 
-The placeholder is made only by a full `quarto render` (no file name). Rendering or
-previewing a single file leaves the draft readable in `index.html`, so **always run
-`quarto render` before committing.**
+The placeholder is made by a full `quarto render` (no file name), and never by
+`quarto preview`. Rendering a single file leaves the draft readable in `index.html`,
+except while the site has only one post: Quarto then counts that file as the whole
+project. Either way, **always run `quarto render` before committing.**
 
 The repository is public, so the `.qmd` source of a draft can still be read on
 GitHub. Keep anything private out of git until it's ready.

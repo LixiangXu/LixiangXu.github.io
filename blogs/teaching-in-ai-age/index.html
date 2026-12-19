@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="quarto-1.9.38">
+  <title>Teaching Cognitive Psychology with AI: From Zero to End · Lixiang Xu</title>
+  <meta name="description" content="How I used AI to plan and build a whole undergraduate course: syllabus, lecture outlines, slides, in-class games, quizzes, Psychopy labs and their analysis, exams, study maps and a personal report for every student. With the prompts I actually typed.">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1020" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://lixiangxu.github.io/blogs/teaching-in-ai-age/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Teaching Cognitive Psychology with AI: From Zero to End">
+  <meta property="og:description" content="How I used AI to plan and build a whole undergraduate course: syllabus, lecture outlines, slides, in-class games, quizzes, Psychopy labs and their analysis, exams, study maps and a personal report for every student. With the prompts I actually typed.">
+  <meta property="og:url" content="https://lixiangxu.github.io/blogs/teaching-in-ai-age/">
+  <meta property="og:site_name" content="Lixiang Xu">
+  <meta property="og:image" content="https://lixiangxu.github.io/blogs/teaching-in-ai-age/images/slide-todays-map.jpg">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-html-e82cabd1c1379058ebcaccc337c10230.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-c875dbb4c9335aca9cc352e974a4ec92.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="index_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/post.css">
+</head>
+<body data-page="post">
+  <div class="reader-progress" aria-hidden="true"></div>
+  <main id="main">
+    <article class="reader" id="reader" data-slug="teaching-in-ai-age">
+      <a class="back-link" href="../../blogs.html"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>All posts</a>
+      <header id="post-header">
+        <div class="post-meta" data-category="Teaching" data-date="2026-12-19" data-readtime="25">Teaching · 2026-12-19</div>
+        <h1>Teaching Cognitive Psychology with AI: From Zero to End</h1>
+<!--post-summary-start-->
+        <p class="summary">How I used AI to plan and build a whole undergraduate course: syllabus, lecture outlines, slides, in-class games, quizzes, Psychopy labs and their analysis, exams, study maps and a personal report for every student. With the prompts I actually typed.</p>
+<!--post-summary-end-->
+      </header>
+<!--post-body-start-->
+      <nav class="post-toc" aria-label="Contents">
+        <div class="post-toc-title">Contents</div>
+<ul>
+<li><a href="#background" id="toc-background">Background</a></li>
+<li><a href="#textbook-and-syllabus" id="toc-textbook-and-syllabus">Textbook and syllabus</a></li>
+<li><a href="#lecture-preparation" id="toc-lecture-preparation">Lecture preparation</a></li>
+<li><a href="#labs" id="toc-labs">Labs</a></li>
+<li><a href="#exams-and-study-tools" id="toc-exams-and-study-tools">Exams and study tools</a></li>
+<li><a href="#final-reports-for-every-student" id="toc-final-reports-for-every-student">Final reports for every student</a></li>
+<li><a href="#lessons-and-guardrails" id="toc-lessons-and-guardrails">Lessons and guardrails</a></li>
+<li><a href="#whats-next" id="toc-whats-next">What’s next</a></li>
+</ul>
+      </nav>
+      <div class="prose" id="post-body">
+<div class="lead">
+<p>This fall I taught PSY 221, Cognitive Psychology, at Wake Forest. Over the semester I worked with AI on almost every piece of the course: 25 lectures, 10 Psychopy labs, a set of in-class games, two exams with interactive study maps, and a two-page report for each of about 50 students. The AI did most of the building. I made the decisions: what to teach, what to cut, how to illustrate each concept, and what was good enough to put in front of students.</p>
+</div>
+<p>This post walks through the course in the order I built it. Most sections include the <u>prompt I actually typed</u>, copied from my project history. I’ve only trimmed the long ones, and marked each cut with […]. I’m sharing them because the prompts turned out to be the most reusable part. If you teach, you can adapt them to your own course in an afternoon.</p>
+<h2 id="background">Background</h2>
+<h3 id="the-course">The course</h3>
+<p>PSY 221 is an undergraduate introduction of how the mind works: from perception and attention, memory, knowledge, imagery, language, problem solving, reasoning and decision making, emotion, and, at the end, decoding the mind from brain activity and brain-computer interfaces. I taught two sections (221A and 221B) with 75-minute lectures. The textbook was Goldstein’s <em>Cognitive Psychology: Connecting Mind, Research, and Everyday Experience</em> (6th edition).</p>
+<p>Every week, students took part in an online experiment, the instructor (me) analyzed the class data and the students wrote a 3-4 pages lab report to discuss the results. All semester they also worked on a <em>Cognitive Lens</em> project, which applies the course’s ideas to an everyday moment they record on video. The <a href="https://lixiangxu.github.io/teaching/PSY-221/">course page</a> has the syllabus, the lecture list and the labs.</p>
+<h3 id="the-tools">The tools</h3>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>What I used it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Claude Code</strong> (desktop app)</td>
+<td>The workhorse: outlines, slides, demos, labs, analysis notebooks, exams, study maps, reports</td>
+</tr>
+<tr class="even">
+<td><strong>Gemini</strong></td>
+<td>Brainstorming teaching methods, examples and recent research; the textbook, logo and syllabus</td>
+</tr>
+<tr class="odd">
+<td><strong>NotebookLM</strong></td>
+<td>Chapter summaries, turned into audio overviews I listened to on my commute</td>
+</tr>
+<tr class="even">
+<td><strong>Quarto + reveal.js</strong></td>
+<td>Slides written as text files and rendered to self-contained HTML decks</td>
+</tr>
+<tr class="odd">
+<td><strong>PsychoPy / PsychoJS style</strong></td>
+<td>Lab experiments, rebuilt as single-file browser apps</td>
+</tr>
+<tr class="even">
+<td><strong>Python + Jupyter</strong></td>
+<td>Lab data analysis, figures, grade reports</td>
+</tr>
+<tr class="odd">
+<td><strong>Canvas</strong></td>
+<td>Grade exports that fed the reports</td>
+</tr>
+</tbody>
+</table>
+<p>Much of this was <u>vibe coding</u>: I described what I wanted in plain English, looked at the result, and asked for changes. I wrote very little code by hand. What made it work was not the first prompt but the <u>rules files</u>: plain Markdown documents in each project folder (<code>CLAUDE.md</code>, <code>DESIGN_SYSTEM.md</code>, <code>READER.md</code>, <code>EXAM_RULES.md</code>). They hold everything I had already taught the AI about my course, so each new session started from my standards instead of from zero.</p>
+<h3 id="what-i-expected-and-what-i-got">What I expected, and what I got</h3>
+<p>I built the first three lectures by hand. Each took more than eight hours, and I still wasn’t happy with the result. With AI, a whole lecture took less than four hours: reading the chapter, the outline, the in-class activities, the slides and the quizzes.</p>
+<p>Speed wasn’t the only gain. The decks kept one consistent style, and when I had a new idea for a layout, it could be applied everywhere at once. After each lecture, I asked the AI to sum up the new rules, designs and teaching methods we had worked out, and those went into the next lecture.</p>
+<h2 id="textbook-and-syllabus">Textbook and syllabus</h2>
+<h3 id="choosing-the-textbook">Choosing the textbook</h3>
+<p>I chose the textbook by talking it through with Gemini. I described the topics I wanted to cover, and two problems came up quickly:</p>
+<ul>
+<li><strong>Coverage.</strong> Most textbooks cover perception, attention and memory well, but give little room to topics I find the most interesting, such as language and decision making.</li>
+<li><strong>Currency.</strong> AI and neurotechnology move fast. Some textbook content is out of date, and some has been overturned by new evidence. I wanted a book that keeps up with current research.</li>
+</ul>
+<p>On Gemini’s suggestion, I chose Goldstein’s <em>Cognitive Psychology: Connecting Mind, Research, and Everyday Experience</em> (6th edition).</p>
+<h3 id="the-syllabus">The syllabus</h3>
+<div class="columns">
+<div class="column" style="width:34%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/course-logo.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The course logo, made with Gemini."><img src="images/course-logo.webp" class="img-fluid" alt="A mosaic of a human head in profile, filled with symbols for the course topics: an eye, gears, puzzle pieces, speech, letters and a balance scale."></a></p>
+<figcaption>The course logo, made with Gemini.</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:66%;">
+<p>I wrote most of the syllabus myself, in Word. AI helped at the edges:</p>
+<ul>
+<li><strong>The logo</strong> was made by Gemini. The prompt named the course topics and asked for a <u>mosaic</u> style.</li>
+<li><strong>The course schedule table</strong> at the end was generated by AI, along with some small fixes.</li>
+<li><strong>The layout:</strong> Gemini converted the Word file to LaTeX, which I compiled on <a href="https://www.overleaf.com">Overleaf</a>.</li>
+</ul>
+</div>
+</div>
+<div class="live-embed">
+<iframe src="https://lixiangxu.github.io/teaching/PSY-221/Syllabus_PSY221A_2026Fall.pdf" title="PSY 221 syllabus, Fall 2026 (PDF)" loading="lazy" class="tall"></iframe>
+<p><strong>The syllabus (PDF).</strong> <a href="https://lixiangxu.github.io/teaching/PSY-221/Syllabus_PSY221A_2026Fall.pdf" target="_blank">Open the syllabus in a new page ↗</a></p>
+</div>
+<p>The part of the syllabus I most want to highlight is the AI policy:</p>
+<blockquote>
+<p>With the rapid advancement of generative AI technologies, you are welcome to use tools like Gemini or ChatGPT as supplemental learning aids to explore conceptual questions, brainstorm ideas, and broaden your overall understanding of the course material. However, using AI to write or draft any portion of your short lab reports or exam responses is strictly prohibited. All written work submitted for this course must reflect your own independent analysis and critical thinking.</p>
+</blockquote>
+<p>On the first day, I walked students through the syllabus with a slide deck, built with the same Quarto pipeline as the lectures. It covers the learning objectives, the course roadmap, the weekly lab workflow, the Cognitive Lens project, grading, the late-work policy and the AI policy. The <a href="https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html">syllabus deck</a> is on the course page.</p>
+<div class="live-embed">
+<iframe src="https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html" title="PSY 221 syllabus slides" loading="lazy" class="short"></iframe>
+<p><strong>The syllabus deck.</strong> The same Quarto and reveal.js template as every lecture. <a href="https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html" target="_blank">Open the syllabus slides in a new page ↗</a></p>
+</div>
+<h2 id="lecture-preparation">Lecture preparation</h2>
+<p>Each lecture went through three stages: an <u>outline</u> (what to teach, and for how long), the <u>slides</u>, and the <u>activities and quizzes</u> that run inside the slides. Before and during all three, I talked ideas through with Gemini.</p>
+<h3 id="brainstorming-with-gemini">Brainstorming with Gemini</h3>
+<p>Claude built the course. Gemini was the colleague I <u>thought out loud with</u>. I used it most for four things:</p>
+<ul>
+<li><strong>Teaching methods.</strong> How to teach a hard concept: start with a demo or with the definition? Where should students vote, discuss with a neighbor, or work a problem?</li>
+<li><strong>Ideas for illustrations.</strong> A diagram, an analogy or an animation that makes an abstract idea visible.</li>
+<li><strong>Everyday examples.</strong> Examples from students’ own lives (campus, phones, games, roommates) to replace the textbook’s classic ones, which students have already read.</li>
+<li><strong>Recent research.</strong> New findings in neuroscience and AI that connect to the chapter, to show students the field is still moving.</li>
+</ul>
+<p>Here is one exchange, from planning the warm-up for Lecture 21, <em>Judgment and Reasoning</em>:</p>
+<div class="prompt" data-tool="Gemini">
+<p>For the warmup activity at the beginning of this lecture, I want to invite students to do some gambling games, which requires reasoning-judgement-decision. How about twenty-one card game?</p>
+</div>
+<div class="reply" data-tool="Gemini">
+<p>Twenty-One (Blackjack) is an outstanding choice. It sits perfectly at the intersection of your three core topics: students must use reasoning to update probabilities, make a judgment about their likelihood of busting, and execute a decision under risk.</p>
+<p>However, having students play individually in a lecture hall is chaotic and diffuse. To make it a powerful pedagogical tool, you should run it as “The Class vs.&nbsp;The House.” […]</p>
+<ol type="1">
+<li><strong>Deal the Hands:</strong> Deal two cards face up for the Class, and one face up / one face down for yourself (the Dealer).</li>
+<li><strong>The Forced Choice:</strong> Ask the class to vote, by raising hands or using clickers/polling software, whether to Hit (take another card) or Stand (keep their current total).</li>
+<li><strong>The Stakes:</strong> Offer a tiny incentive. […] (Creating real stakes triggers genuine loss aversion.)</li>
+</ol>
+</div>
+<p>The “Class vs.&nbsp;the House” idea is what made the activity work. In the final lecture I’m the dealer, the whole room is one player, and students vote hit or stand by a show of hands. Then I changed one thing: <u>every card is fixed in advance</u>, so each of the three hands sets up one phase. Hand 1 invites a false rule (“a ten is due”), hand 2 a wrong estimate of the deck, and hand 3 a choice between two losses. The game runs inside the slides, with Hit and Stand buttons, and takes about five minutes. Right after it, a debrief slide names what the class just did: reasoning, judgment and decision, the three parts of the chapter.</p>
+<p>These chats were open-ended on purpose. I didn’t ask Gemini for finished material, <u>only for options</u>. The ideas I kept went into the outline, and from there Claude turned them into slides. Every study Gemini suggested was checked on the web before it reached a slide, as the outline rules below require.</p>
+<h3 id="outlines-and-time-management">Outlines and time management</h3>
+<p>Most textbook chapters became two 75-minute lectures. Before any slide existed, I had a detailed outline. For the later chapters I wrote down how I wanted outlines built in a file called <code>READER.md</code>. It sets out the inputs (the chapter PDF and a colleague’s older slides), the structure, the time budget and the standard of evidence. Starting a new chapter then took one line:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Read @READER.md. Different from creating the slides, in this project, you will read the book chapter and create the outlines following requirements.</p>
+</div>
+<p>A few rules from <code>READER.md</code> did most of the work:</p>
+<ul>
+<li><strong>A timing table that sums to exactly 75 minutes</strong>: a 3–4 minute hook, four or five sections of 10–22 minutes, and a 2–4 minute wrap-up. Every section heading repeats its minutes.</li>
+<li><strong>“Beyond the textbook”</strong>: two to four newer studies or everyday examples per section. Each is checked on the web before it goes in: citation, year, journal, design and the exact numbers. Contested or failed-replication findings are flagged.</li>
+<li><strong>Textbook errors are flagged, not repeated.</strong> For example, the chapter gave Pauling’s Nobel Prize as 1914; it was 1954.</li>
+<li><strong>AI is a foil for the cognitive concept, never a topic of its own.</strong> At most five or six touchpoints across two lectures, each tied to a textbook study.</li>
+<li><strong>A colleague’s slides are merged only where they fall inside the chapter</strong>, tagged with the colleague’s name, and the timing table is rebalanced afterwards.</li>
+</ul>
+<p>The outline is a plan, not the final lecture. Here is how Lecture 21, <em>Judgment and Reasoning</em>, ended up in class, after the slides were built and revised:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 30%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Minutes</th>
+<th>Section</th>
+<th>Core topics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>~5</td>
+<td>Warm-up: Twenty-One</td>
+<td>Three fixed hands of blackjack, the class voting hit or stand; then a debrief and Today’s Map</td>
+</tr>
+<tr class="even">
+<td>~18</td>
+<td>I. Induction and heuristics</td>
+<td>Argument strength; representativeness (stereotypes, sample size, base rates); availability and the frequency illusion; illusory correlation</td>
+</tr>
+<tr class="odd">
+<td>~19</td>
+<td>II. Beliefs, evidence, and Bayes</td>
+<td>Myside and confirmation bias, the 2-4-6 task, then a Bayesian synthesis with the mammogram and Monty Hall problems</td>
+</tr>
+<tr class="even">
+<td>~28</td>
+<td>III. Deductive reasoning</td>
+<td>Syllogisms (validity vs truth, Venn diagrams, mental models, belief bias); conditional reasoning and the Wason four-card problem, with a before-and-after class vote</td>
+</tr>
+<tr class="odd">
+<td>Rest</td>
+<td>Summary</td>
+<td>The finished concept map, a review page, four quizzes, and a preview of Lecture 22</td>
+</tr>
+</tbody>
+</table>
+<p>Compared with the first outline, the opening polls became a card game, Bayes got its own place at the end of Section II, and the two deduction sections merged into one.</p>
+<p><strong>From Gemini to Claude.</strong> Early in the semester, I wrote outlines with Gemini. This is the prompt I used for the <em>Conceptual Knowledge</em> chapter:</p>
+<div class="prompt" data-tool="Gemini">
+<p>I’m teaching undergrad cognitive psychology course and the textbook I’m using is Cognitive Psychology ed6 by Goldstein. Now I’m working on lectures for teaching Conceptual knowledge. Here is the outline extracted from the textbook (Lec14_ConceptKnowledge_outline.doc). I also received two pptx files from my colleague from previous lectures.</p>
+<p>Please help reorganize the outline, merge some interesting contents/examples from my colleague’s slides, add some extra contents related to AI models for conceptual knowledge, and cut-off some unnecessary contents. Finally, please assure to fit the contents into two lectures, each one length is within 75 mins and 35 slides. Please also include the concept maps for the two lecture (one integrated map for the two lectures)</p>
+</div>
+<p>Gemini’s outlines were good, but the workflow wasn’t. I had to copy each outline by hand into a <code>.doc</code> or <code>.md</code> file so Claude could read it. And Gemini didn’t keep my rules between chats, so every time I had to explain again who I was, what the course covered and how the time should be split.</p>
+<p>So I moved the outline step to Claude, and kept Gemini for brainstorming. Claude now reads the chapter, follows the rules and the time budget in <code>READER.md</code> without being reminded, and writes an <code>outline.md</code> file that it can use directly to build the slides. All I do is make a few small edits to that file.</p>
+<h3 id="slides-with-quarto-and-reveal.js">Slides with Quarto and reveal.js</h3>
+<p>Every lecture is a plain-text Quarto file that renders to a self-contained reveal.js deck: one HTML file with all images, fonts and interactive demos inside it. I chose text slides mainly because <u>an AI can write and edit text files reliably</u>, and a design system written in Markdown can be applied to every deck the same way.</p>
+<p>Here is how the three options compared for my course:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Quarto + reveal.js</th>
+<th>PowerPoint</th>
+<th>LaTeX Beamer / Overleaf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Editing with AI</strong></td>
+<td>✓ Plain text; the AI edits one line and leaves the rest alone</td>
+<td>✗ Binary file; the AI has to go through a code library and can’t see the layout it produces</td>
+<td>✓ Plain text, but a small mistake can stop the whole deck from compiling</td>
+</tr>
+<tr class="even">
+<td><strong>One style across 25 decks</strong></td>
+<td>✓ One shared stylesheet and a written design system</td>
+<td>~ Slide masters help, but hand edits drift</td>
+<td>✓ A shared theme</td>
+</tr>
+<tr class="odd">
+<td><strong>Interactive demos and games</strong></td>
+<td>✓ HTML and JavaScript run inside the slide</td>
+<td>✗ Needs add-ins, or a switch to another window</td>
+<td>✗ A PDF can’t run code</td>
+</tr>
+<tr class="even">
+<td><strong>Step-by-step reveals</strong></td>
+<td>✓ Fragments</td>
+<td>✓ The richest animations</td>
+<td>~ Overlays, more limited</td>
+</tr>
+<tr class="odd">
+<td><strong>Equations</strong></td>
+<td>✓ LaTeX math</td>
+<td>~ The equation editor</td>
+<td>✓ The best</td>
+</tr>
+<tr class="even">
+<td><strong>Fine-tuning by hand</strong></td>
+<td>✗ Change the code, then re-render</td>
+<td>✓ Drag and drop</td>
+<td>✗ Change the code, then recompile</td>
+</tr>
+<tr class="odd">
+<td><strong>Sharing with students</strong></td>
+<td>✓ One HTML file that opens in any browser; a link on the course page</td>
+<td>~ Needs PowerPoint, or an export to PDF</td>
+<td>✓ A PDF opens anywhere, but it’s static</td>
+</tr>
+<tr class="even">
+<td><strong>Speaker notes</strong></td>
+<td>✓ Speaker view in the browser</td>
+<td>✓ Presenter view</td>
+<td>~ Possible, but awkward</td>
+</tr>
+<tr class="odd">
+<td><strong>Change history</strong></td>
+<td>✓ Git shows every changed line</td>
+<td>✗ No readable history</td>
+<td>✓ Git shows every changed line</td>
+</tr>
+<tr class="even">
+<td><strong>Learning curve</strong></td>
+<td>~ Quarto plus some CSS</td>
+<td>✓ Everyone knows it</td>
+<td>✗ LaTeX, and slow compiles</td>
+</tr>
+<tr class="odd">
+<td><strong>Printing</strong></td>
+<td>~ PDF export works, but not always perfectly</td>
+<td>✓ Built in</td>
+<td>✓ It’s already a PDF</td>
+</tr>
+</tbody>
+</table>
+<p>For me the first three rows decided it. I lose drag-and-drop editing and a perfect PDF, but I let the AI do the editing and I wanted the demos inside the slides, so neither mattered much.</p>
+<p>That design system, <code>DESIGN_SYSTEM.md</code>, grew all semester. It covers column layouts, colored info cards, fragments (click-to-reveal steps), speaker notes, brain figures drawn over a public-domain Gray’s Anatomy image, concept maps, quiz formats and standalone demos. Each time I corrected something on a slide, I asked whether the lesson was general, and if so it went into the file. Near the end of one lecture I asked:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>good, in this project, you learned new skills/rules to add star marks on key content on review page, and generate the worksheet for in-class activities and quizzes. Did you learn anything else? please summarize them</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>yes, I think it’s worth to add those into the <code>DESIGN_SYSTEM.md</code></p>
+<ol type="1">
+<li>Fewer, tighter slides: merge related pages</li>
+<li>Labels on the diagram itself, not in separate cards,</li>
+<li>Click-to-reveal answers</li>
+<li>Deck structure: quizzes go after the review. The final concept map sits on the Summary page with a plain background. […]</li>
+</ol>
+</div>
+<p>The rules file also says to build <u>one slide at a time</u> and wait for my approval before moving on. For a first draft I overrode that rule and asked for the whole deck at once, then refined it slide by slide:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>OVERRIDE RULE: Ignore the ‘one slide at a time’ rule for this prompt. Read CLAUDE.md, DESIGN_SYSTEM.md, and @Chapter09_ConceptualKnowledge/Lec14_Categorization_Theories_and_Behavior.docx . Generate the COMPLETE Quarto RevealJS presentation for all slides in the outline at once and write it directly to Chapter09_ConceptualKnowledge/Lec14_Categorization_Theories_and_Behavior.qmd. Ensure all design, column, fragment, and interactive HTML/JS/SVG animation rules from DESIGN_SYSTEM.md are applied across the entire deck.</p>
+</div>
+<p>The refining was where most of my time went, and it was ordinary teaching judgment, one slide at a time:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>for the page “concept and category”, the example of “Dog” was from the textbook. Replace it with another example not from the textbook</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>for page “Wittgenstein: Define a”Game”“, I’m not familiar with ring-around-the-rosy, replace with another game, that matches the features: true for two or more players and luck, false for all the other features</p>
+</div>
+<p>Every lecture opens with <u>Today’s Map</u>, a <u>concept map</u> of the whole lecture revealed one section per click. Each section starts with the same map and a “you are here” marker, and the lecture ends on the finished map, with a review page that stars the key concepts. Those stars matter later: quizzes and exams test only starred concepts.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/slide-todays-map.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Today’s Map: the whole lecture on one slide, with the big idea underneath."><img src="images/slide-todays-map.jpg" class="img-fluid" alt="Today’s Map: the whole lecture on one slide, with the big idea underneath."></a></p>
+<figcaption>Today’s Map: the whole lecture on one slide, with the big idea underneath.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/slide-section-map.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="A section title slide: the same map, with the current section highlighted."><img src="images/slide-section-map.jpg" class="img-fluid" alt="A section title slide: the same map, with the current section highlighted."></a></p>
+<figcaption>A section title slide: the same map, with the current section highlighted.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/slide-venn.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="A content slide: the Venn-diagram check for a syllogism, built up in four clicks."><img src="images/slide-venn.jpg" class="img-fluid" alt="A content slide: the Venn-diagram check for a syllogism, built up in four clicks."></a></p>
+<figcaption>A content slide: the Venn-diagram check for a syllogism, built up in four clicks.</figcaption>
+</figure>
+</div>
+<p>All the decks are on the <a href="https://lixiangxu.github.io/teaching/PSY-221/">PSY 221 course page</a>.</p>
+<h3 id="in-class-activities">In-class activities</h3>
+<p>This is the part of the course I’m proudest of, and the part AI changed the most.</p>
+<p><strong>Why build activities at all?</strong> In a lecture, students hear about a phenomenon. In an activity, they <em>produce</em> it, and then the lecture explains what just happened to them. A student who has just lost a rock-paper-scissors game to a bot remembers what “predictable behavior” means far better than one who has read the definition.</p>
+<p><strong>Why not just use polls?</strong> I used Poll Everywhere too. It’s good for collecting answers, but every question looks the same: a stem, four options and a bar chart. A custom demo can be a card game, a bomb to defuse or a learning bot, built around the exact concept of the day. Because each demo is a single self-contained HTML file, it runs inside the slide deck with no account, no login and no network. Before AI, building a custom game for one 75-minute lecture was never worth the time. Now it takes an afternoon of back-and-forth, so I built one for most lectures.</p>
+<p>The demos are vanilla HTML and JavaScript with no dependencies, written under a short set of rules in the design system (no pop-ups that freeze the presentation, everything scales to its frame, colors from the deck palette). Several also live on my <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/">labs site</a> so students can play on their phones by scanning a QR code on the slide.</p>
+<h4 id="defuse-the-bomb-language">Defuse the Bomb (Language)</h4>
+<p>In the language lecture, pairs of students play a cooperative game: one sees the bomb, the other sees only the manual, and they can only talk. It is a fast, noisy way to feel what communication really needs: shared reference, turn-taking and repair. The idea grew out of a slide revision:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Could the “Defuse the bomb” demo html file run standalone? I plan to host it on my github page so students (defuser) could operate directly online</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>That looks good, use this activity to replace the warm-up activity. Generate two QR codes, left one for link to #Bomb and right one to #Manual. […]</p>
+</div>
+<div class="live-embed">
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Defuse_the_Bomb/index.html" title="Defuse the Bomb, an in-class language game" loading="lazy" class="tall"></iframe>
+<p><strong>Defuse the Bomb.</strong> A two-person game: one player sees the bomb, the other sees only the manual, and they have to talk to defuse it. <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/Defuse_the_Bomb/index.html" target="_blank">Open Defuse the Bomb in a new page ↗</a></p>
+</div>
+<h4 id="beat-the-bot-decision-making">Beat the Bot (Decision making)</h4>
+<p>For decision making, I wanted students to see that human choices are less random than they feel:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>“Beat AI” I want to discuss AI works better on decision making than human (I plan to ask one student to play rock-paper-scissor game with AI bot and show that the Bot will get high win rate soon without cheating), and can we measure how far human decisions are from AI decisions</p>
+</div>
+<p>The bot learns each player’s habits from their recent moves and <u>locks its move before the student chooses</u>, so it can’t cheat. A volunteer played it in front of the class, and the bot’s win rate climbed within a minute. The next slide was an open discussion: are AI decisions more reliable, more predictable, fairer?</p>
+<div class="live-embed">
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Beat_the_Bot/index.html" title="Beat the Bot, rock paper scissors against a learning bot" loading="lazy"></iframe>
+<p><strong>Beat the Bot.</strong> Rock, paper, scissors against a program that learns your habits and commits to its move before you choose. <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/Beat_the_Bot/index.html" target="_blank">Open Beat the Bot in a new page ↗</a></p>
+</div>
+<h4 id="encode-decode-decoding-the-mind">Encode / Decode (Decoding the mind)</h4>
+<p>The decoding lecture opens with a pair game: the Encoder invents a rule that turns pictures into numbers, and the Decoder turns the numbers back into pictures. In round 2 the rule stays secret, which is the brain-decoding problem in miniature.</p>
+<div class="prompt" data-tool="Claude Code">
+<p>for the warm-up activity, I’m thinking about a encryption-decryption task. The students would work in a pair. Student A defines a rule to encrypt a list of images to some numbers, then A shares the rule with student B. student B will use the rule to decrypt the original images. Please build such a in-class activity. I’ll push it on my github page.</p>
+</div>
+<div class="live-embed">
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Encode_Decode/index.html" title="Encode and Decode, a two-person code game" loading="lazy"></iframe>
+<p><strong>Encode / Decode.</strong> A two-person code game about the logic of brain decoding. <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/Encode_Decode/index.html" target="_blank">Open Encode / Decode in a new page ↗</a></p>
+</div>
+<h4 id="more-from-the-semester">More from the semester</h4>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Twenty-One</a></li><li><a href="#tabset-1-2">Push the Box</a></li><li><a href="#tabset-1-3">Memory demos</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<p>The reasoning lecture opens with a card game: I deal, and the whole room votes to hit or stand. The cards are fixed in advance, so the three hands take the class through reasoning, judgment and decision, the three parts of the chapter. The idea came from the Gemini exchange in <a href="#brainstorming-with-gemini">Brainstorming with Gemini</a>.</p>
+<div class="prompt" data-tool="Claude Code">
+<p>for the twenty-one game, for hand 1, 2, and 3, enable two buttons “HIT” “STAND”. I will ask students to vote/raise hand for hit or stand, then I will click the button to reveal the results.</p>
+</div>
+<p><a href="images/slide-twenty-one.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/slide-twenty-one.jpg" class="img-fluid"></a></p>
+</div>
+<div id="tabset-1-2">
+<p>A three-level box-pushing puzzle for the problem-solving lecture: you can push boxes but never pull them, so a single careless move makes the level unsolvable. It’s a quick way to feel planning, subgoals and dead ends.</p>
+<p><a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/Push_the_Box/index.html" target="_blank">Open Push the Box in a new page ↗</a></p>
+</div>
+<div id="tabset-1-3">
+<p>Short-term memory got a set of small classroom experiments built into the slides: a digit-span trainer, a serial-position word list, and a Peterson &amp; Peterson trial with a countdown distractor.</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Page “The Magic Number 7±2 (Miller, 1956)”, I want to do a in-class demo: digit span. Click a button (play) to display a list of digits for 0.5 second and then hide the digits, the button text -&gt; recall. click another button to reveal it. include a button to increase or decrease the number of digits by 1. The init length is 4.</p>
+</div>
+</div>
+</div>
+</div>
+<h4 id="what-students-said">What students said</h4>
+<div class="pullquote">
+<p>“I really liked how he would include activities and real-life examples in the slides. It helped the information resonate with me.”</p>
+<p>— PSY 221 student, Fall 2026</p>
+</div>
+<div class="pullquote">
+<p>“How clear and interactive the slides were”</p>
+<p>— PSY 221 student, Fall 2026</p>
+</div>
+<div class="pullquote">
+<p>“I really like how he formats his slideshows and the fun examples he uses. It helps me remember the info and helps with looking back on studying the info.”</p>
+<p>— PSY 221 student, Fall 2026</p>
+</div>
+<h3 id="quizzes">Quizzes</h3>
+<p>Each lecture ends with three or four quizzes, after the review page. The rules, from the design system:</p>
+<ul>
+<li><strong>Test only the starred key concepts</strong>, and name the concept each item tests in the speaker notes.</li>
+<li><strong>Write new scenarios.</strong> Never reuse the lecture’s or the textbook’s examples.</li>
+<li><strong>No distractor that echoes another key concept’s name.</strong></li>
+<li><strong>Every quiz has a Show-answer button</strong>, and the notes explain why each wrong option is wrong.</li>
+</ul>
+<p>These rules came from catching the same problems more than once:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>regenerate the quizzes following the list of key concepts. add two more quizzes. do not use examples from the textbook or slides</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>remake quiz 4 into a new form: 2x2 table. ask the students to place the arguments into each block: valid /invalid and truth/not truth</p>
+</div>
+<p>There are four formats: multiple choice, true/false, matching with lines, and the two-by-two sorting grid below. In class, students sort the items on a paper worksheet first; then I click each item and its chip pops into the right box.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/slide-quiz-grid.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="The two-by-two quiz: is the argument valid, and is its conclusion true? Each item lands in one of four boxes."><img src="images/slide-quiz-grid.jpg" class="img-fluid" alt="The two-by-two quiz: is the argument valid, and is its conclusion true? Each item lands in one of four boxes."></a></p>
+<figcaption>The two-by-two quiz: is the argument valid, and is its conclusion true? Each item lands in one of four boxes.</figcaption>
+</figure>
+</div>
+<p>The AI also turned each lecture’s warm-up and quizzes into a two-page printable worksheet, so students had something to write on.</p>
+<h2 id="labs">Labs</h2>
+<h3 id="browser-experiments">Browser experiments</h3>
+<p>PSY 221 has ten labs, one a week, plus a demo lab in the first week. Each is a classic cognitive experiment that students run on themselves:</p>
+<ol type="1">
+<li>Feature Search</li>
+<li>Stroop Effect</li>
+<li>Spatial Span and N-Back</li>
+<li>Generation Effect</li>
+<li>DRM False Memory</li>
+<li>Dot-Pattern Categories</li>
+<li>Visual Imagery</li>
+<li>Remote Associates Test</li>
+<li>Risk Preference (framing and prospect theory)</li>
+<li>Emotional Stroop</li>
+</ol>
+<p>Each one is a <u>single HTML file</u> that runs in the browser with no installation. Students do it at home, and a CSV of their data downloads automatically at the end. They’re all on the <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/">labs site</a>.</p>
+<p>The first prompts read like a methods section. Here is the start of the DRM prompt:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Please write a complete, self-contained, single-file HTML/JavaScript/CSS experiment for a cognitive psychology laboratory on the DRM (Deese-Roediger-McDermott) False Memory paradigm.</p>
+<p>Visual &amp; Aesthetic Requirements (PsychoPy Style)</p>
+<ul>
+<li>Background Color: Medium grey (<code>#7F7F7F</code>).</li>
+<li>Text Color: Crisp white (<code>#FFFFFF</code>). […]</li>
+</ul>
+<p>Stimuli Sets (Embedded JavaScript Arrays)</p>
+<ol type="1">
+<li>Study Phase Stimuli (30 words presented in 2 sequential list blocks): “SWEET” List (15 words): Sugar, Candy, Sour, Taste, […]</li>
+<li>Test Phase Stimuli (28 randomized trials): […]</li>
+</ol>
+<p>Phase 1: Encoding Phase (30 trials). Display each word centered in large white text for 1200 ms, followed by a 300 ms blank screen […]</p>
+<p>Phase 2: Mini-Tetris Distractor (2.5 minutes / 150 seconds) […]</p>
+</div>
+<p>As with the slides, the important part became the lab folder’s <code>CLAUDE.md</code>. After the first few labs, I wrote down every rule I’d had to repeat, and every later lab followed them automatically:</p>
+<ul>
+<li><strong>A <code>?debug=1</code> test mode.</strong> Add it to the address and the whole experiment runs in a minute or two, with a “DEBUG MODE” badge and <code>DEBUG_</code> in the data file name. The trial count and data format stay the same, so I can test the analysis on debug data.</li>
+<li><strong>Download the data automatically</strong> at the end, with a backup button.</li>
+<li><strong>A random six-digit participant ID</strong> pre-filled, like PsychoPy Builder.</li>
+<li><strong>One PsychoPy-style data file</strong> covering every phase: one row per trial, PsychoPy’s column names and order, loop counters, frame-locked timing, and session info on every row.</li>
+</ul>
+<p>That last rule is what made the analysis easy: every lab’s data looked like data from a real PsychoPy experiment.</p>
+<h3 id="analyzing-the-class-data-with-ai">Analyzing the class data with AI</h3>
+<p>After each lab, students submitted their CSV files, and I pooled them per section to show the class its own results the next week. Each lab got a Jupyter notebook, also written by Claude, in a separate project with its own <code>CLAUDE.md</code>. The prompt for the first one shows the pattern: describe the data, the exclusions and the plot.</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Now let’s work on the Lab02_StroopEffect specificly. Read CLAUDE.md, extract data (all .csv files from Data/submissions-221A/), calculate mean reaction time for each participant (each file) for each task (color_stroop, numerical_stroop, spatial_stroop) and for each condition (congruent and incongruent), exclude all incorrect responses, and then display the all class data in violin plots to compare the mean reaction time distribution between congruent and incongruent conditions for all 3 tasks.</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>reorganize the table: 5 columns: Stroop task, congruent mean, incongruent mean, congruent std, incongruent std; 3 rows: Color , Numerical, Spatial; title: Stroop Effect: Reaction Time Summary</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/lab-stroop.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="The Stroop lab for one section: each dot is a student’s mean reaction time, with the summary table on the figure itself."><img src="images/lab-stroop.jpg" class="img-fluid" alt="The Stroop lab for one section: each dot is a student’s mean reaction time, with the summary table on the figure itself."></a></p>
+<figcaption>The Stroop lab for one section: each dot is a student’s mean reaction time, with the summary table on the figure itself.</figcaption>
+</figure>
+</div>
+<p>For the harder labs, I asked for a plan before any code:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Now let’s work on the Lab03_SpatialSpan specifically. This experiment includes 3 tasks: Corsi spatial span, backward Corsi spatial span, and n-back spatial span tasks. Please propose the methods to calculate 3 different memory spans. Wait for my approval. […]</p>
+</div>
+<p>By the end of the semester the notebooks had grown well beyond a class plot. The Visual Imagery lab has screening for invalid trials, mixed models, and a figure showing where students <em>imagined</em> a thrown ball landing, a ripple spreading and a shadow falling. The Risk Preference lab fits five nested prospect-theory models to each student, with a parameter-recovery simulation. The analysis notebook doubled as teaching material: students could see how their raw clicks became a result.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/lab-imagery.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="The Visual Imagery lab, all students pooled: mean responses for each sentence description."><img src="images/lab-imagery.jpg" class="wide img-fluid" alt="The Visual Imagery lab, all students pooled: mean responses for each sentence description."></a></p>
+<figcaption>The Visual Imagery lab, all students pooled: mean responses for each sentence description.</figcaption>
+</figure>
+</div>
+<div class="note-box note-warning">
+<div class="note-title">
+Privacy
+</div>
+<div class="note-content">
+<p>The notebooks never print a student’s name. Each lab’s figures show class-level results only, and the files stayed on my computer.</p>
+</div>
+</div>
+<h2 id="exams-and-study-tools">Exams and study tools</h2>
+<h3 id="writing-the-exams">Writing the exams</h3>
+<p>I wrote both exams with Claude, one question type at a time, in conversation. I won’t show any real questions here, but the prompts and rules are worth sharing, because most of them are about <u>fairness</u>. The midterm started like this:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>basing on the concept maps and the key concepts (with start marks) on review pages, I want to generate questions for the midterm exam.</p>
+<p>The test is around 45 mins, and I plan to include the following formats of questions:</p>
+<ul>
+<li>10 multiple choice questions</li>
+<li>1 matching question with four examples</li>
+<li>one sentence-tagging question</li>
+<li>two True/false with explanation</li>
+<li>one short essay with sketch</li>
+</ul>
+<p>Let’s work on one by one: […]</p>
+</div>
+<p>The first draft had a classic flaw, and fixing it became a permanent rule:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>In the questions listed above, the correct answers are always the longest ones. Please rephrase them to avoid such kind of spoil</p>
+</div>
+<p>The page layout and the two versions came in one prompt:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Now let’s generate the doc files with all 5 parts of questions + bonus question.</p>
+<ul>
+<li>For page layout, ask students fill in information at the top: first name, last name, SID, date.</li>
+<li>For each type of question, explain the tasks, for example, for multiple choice questions, they should select one of the four choices.</li>
+<li>Label the points of each question as well.</li>
+<li>At the beginning of multiple choice question, generate a blank table for students to fill in their answer.</li>
+<li>Two copies of test doc files, containing the same set of questions, but different order of choices (different character for correct response)</li>
+<li>Another two doc files for the instructor, including the correct answer, rubrics. These will be released to students after exam</li>
+</ul>
+</div>
+<p>When the midterm was done, I asked for everything we’d learned to be saved as <code>EXAM_RULES.md</code>, for the final only. These are the rules I’d keep for any exam:</p>
+<ul>
+<li><strong>Option length never gives the answer away.</strong> The correct option is never the longest; all options match in length and grammar, and the correct letters are spread across A–D.</li>
+<li><strong>New, everyday scenarios</strong>: campus life, games, roommates, phones. The classic study belongs in the answer key’s explanation, not in the question.</li>
+<li><strong>Test only what was taught</strong>, and prefer the starred concepts.</li>
+<li><strong>Never name the graded concept in the prompt</strong> when naming it earns points.</li>
+<li><strong>Single-concept questions first, then integrative ones</strong> that combine two or more concepts.</li>
+<li><strong>Put the rubric in the student-facing prompt</strong>, worded so it doesn’t reveal the answer.</li>
+<li><strong>Two versions with the same questions</strong>: multiple-choice options and matching lists reshuffled so every correct letter differs, with each key checked against its own version.</li>
+<li><strong>Answer keys are written for students</strong>, because they’re released after the exam: explanations refer to content, not to option letters.</li>
+<li><strong>Practice questions never leak exam content.</strong></li>
+<li><strong>A hand-edited Word file is the master.</strong> Changes are inserted into it, never regenerated over it.</li>
+</ul>
+<p>The final added more points (160), a 2×2-table question type borrowed from the in-class quiz, sketch problems, and a bonus question:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Now let’s work on generating questions for final exam. […]</p>
+<ul>
+<li>For the final exam, it lasts 80 mins and more points (160 total points), covering most key concepts after mid-term (lecture 14 - 24).</li>
+<li>I want to include more multiple choice and a new type of question: 2x2 table and fill-in examples (similar to quiz 2 in […]Lec21_Judgment_and_Reasoning.pdf ), and probably one more sketch problem</li>
+<li>the final exam only tests on key concepts after mid-term, but the problem description phrases/background could still base on concepts from earlier lectures.</li>
+<li>[…]</li>
+</ul>
+<p>Now propose your planed questions</p>
+</div>
+<h3 id="study-maps">Study maps</h3>
+<p>For review, I didn’t want another summary PDF. I asked for an interactive map of the whole course:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>You are building an interactive study tool for an undergraduate cognitive psychology midterm. The contents cover from lecture 01 to lecture 13. Step one: Read the concept maps and review page for key concepts. Step two: combine all 13 maps into one master knowledge graph, explicitly linking cross-chapter concepts, for example double dissociation appearing in both cognitive neuroscience and memory chapters, or attention models connecting to working memory. Step three: The page should include: for each node, click on it (the + sign) to expand to the next level child nodes and click on the node (now - sign) to collapse them. For each key concept with definition, inlcuding flashcards with term on one side and definition on the other, and hyperlinks between related concepts across chapters so clicking a term jumps to its definition elsewhere. […]</p>
+<ul>
+<li>Use a clean, readable layout suitable for a laptop screen.</li>
+<li>the final html file could run without dependencies.</li>
+<li>Ask me any clarifying questions before generating.</li>
+</ul>
+</div>
+<p>The result is one HTML file: the course as a tree you can expand, every lecture’s own concept map (copied exactly from the slides, not redrawn), cross-lecture links, and a flashcard study deck with “mark known”. For the final I extended it:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>similar to @Mid-term/PSY221_Midterm_Map.html , update the lecture 14-24</p>
+<ul>
+<li>assure the key concepts are marked with star</li>
+<li>add a tool “in-class quizzes” to call the quizzes from all lecture slides</li>
+<li>emphasize the connections between basic cognitive functions (chapter 1-8) and high cognitive functions (all later chapters)</li>
+<li>Put the new chapters (after mid-term) into another layer (hierarchy) for better visualization</li>
+</ul>
+</div>
+<div class="live-embed">
+<iframe src="maps/PSY221_Final_Map.html" title="PSY 221 final exam study map" loading="lazy" class="tall"></iframe>
+<p><strong>Final exam map.</strong> Lectures 1–24 in two layers, cross-links from basic to higher cognition, flashcards, and every in-class quiz in one place. <a href="maps/PSY221_Final_Map.html" target="_blank">Open the final exam map in a new page ↗</a></p>
+</div>
+<div class="live-embed">
+<iframe src="maps/PSY221_Midterm_Map.html" title="PSY 221 midterm study map" loading="lazy" class="short"></iframe>
+<p><strong>Midterm map.</strong> The first version, for Lectures 1–13. <a href="maps/PSY221_Midterm_Map.html" target="_blank">Open the midterm map in a new page ↗</a></p>
+</div>
+<h2 id="final-reports-for-every-student">Final reports for every student</h2>
+<p>At the end of the semester I wanted every student to get more than a letter in Canvas. The first prompt set up the pipeline:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>In this directory, I want to extract my students’ final exam scores and update them to the canvas page. Here are the tasks for you:</p>
+<ol type="1">
+<li>read @scans/ scans of every student’s final exam first page, read the information: student’s first name and last name, sid, class section A or B if included, scores for each part. Assure their name and class section matches the csv files in @grades/</li>
+<li>for each student, generate a report (.pdf) file, named with their first name - last name - section, including their information and the scores table […]</li>
+<li>run simple stats to show all students scores on each part. generate report plots to embedded into each student’s report file,</li>
+<li>todo in the future, draft an email for each student to include their file</li>
+</ol>
+</div>
+<p>The script reads my handwritten scores from the scanned cover pages, matches each exam to the Canvas roster by student ID (and stops if anything doesn’t match), and builds a two-page PDF. Page 1 is the final exam: each part against the class distribution. Page 2 is the whole course: the letter grade, a ring chart of every grading component, the change from midterm to final, and a short written summary.</p>
+<div class="prompt" data-tool="Claude Code">
+<p>update students report with complete grades, show their label grade with a huge font-size and colors […]. Write a short summary (2-3 sentences) to summarize each students performance, how their outcome matches the learning objectives, and how their improvements/growth from cognitive lens project part 1 to 2 […]</p>
+</div>
+<p>I read and edited every summary before anything went out. The AI then drafted one email per student with their report attached, as drafts in my mail app. <u>Nothing was sent automatically</u>; I checked each one and clicked Send myself.</p>
+<p>Here is the report for a student who doesn’t exist. <em>Claude AI</em>’s own scores are made up. The class it’s compared with is my real class, with every name and ID removed, so the means, medians and distributions are close to the real ones. The real script made it.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/report-page1.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Page 1: the final exam, part by part, against the class."><img src="images/report-page1.jpg" class="img-fluid" alt="Page 1: the final exam, part by part, against the class."></a></p>
+<figcaption>Page 1: the final exam, part by part, against the class.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/report-page2.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Page 2: the course grade, the grading components, and midterm to final."><img src="images/report-page2.jpg" class="img-fluid" alt="Page 2: the course grade, the grading components, and midterm to final."></a></p>
+<figcaption>Page 2: the course grade, the grading components, and midterm to final.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p><a href="images/sample-report-Claude-AI.pdf" target="_blank">Download the sample report (PDF)</a></p>
+<h2 id="lessons-and-guardrails">Lessons and guardrails</h2>
+<h3 id="where-ai-saved-the-most-time">Where AI saved the most time</h3>
+<ul>
+<li><strong>Layout and formatting.</strong> I no longer nudge numbers by hand to make a slide fit. I tell Claude to <u>fit the page</u>, and the design rules say how.</li>
+<li><strong>Programming.</strong> The in-class activities and the labs are real software, and I <u>didn’t write or debug any of it</u> myself.</li>
+</ul>
+<p>The time I saved <u>went back into the teaching</u>: the content, the structure of each lecture, and the ideas behind the activities.</p>
+<h3 id="where-i-corrected-it-most">Where I corrected it most</h3>
+<ul>
+<li><strong>Slides that say too much.</strong> AI-generated slides are <u>always too dense</u>, with too many words and sentences that run too long. I rewrote and trimmed them until no page felt overwhelming. This was also <u>my students’ most common complaint</u>.</li>
+<li><strong>The wrong key concepts.</strong> The AI often <u>missed the concepts I expected to be the key ones</u>, and I had to point them out myself.</li>
+<li><strong>Textbook examples.</strong> Left alone, the AI reaches for the textbook’s own examples, which students have already read. I asked for <u>new, everyday examples</u> more often than for anything else.</li>
+</ul>
+<h3 id="guardrails">Guardrails</h3>
+<p><strong>The rules files are the real product.</strong> A good first prompt helps once. A rule written into <code>CLAUDE.md</code> or <code>DESIGN_SYSTEM.md</code> <u>helps every session after it</u>. Whenever I corrected the same thing twice, it became a rule.</p>
+<p><strong>Verify every claim.</strong> Lecture content that cites a study is <u>checked on the web</u> before it goes on a slide, and the AI says in its reply what it checked. It caught real errors, including one in the textbook.</p>
+<p><strong>Approve one piece at a time.</strong> One slide, one question type, one lab. Generating everything at once is fast for a first draft, but <u>the teaching happens in the revisions</u>.</p>
+<p><strong>Keep students out of the prompt where you can.</strong> <u>Student data stayed on my machine</u>. Grading and reports ran as local scripts with privacy rules in the project files, and every message to a student was a draft I sent myself.</p>
+<h2 id="whats-next">What’s next</h2>
+<p>My <u>students’ feedback</u> gave me a clear list for next time:</p>
+<ul>
+<li><strong>Shorter slides.</strong> Fewer pages, and fewer words on each page.</li>
+<li><strong>Lighter lab reports.</strong> Half the current workload.</li>
+<li><strong>Graded quizzes.</strong> A few of the in-class quizzes will count toward the grade.</li>
+<li><strong>More activities.</strong> New in-class games to keep students engaged and attending class.</li>
+</ul>
+<p>If you teach and want to try any of this, <u>the rules and template files</u> are the best place to start, and I’ll put them on GitHub soon. The course template I now reuse for new courses is already on <a href="https://github.com/LixiangXu/teaching">GitHub</a>, and the labs and in-class games are on the <a href="https://lixiangxu.github.io/Cognitive-Psychology-labs/">labs site</a>.</p>
+<p>I’d love to hear from you. <u>Leave a comment below</u> on how you teach with an AI copilot, or how these approaches could be better.</p>
+<details class="post-appendix">
+<summary>How this post was made: the prompts and rules</summary>
+<p>I wrote this post the same way I built the course: in conversation with Claude Code, with rules I set at the start and corrections along the way. Here are the prompts and the rules.</p>
+<h3 id="the-first-prompt">The first prompt</h3>
+<div class="prompt" data-tool="Claude Code">
+<p>Now I want to write a blog to share how I use AI in teaching. For contents, check @QuartoSlides-Claude for the details about how I used AI to generate course syllabus, lecture slides, in-class activities, quizzes, labs, exam questions and review tools, final report for each student etc. The contents could be organized as:</p>
+<ul>
+<li>Background: the course (PSY 221 cognitive psychology) description, tools used, outcome/expectation</li>
+<li>Syllabus and textbook selection</li>
+<li>Lecture preparation:
+<ul>
+<li>Outline and time management for each lecture</li>
+<li>Lecture slides with quarto + revealjs, link to my course page</li>
+<li>in-class activities: motivation, benefits compared to classic methods and even Poll Everywhere; show examples (defuse the bomb, rock-scissor-paper game …)</li>
+<li>quizzes</li>
+</ul></li>
+<li>labs: check @PsychopyLabs for contents and examples</li>
+<li>exam questions and review tools […]</li>
+<li>final report […]</li>
+</ul>
+<p>For blog format, check @[Homepage blog section redesign]</p>
+<p>Before write files, propose everything first and ask for my approval</p>
+</div>
+<p>Claude read the course projects and my earlier sessions, then proposed an outline, the embeds, the images and a list of open questions. Nothing was written until I approved it.</p>
+<h3 id="what-i-changed-in-the-proposal">What I changed in the proposal</h3>
+<div class="prompt" data-tool="Claude Code">
+<ul>
+<li>For tags, add something related to vibe coding</li>
+<li>For tools, include gemini and notebookLLM</li>
+<li>For lecture outline, I also asked gemini to read the book chapter and generate an outline […]</li>
+<li>For in-class activities, I plan to put my students feedback (very positive) as quote here. leave some placeholder for them.</li>
+<li>For labs: include how I used AI to analyze their data and generate plots.</li>
+<li>Assure that, for most of the sections, include the key prompt text I used in real projects</li>
+</ul>
+<p>[…]</p>
+<ul>
+<li>Embeds: embed the live demos, add caption/description below it with a link to click and open a new page. Same for study maps.</li>
+<li>Exam content: no real question, just show the prompts and rules I used to generate the questions.</li>
+<li>Mock report: yes, a fake one, with a fake student name (easy to be distinguished as a fake name, for example Claude AI)</li>
+</ul>
+<p>Add a reading navigation bar (section heads) on the right side for convenience</p>
+</div>
+<h3 id="rules-for-the-writing">Rules for the writing</h3>
+<ul>
+<li><strong>My voice.</strong> First person. The plan was about 2,500 to 3,500 words; the post ended up near 4,300 words of text, plus the prompts, the tables and this appendix. Where only I could say it, Claude left a marked placeholder instead of inventing it.</li>
+<li><strong>Real prompts.</strong> Prompts are copied from my project history, trimmed only where marked with […].</li>
+<li><strong>Rephrase and simplify.</strong> I wrote several sections in my own words first, then asked Claude to rephrase and simplify them without changing what I meant.</li>
+<li><strong>Bold for heads, underline for key words.</strong> Bold is kept for headings and the lead-in of a bullet or paragraph. Key words inside sentences are underlined.</li>
+<li><strong>No instructions to the reader.</strong> Captions describe; they don’t say “hover” or “click”.</li>
+<li><strong>Every embed has a caption</strong> and a link that opens it in a new page.</li>
+</ul>
+<h3 id="rules-for-privacy-and-accuracy">Rules for privacy and accuracy</h3>
+<ul>
+<li><strong>No real exam questions.</strong> Only the prompts and the rules used to write them.</li>
+<li><strong>No hints at exam content.</strong> A bonus-question topic that appeared in a report and a prompt was removed.</li>
+<li><strong>A fake student.</strong> The sample report belongs to “Claude AI”. Its class statistics come from the real class with every name and ID removed, so they look like the real ones.</li>
+<li><strong>No student names, IDs or scores</strong> anywhere in the post.</li>
+<li><strong>Checked against the source.</strong> Facts come from the course files, not from memory. For example, the Lecture 21 timing table was first taken from an early outline; I pointed out it wasn’t the final lecture, and it was rebuilt from the slides as taught.</li>
+</ul>
+<h3 id="rules-for-the-page">Rules for the page</h3>
+<ul>
+<li><strong>A Quarto post</strong> in its own folder, rendered with my site’s template, and kept as a draft until it’s ready.</li>
+<li><strong>A contents rail</strong> on the right on wide screens.</li>
+<li><strong>Prompt and reply boxes</strong> for prompts and AI answers, labeled with the tool.</li>
+<li><strong>Side-by-side columns</strong> for a picture next to its text.</li>
+<li><strong>A comparison table</strong> instead of a paragraph of pros and cons.</li>
+</ul>
+<h3 id="follow-up-prompts">Follow-up prompts</h3>
+<p>Most of the work after the first draft was short requests like these:</p>
+<div class="prompt" data-tool="Claude Code">
+<ul>
+<li>for the student report and final exam first page, the row “bayesian inference” leaks the question content, hide it for me in this blog</li>
+<li>for the example of student report, for the class final exam grades distribution, mean, median, each parts, just use those similar to the real one.</li>
+<li>some contents “What I expected, and what I got” and “Textbook and syllabus” were updated. Help me rephrase and simplify them</li>
+<li>add underlines to some keywords/contents, such as mosaic style, concept map. replace the bold key words with underlines because the section heads or bulletin heads are bold</li>
+<li>the example of timing table of Lecture 21 is not good because in the real lecture, that’s not the final outlines.</li>
+<li>for why using quarto + reveal.js instead of PowerPoint or latex/overleaf, show the pros and cons in comparison in a table</li>
+<li>shorter the Gemini row, and add a subsection in lecture preparation to talk about how I use Gemini to improve pedagogy methods and brainstorm ideas</li>
+<li>summarize the rules and prompts used to generate this blog file. Format it as <code>.md</code> and append it to end of this blog. Default hide, Click to show it.</li>
+</ul>
+</div>
+</details>
+      </div>
+<!--post-body-end-->
+      <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+      <section class="comments" id="comments" aria-label="Comments" hidden="">
+        <h2>Comments</h2>
+        <div class="giscus"></div>
+      </section>
+    </article>
+  </main>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+  <script src="../../js/main.js" defer=""></script>
+
+
+</body></html>

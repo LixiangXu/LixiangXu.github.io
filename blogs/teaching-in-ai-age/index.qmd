@@ -1,0 +1,621 @@
+---
+title: "Teaching Cognitive Psychology with AI: From Zero to End"
+date: 2026-12-19
+categories: [Teaching, AI]
+tags: [vibe coding, vibe teaching, Claude Code, Gemini, NotebookLM, Quarto, reveal.js, PsychoPy, PSY 221, cognitive psychology, prompts]
+description: "How I used AI to plan and build a whole undergraduate course: syllabus, lecture outlines, slides, in-class games, quizzes, Psychopy labs and their analysis, exams, study maps and a personal report for every student. With the prompts I actually typed."
+image: images/slide-todays-map.jpg
+toc: true
+toc-depth: 2
+readTime: 25
+---
+
+::: {.lead}
+This fall I taught PSY 221, Cognitive Psychology, at Wake Forest. Over the semester I worked with AI on almost every piece of the course: 25 lectures, 10 Psychopy labs, a set of in-class games, two exams with interactive study maps, and a two-page report for each of about 50 students. The AI did most of the building. I made the decisions: what to teach, what to cut, how to illustrate each concept, and what was good enough to put in front of students.
+:::
+
+This post walks through the course in the order I built it. Most sections include the [prompt I actually typed]{.underline}, copied from my project history. I've only trimmed the long ones, and marked each cut with […]. I'm sharing them because the prompts turned out to be the most reusable part. If you teach, you can adapt them to your own course in an afternoon.
+
+## Background
+
+### The course
+
+PSY 221 is an undergraduate introduction of how the mind works: from perception and attention, memory, knowledge, imagery, language, problem solving, reasoning and decision making, emotion, and, at the end, decoding the mind from brain activity and brain-computer interfaces. I taught two sections (221A and 221B) with 75-minute lectures. The textbook was Goldstein's *Cognitive Psychology: Connecting Mind, Research, and Everyday Experience* (6th edition).
+
+Every week, students took part in an online experiment, the instructor (me) analyzed the class data and the students wrote a 3-4 pages lab report to discuss the results. All semester they also worked on a *Cognitive Lens* project, which applies the course's ideas to an everyday moment they record on video. The [course page](https://lixiangxu.github.io/teaching/PSY-221/) has the syllabus, the lecture list and the labs.
+
+### The tools
+
+| Tool | What I used it for |
+|---|---|
+| **Claude Code** (desktop app) | The workhorse: outlines, slides, demos, labs, analysis notebooks, exams, study maps, reports |
+| **Gemini** | Brainstorming teaching methods, examples and recent research; the textbook, logo and syllabus |
+| **NotebookLM** | Chapter summaries, turned into audio overviews I listened to on my commute |
+| **Quarto + reveal.js** | Slides written as text files and rendered to self-contained HTML decks |
+| **PsychoPy / PsychoJS style** | Lab experiments, rebuilt as single-file browser apps |
+| **Python + Jupyter** | Lab data analysis, figures, grade reports |
+| **Canvas** | Grade exports that fed the reports |
+
+Much of this was [vibe coding]{.underline}: I described what I wanted in plain English, looked at the result, and asked for changes. I wrote very little code by hand. What made it work was not the first prompt but the [rules files]{.underline}: plain Markdown documents in each project folder (`CLAUDE.md`, `DESIGN_SYSTEM.md`, `READER.md`, `EXAM_RULES.md`). They hold everything I had already taught the AI about my course, so each new session started from my standards instead of from zero.
+
+### What I expected, and what I got
+
+I built the first three lectures by hand. Each took more than eight hours, and I still wasn't happy with the result. With AI, a whole lecture took less than four hours: reading the chapter, the outline, the in-class activities, the slides and the quizzes.
+
+Speed wasn't the only gain. The decks kept one consistent style, and when I had a new idea for a layout, it could be applied everywhere at once. After each lecture, I asked the AI to sum up the new rules, designs and teaching methods we had worked out, and those went into the next lecture.
+
+## Textbook and syllabus
+
+### Choosing the textbook
+
+I chose the textbook by talking it through with Gemini. I described the topics I wanted to cover, and two problems came up quickly:
+
+- **Coverage.** Most textbooks cover perception, attention and memory well, but give little room to topics I find the most interesting, such as language and decision making.
+- **Currency.** AI and neurotechnology move fast. Some textbook content is out of date, and some has been overturned by new evidence. I wanted a book that keeps up with current research.
+
+On Gemini's suggestion, I chose Goldstein's *Cognitive Psychology: Connecting Mind, Research, and Everyday Experience* (6th edition).
+
+### The syllabus
+
+:::: {.columns}
+::: {.column width="34%"}
+![The course logo, made with Gemini.](images/course-logo.webp){fig-alt="A mosaic of a human head in profile, filled with symbols for the course topics: an eye, gears, puzzle pieces, speech, letters and a balance scale."}
+:::
+::: {.column width="66%"}
+I wrote most of the syllabus myself, in Word. AI helped at the edges:
+
+- **The logo** was made by Gemini. The prompt named the course topics and asked for a [mosaic]{.underline} style.
+- **The course schedule table** at the end was generated by AI, along with some small fixes.
+- **The layout:** Gemini converted the Word file to LaTeX, which I compiled on [Overleaf](https://www.overleaf.com).
+:::
+::::
+
+::: {.live-embed}
+```{=html}
+<iframe src="https://lixiangxu.github.io/teaching/PSY-221/Syllabus_PSY221A_2026Fall.pdf" title="PSY 221 syllabus, Fall 2026 (PDF)" loading="lazy" class="tall"></iframe>
+```
+**The syllabus (PDF).** [Open the syllabus in a new page ↗](https://lixiangxu.github.io/teaching/PSY-221/Syllabus_PSY221A_2026Fall.pdf){target="_blank"}
+:::
+
+The part of the syllabus I most want to highlight is the AI policy:
+
+> With the rapid advancement of generative AI technologies, you are welcome to use tools like Gemini or ChatGPT as supplemental learning aids to explore conceptual questions, brainstorm ideas, and broaden your overall understanding of the course material. However, using AI to write or draft any portion of your short lab reports or exam responses is strictly prohibited. All written work submitted for this course must reflect your own independent analysis and critical thinking.
+
+On the first day, I walked students through the syllabus with a slide deck, built with the same Quarto pipeline as the lectures. It covers the learning objectives, the course roadmap, the weekly lab workflow, the Cognitive Lens project, grading, the late-work policy and the AI policy. The [syllabus deck](https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html) is on the course page.
+
+::: {.live-embed}
+```{=html}
+<iframe src="https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html" title="PSY 221 syllabus slides" loading="lazy" class="short"></iframe>
+```
+**The syllabus deck.** The same Quarto and reveal.js template as every lecture. [Open the syllabus slides in a new page ↗](https://lixiangxu.github.io/teaching/PSY-221/slides/syllabus.html){target="_blank"}
+:::
+
+## Lecture preparation
+
+Each lecture went through three stages: an [outline]{.underline} (what to teach, and for how long), the [slides]{.underline}, and the [activities and quizzes]{.underline} that run inside the slides. Before and during all three, I talked ideas through with Gemini.
+
+### Brainstorming with Gemini
+
+Claude built the course. Gemini was the colleague I [thought out loud with]{.underline}. I used it most for four things:
+
+- **Teaching methods.** How to teach a hard concept: start with a demo or with the definition? Where should students vote, discuss with a neighbor, or work a problem?
+- **Ideas for illustrations.** A diagram, an analogy or an animation that makes an abstract idea visible.
+- **Everyday examples.** Examples from students' own lives (campus, phones, games, roommates) to replace the textbook's classic ones, which students have already read.
+- **Recent research.** New findings in neuroscience and AI that connect to the chapter, to show students the field is still moving.
+
+Here is one exchange, from planning the warm-up for Lecture 21, *Judgment and Reasoning*:
+
+::: {.prompt data-tool="Gemini"}
+For the warmup activity at the beginning of this lecture, I want to invite students to do some gambling games, which requires reasoning-judgement-decision. How about twenty-one card game?
+:::
+
+::: {.reply data-tool="Gemini"}
+Twenty-One (Blackjack) is an outstanding choice. It sits perfectly at the intersection of your three core topics: students must use reasoning to update probabilities, make a judgment about their likelihood of busting, and execute a decision under risk.
+
+However, having students play individually in a lecture hall is chaotic and diffuse. To make it a powerful pedagogical tool, you should run it as "The Class vs. The House." […]
+
+1. **Deal the Hands:** Deal two cards face up for the Class, and one face up / one face down for yourself (the Dealer).
+2. **The Forced Choice:** Ask the class to vote, by raising hands or using clickers/polling software, whether to Hit (take another card) or Stand (keep their current total).
+3. **The Stakes:** Offer a tiny incentive. […] (Creating real stakes triggers genuine loss aversion.)
+:::
+
+The "Class vs. the House" idea is what made the activity work. In the final lecture I'm the dealer, the whole room is one player, and students vote hit or stand by a show of hands. Then I changed one thing: [every card is fixed in advance]{.underline}, so each of the three hands sets up one phase. Hand 1 invites a false rule ("a ten is due"), hand 2 a wrong estimate of the deck, and hand 3 a choice between two losses. The game runs inside the slides, with Hit and Stand buttons, and takes about five minutes. Right after it, a debrief slide names what the class just did: reasoning, judgment and decision, the three parts of the chapter.
+
+These chats were open-ended on purpose. I didn't ask Gemini for finished material, [only for options]{.underline}. The ideas I kept went into the outline, and from there Claude turned them into slides. Every study Gemini suggested was checked on the web before it reached a slide, as the outline rules below require.
+
+### Outlines and time management
+
+Most textbook chapters became two 75-minute lectures. Before any slide existed, I had a detailed outline. For the later chapters I wrote down how I wanted outlines built in a file called `READER.md`. It sets out the inputs (the chapter PDF and a colleague's older slides), the structure, the time budget and the standard of evidence. Starting a new chapter then took one line:
+
+::: {.prompt data-tool="Claude Code"}
+Read \@READER.md. Different from creating the slides, in this project, you will read the book chapter and create the outlines following requirements.
+:::
+
+A few rules from `READER.md` did most of the work:
+
+- **A timing table that sums to exactly 75 minutes**: a 3–4 minute hook, four or five sections of 10–22 minutes, and a 2–4 minute wrap-up. Every section heading repeats its minutes.
+- **"Beyond the textbook"**: two to four newer studies or everyday examples per section. Each is checked on the web before it goes in: citation, year, journal, design and the exact numbers. Contested or failed-replication findings are flagged.
+- **Textbook errors are flagged, not repeated.** For example, the chapter gave Pauling's Nobel Prize as 1914; it was 1954.
+- **AI is a foil for the cognitive concept, never a topic of its own.** At most five or six touchpoints across two lectures, each tied to a textbook study.
+- **A colleague's slides are merged only where they fall inside the chapter**, tagged with the colleague's name, and the timing table is rebalanced afterwards.
+
+The outline is a plan, not the final lecture. Here is how Lecture 21, *Judgment and Reasoning*, ended up in class, after the slides were built and revised:
+
+| Minutes | Section | Core topics |
+|--|------|------------|
+| ~5 | Warm-up: Twenty-One | Three fixed hands of blackjack, the class voting hit or stand; then a debrief and Today's Map |
+| ~18 | I. Induction and heuristics | Argument strength; representativeness (stereotypes, sample size, base rates); availability and the frequency illusion; illusory correlation |
+| ~19 | II. Beliefs, evidence, and Bayes | Myside and confirmation bias, the 2-4-6 task, then a Bayesian synthesis with the mammogram and Monty Hall problems |
+| ~28 | III. Deductive reasoning | Syllogisms (validity vs truth, Venn diagrams, mental models, belief bias); conditional reasoning and the Wason four-card problem, with a before-and-after class vote |
+| Rest | Summary | The finished concept map, a review page, four quizzes, and a preview of Lecture 22 |
+
+Compared with the first outline, the opening polls became a card game, Bayes got its own place at the end of Section II, and the two deduction sections merged into one.
+
+**From Gemini to Claude.** Early in the semester, I wrote outlines with Gemini. This is the prompt I used for the *Conceptual Knowledge* chapter:
+
+::: {.prompt data-tool="Gemini"}
+I'm teaching undergrad cognitive psychology course and the textbook I'm using is Cognitive Psychology ed6 by Goldstein. Now I'm working on lectures for teaching Conceptual knowledge. Here is the outline extracted from the textbook (Lec14_ConceptKnowledge_outline.doc). I also received two pptx files from my colleague from previous lectures.
+
+Please help reorganize the outline, merge some interesting contents/examples from my colleague's slides, add some extra contents related to AI models for conceptual knowledge, and cut-off some unnecessary contents. Finally, please assure to fit the contents into two lectures, each one length is within 75 mins and 35 slides. Please also include the concept maps for the two lecture (one integrated map for the two lectures)
+:::
+
+Gemini's outlines were good, but the workflow wasn't. I had to copy each outline by hand into a `.doc` or `.md` file so Claude could read it. And Gemini didn't keep my rules between chats, so every time I had to explain again who I was, what the course covered and how the time should be split.
+
+So I moved the outline step to Claude, and kept Gemini for brainstorming. Claude now reads the chapter, follows the rules and the time budget in `READER.md` without being reminded, and writes an `outline.md` file that it can use directly to build the slides. All I do is make a few small edits to that file.
+
+### Slides with Quarto and reveal.js
+
+Every lecture is a plain-text Quarto file that renders to a self-contained reveal.js deck: one HTML file with all images, fonts and interactive demos inside it. I chose text slides mainly because [an AI can write and edit text files reliably]{.underline}, and a design system written in Markdown can be applied to every deck the same way.
+
+Here is how the three options compared for my course:
+
+| | Quarto + reveal.js | PowerPoint | LaTeX Beamer / Overleaf |
+|----|-------|-------|-------|
+| **Editing with AI** | ✓ Plain text; the AI edits one line and leaves the rest alone | ✗ Binary file; the AI has to go through a code library and can't see the layout it produces | ✓ Plain text, but a small mistake can stop the whole deck from compiling |
+| **One style across 25 decks** | ✓ One shared stylesheet and a written design system | ~ Slide masters help, but hand edits drift | ✓ A shared theme |
+| **Interactive demos and games** | ✓ HTML and JavaScript run inside the slide | ✗ Needs add-ins, or a switch to another window | ✗ A PDF can't run code |
+| **Step-by-step reveals** | ✓ Fragments | ✓ The richest animations | ~ Overlays, more limited |
+| **Equations** | ✓ LaTeX math | ~ The equation editor | ✓ The best |
+| **Fine-tuning by hand** | ✗ Change the code, then re-render | ✓ Drag and drop | ✗ Change the code, then recompile |
+| **Sharing with students** | ✓ One HTML file that opens in any browser; a link on the course page | ~ Needs PowerPoint, or an export to PDF | ✓ A PDF opens anywhere, but it's static |
+| **Speaker notes** | ✓ Speaker view in the browser | ✓ Presenter view | ~ Possible, but awkward |
+| **Change history** | ✓ Git shows every changed line | ✗ No readable history | ✓ Git shows every changed line |
+| **Learning curve** | ~ Quarto plus some CSS | ✓ Everyone knows it | ✗ LaTeX, and slow compiles |
+| **Printing** | ~ PDF export works, but not always perfectly | ✓ Built in | ✓ It's already a PDF |
+
+For me the first three rows decided it. I lose drag-and-drop editing and a perfect PDF, but I let the AI do the editing and I wanted the demos inside the slides, so neither mattered much.
+
+That design system, `DESIGN_SYSTEM.md`, grew all semester. It covers column layouts, colored info cards, fragments (click-to-reveal steps), speaker notes, brain figures drawn over a public-domain Gray's Anatomy image, concept maps, quiz formats and standalone demos. Each time I corrected something on a slide, I asked whether the lesson was general, and if so it went into the file. Near the end of one lecture I asked:
+
+::: {.prompt data-tool="Claude Code"}
+good, in this project, you learned new skills/rules to add star marks on key content on review page, and generate the worksheet for in-class activities and quizzes. Did you learn anything else? please summarize them
+:::
+
+::: {.prompt data-tool="Claude Code"}
+yes, I think it's worth to add those into the `DESIGN_SYSTEM.md`
+
+1. Fewer, tighter slides: merge related pages
+2. Labels on the diagram itself, not in separate cards,
+3. Click-to-reveal answers
+4. Deck structure: quizzes go after the review. The final concept map sits on the Summary page with a plain background. […]
+:::
+
+The rules file also says to build [one slide at a time]{.underline} and wait for my approval before moving on. For a first draft I overrode that rule and asked for the whole deck at once, then refined it slide by slide:
+
+::: {.prompt data-tool="Claude Code"}
+OVERRIDE RULE: Ignore the 'one slide at a time' rule for this prompt. Read CLAUDE.md, DESIGN_SYSTEM.md, and \@Chapter09_ConceptualKnowledge/Lec14_Categorization_Theories_and_Behavior.docx . Generate the COMPLETE Quarto RevealJS presentation for all slides in the outline at once and write it directly to Chapter09_ConceptualKnowledge/Lec14_Categorization_Theories_and_Behavior.qmd. Ensure all design, column, fragment, and interactive HTML/JS/SVG animation rules from DESIGN_SYSTEM.md are applied across the entire deck.
+:::
+
+The refining was where most of my time went, and it was ordinary teaching judgment, one slide at a time:
+
+::: {.prompt data-tool="Claude Code"}
+for the page "concept and category", the example of "Dog" was from the textbook. Replace it with another example not from the textbook
+:::
+
+::: {.prompt data-tool="Claude Code"}
+for page "Wittgenstein: Define a "Game"", I'm not familiar with ring-around-the-rosy, replace with another game, that matches the features: true for two or more players and luck, false for all the other features
+:::
+
+Every lecture opens with [Today's Map]{.underline}, a [concept map]{.underline} of the whole lecture revealed one section per click. Each section starts with the same map and a "you are here" marker, and the lecture ends on the finished map, with a review page that stars the key concepts. Those stars matter later: quizzes and exams test only starred concepts.
+
+::: {layout-ncol=2}
+![Today's Map: the whole lecture on one slide, with the big idea underneath.](images/slide-todays-map.jpg)
+
+![A section title slide: the same map, with the current section highlighted.](images/slide-section-map.jpg)
+:::
+
+![A content slide: the Venn-diagram check for a syllogism, built up in four clicks.](images/slide-venn.jpg)
+
+All the decks are on the [PSY 221 course page](https://lixiangxu.github.io/teaching/PSY-221/).
+
+### In-class activities
+
+This is the part of the course I'm proudest of, and the part AI changed the most.
+
+**Why build activities at all?** In a lecture, students hear about a phenomenon. In an activity, they *produce* it, and then the lecture explains what just happened to them. A student who has just lost a rock-paper-scissors game to a bot remembers what "predictable behavior" means far better than one who has read the definition.
+
+**Why not just use polls?** I used Poll Everywhere too. It's good for collecting answers, but every question looks the same: a stem, four options and a bar chart. A custom demo can be a card game, a bomb to defuse or a learning bot, built around the exact concept of the day. Because each demo is a single self-contained HTML file, it runs inside the slide deck with no account, no login and no network. Before AI, building a custom game for one 75-minute lecture was never worth the time. Now it takes an afternoon of back-and-forth, so I built one for most lectures.
+
+The demos are vanilla HTML and JavaScript with no dependencies, written under a short set of rules in the design system (no pop-ups that freeze the presentation, everything scales to its frame, colors from the deck palette). Several also live on my [labs site](https://lixiangxu.github.io/Cognitive-Psychology-labs/) so students can play on their phones by scanning a QR code on the slide.
+
+#### Defuse the Bomb (Language)
+
+In the language lecture, pairs of students play a cooperative game: one sees the bomb, the other sees only the manual, and they can only talk. It is a fast, noisy way to feel what communication really needs: shared reference, turn-taking and repair. The idea grew out of a slide revision:
+
+::: {.prompt data-tool="Claude Code"}
+Could the "Defuse the bomb" demo html file run standalone? I plan to host it on my github page so students (defuser) could operate directly online
+:::
+
+::: {.prompt data-tool="Claude Code"}
+That looks good, use this activity to replace the warm-up activity. Generate two QR codes, left one for link to #Bomb and right one to #Manual. […]
+:::
+
+::: {.live-embed}
+```{=html}
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Defuse_the_Bomb/index.html" title="Defuse the Bomb, an in-class language game" loading="lazy" class="tall"></iframe>
+```
+**Defuse the Bomb.** A two-person game: one player sees the bomb, the other sees only the manual, and they have to talk to defuse it. [Open Defuse the Bomb in a new page ↗](https://lixiangxu.github.io/Cognitive-Psychology-labs/Defuse_the_Bomb/index.html){target="_blank"}
+:::
+
+#### Beat the Bot (Decision making)
+
+For decision making, I wanted students to see that human choices are less random than they feel:
+
+::: {.prompt data-tool="Claude Code"}
+"Beat AI" I want to discuss AI works better on decision making than human (I plan to ask one student to play rock-paper-scissor game with AI bot and show that the Bot will get high win rate soon without cheating), and can we measure how far human decisions are from AI decisions
+:::
+
+The bot learns each player's habits from their recent moves and [locks its move before the student chooses]{.underline}, so it can't cheat. A volunteer played it in front of the class, and the bot's win rate climbed within a minute. The next slide was an open discussion: are AI decisions more reliable, more predictable, fairer?
+
+::: {.live-embed}
+```{=html}
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Beat_the_Bot/index.html" title="Beat the Bot, rock paper scissors against a learning bot" loading="lazy"></iframe>
+```
+**Beat the Bot.** Rock, paper, scissors against a program that learns your habits and commits to its move before you choose. [Open Beat the Bot in a new page ↗](https://lixiangxu.github.io/Cognitive-Psychology-labs/Beat_the_Bot/index.html){target="_blank"}
+:::
+
+#### Encode / Decode (Decoding the mind)
+
+The decoding lecture opens with a pair game: the Encoder invents a rule that turns pictures into numbers, and the Decoder turns the numbers back into pictures. In round 2 the rule stays secret, which is the brain-decoding problem in miniature.
+
+::: {.prompt data-tool="Claude Code"}
+for the warm-up activity, I'm thinking about a encryption-decryption task. The students would work in a pair. Student A defines a rule to encrypt a list of images to some numbers, then A shares the rule with student B. student B will use the rule to decrypt the original images. Please build such a in-class activity. I'll push it on my github page.
+:::
+
+::: {.live-embed}
+```{=html}
+<iframe src="https://lixiangxu.github.io/Cognitive-Psychology-labs/Encode_Decode/index.html" title="Encode and Decode, a two-person code game" loading="lazy"></iframe>
+```
+**Encode / Decode.** A two-person code game about the logic of brain decoding. [Open Encode / Decode in a new page ↗](https://lixiangxu.github.io/Cognitive-Psychology-labs/Encode_Decode/index.html){target="_blank"}
+:::
+
+#### More from the semester
+
+::::: {.panel-tabset}
+## Twenty-One
+
+The reasoning lecture opens with a card game: I deal, and the whole room votes to hit or stand. The cards are fixed in advance, so the three hands take the class through reasoning, judgment and decision, the three parts of the chapter. The idea came from the Gemini exchange in [Brainstorming with Gemini](#brainstorming-with-gemini).
+
+::: {.prompt data-tool="Claude Code"}
+for the twenty-one game, for hand 1, 2, and 3, enable two buttons "HIT" "STAND". I will ask students to vote/raise hand for hit or stand, then I will click the button to reveal the results.
+:::
+
+![](images/slide-twenty-one.jpg)
+
+## Push the Box
+
+A three-level box-pushing puzzle for the problem-solving lecture: you can push boxes but never pull them, so a single careless move makes the level unsolvable. It's a quick way to feel planning, subgoals and dead ends.
+
+[Open Push the Box in a new page ↗](https://lixiangxu.github.io/Cognitive-Psychology-labs/Push_the_Box/index.html){target="_blank"}
+
+## Memory demos
+
+Short-term memory got a set of small classroom experiments built into the slides: a digit-span trainer, a serial-position word list, and a Peterson & Peterson trial with a countdown distractor.
+
+::: {.prompt data-tool="Claude Code"}
+Page "The Magic Number 7±2 (Miller, 1956)", I want to do a in-class demo: digit span. Click a button (play) to display a list of digits for 0.5 second and then hide the digits, the button text -> recall. click another button to reveal it. include a button to increase or decrease the number of digits by 1. The init length is 4.
+:::
+:::::
+
+#### What students said
+
+::: {.pullquote}
+"I really liked how he would include activities and real-life examples in the slides. It helped the information resonate with me."
+
+— PSY 221 student, Fall 2026
+:::
+
+::: {.pullquote}
+"How clear and interactive the slides were"
+
+— PSY 221 student, Fall 2026
+:::
+
+::: {.pullquote}
+"I really like how he formats his slideshows and the fun examples he uses. It helps me remember the info and helps with looking back on studying the info."
+
+— PSY 221 student, Fall 2026
+:::
+
+### Quizzes
+
+Each lecture ends with three or four quizzes, after the review page. The rules, from the design system:
+
+- **Test only the starred key concepts**, and name the concept each item tests in the speaker notes.
+- **Write new scenarios.** Never reuse the lecture's or the textbook's examples.
+- **No distractor that echoes another key concept's name.**
+- **Every quiz has a Show-answer button**, and the notes explain why each wrong option is wrong.
+
+These rules came from catching the same problems more than once:
+
+::: {.prompt data-tool="Claude Code"}
+regenerate the quizzes following the list of key concepts. add two more quizzes. do not use examples from the textbook or slides
+:::
+
+::: {.prompt data-tool="Claude Code"}
+remake quiz 4 into a new form: 2x2 table. ask the students to place the arguments into each block: valid /invalid and truth/not truth
+:::
+
+There are four formats: multiple choice, true/false, matching with lines, and the two-by-two sorting grid below. In class, students sort the items on a paper worksheet first; then I click each item and its chip pops into the right box.
+
+![The two-by-two quiz: is the argument valid, and is its conclusion true? Each item lands in one of four boxes.](images/slide-quiz-grid.jpg)
+
+The AI also turned each lecture's warm-up and quizzes into a two-page printable worksheet, so students had something to write on.
+
+## Labs
+
+### Browser experiments
+
+PSY 221 has ten labs, one a week, plus a demo lab in the first week. Each is a classic cognitive experiment that students run on themselves:
+
+1. Feature Search
+2. Stroop Effect
+3. Spatial Span and N-Back
+4. Generation Effect
+5. DRM False Memory
+6. Dot-Pattern Categories
+7. Visual Imagery
+8. Remote Associates Test
+9. Risk Preference (framing and prospect theory)
+10. Emotional Stroop
+
+Each one is a [single HTML file]{.underline} that runs in the browser with no installation. Students do it at home, and a CSV of their data downloads automatically at the end. They're all on the [labs site](https://lixiangxu.github.io/Cognitive-Psychology-labs/).
+
+The first prompts read like a methods section. Here is the start of the DRM prompt:
+
+::: {.prompt data-tool="Claude Code"}
+Please write a complete, self-contained, single-file HTML/JavaScript/CSS experiment for a cognitive psychology laboratory on the DRM (Deese-Roediger-McDermott) False Memory paradigm.
+
+Visual & Aesthetic Requirements (PsychoPy Style)
+
+- Background Color: Medium grey (`#7F7F7F`).
+- Text Color: Crisp white (`#FFFFFF`). […]
+
+Stimuli Sets (Embedded JavaScript Arrays)
+
+1. Study Phase Stimuli (30 words presented in 2 sequential list blocks): "SWEET" List (15 words): Sugar, Candy, Sour, Taste, […]
+2. Test Phase Stimuli (28 randomized trials): […]
+
+Phase 1: Encoding Phase (30 trials). Display each word centered in large white text for 1200 ms, followed by a 300 ms blank screen […]
+
+Phase 2: Mini-Tetris Distractor (2.5 minutes / 150 seconds) […]
+:::
+
+As with the slides, the important part became the lab folder's `CLAUDE.md`. After the first few labs, I wrote down every rule I'd had to repeat, and every later lab followed them automatically:
+
+- **A `?debug=1` test mode.** Add it to the address and the whole experiment runs in a minute or two, with a "DEBUG MODE" badge and `DEBUG_` in the data file name. The trial count and data format stay the same, so I can test the analysis on debug data.
+- **Download the data automatically** at the end, with a backup button.
+- **A random six-digit participant ID** pre-filled, like PsychoPy Builder.
+- **One PsychoPy-style data file** covering every phase: one row per trial, PsychoPy's column names and order, loop counters, frame-locked timing, and session info on every row.
+
+That last rule is what made the analysis easy: every lab's data looked like data from a real PsychoPy experiment.
+
+### Analyzing the class data with AI
+
+After each lab, students submitted their CSV files, and I pooled them per section to show the class its own results the next week. Each lab got a Jupyter notebook, also written by Claude, in a separate project with its own `CLAUDE.md`. The prompt for the first one shows the pattern: describe the data, the exclusions and the plot.
+
+::: {.prompt data-tool="Claude Code"}
+Now let's work on the Lab02_StroopEffect specificly. Read CLAUDE.md, extract data (all .csv files from Data/submissions-221A/), calculate mean reaction time for each participant (each file) for each task (color_stroop, numerical_stroop, spatial_stroop) and for each condition (congruent and incongruent), exclude all incorrect responses, and then display the all class data in violin plots to compare the mean reaction time distribution between congruent and incongruent conditions for all 3 tasks.
+:::
+
+::: {.prompt data-tool="Claude Code"}
+reorganize the table: 5 columns: Stroop task, congruent mean, incongruent mean, congruent std, incongruent std; 3 rows: Color , Numerical, Spatial; title: Stroop Effect: Reaction Time Summary
+:::
+
+![The Stroop lab for one section: each dot is a student's mean reaction time, with the summary table on the figure itself.](images/lab-stroop.jpg)
+
+For the harder labs, I asked for a plan before any code:
+
+::: {.prompt data-tool="Claude Code"}
+Now let's work on the Lab03_SpatialSpan specifically. This experiment includes 3 tasks: Corsi spatial span, backward Corsi spatial span, and n-back spatial span tasks. Please propose the methods to calculate 3 different memory spans. Wait for my approval. […]
+:::
+
+By the end of the semester the notebooks had grown well beyond a class plot. The Visual Imagery lab has screening for invalid trials, mixed models, and a figure showing where students *imagined* a thrown ball landing, a ripple spreading and a shadow falling. The Risk Preference lab fits five nested prospect-theory models to each student, with a parameter-recovery simulation. The analysis notebook doubled as teaching material: students could see how their raw clicks became a result.
+
+![The Visual Imagery lab, all students pooled: mean responses for each sentence description.](images/lab-imagery.jpg){.wide}
+
+::: {.callout-warning title="Privacy"}
+The notebooks never print a student's name. Each lab's figures show class-level results only, and the files stayed on my computer.
+:::
+
+## Exams and study tools
+
+### Writing the exams
+
+I wrote both exams with Claude, one question type at a time, in conversation. I won't show any real questions here, but the prompts and rules are worth sharing, because most of them are about [fairness]{.underline}. The midterm started like this:
+
+::: {.prompt data-tool="Claude Code"}
+basing on the concept maps and the key concepts (with start marks) on review pages, I want to generate questions for the midterm exam.
+
+The test is around 45 mins, and I plan to include the following formats of questions:
+
+- 10 multiple choice questions
+- 1 matching question with four examples
+- one sentence-tagging question
+- two True/false with explanation
+- one short essay with sketch
+
+Let's work on one by one: […]
+:::
+
+The first draft had a classic flaw, and fixing it became a permanent rule:
+
+::: {.prompt data-tool="Claude Code"}
+In the questions listed above, the correct answers are always the longest ones. Please rephrase them to avoid such kind of spoil
+:::
+
+The page layout and the two versions came in one prompt:
+
+::: {.prompt data-tool="Claude Code"}
+Now let's generate the doc files with all 5 parts of questions + bonus question.
+
+- For page layout, ask students fill in information at the top: first name, last name, SID, date.
+- For each type of question, explain the tasks, for example, for multiple choice questions, they should select one of the four choices.
+- Label the points of each question as well.
+- At the beginning of multiple choice question, generate a blank table for students to fill in their answer.
+- Two copies of test doc files, containing the same set of questions, but different order of choices (different character for correct response)
+- Another two doc files for the instructor, including the correct answer, rubrics. These will be released to students after exam
+:::
+
+When the midterm was done, I asked for everything we'd learned to be saved as `EXAM_RULES.md`, for the final only. These are the rules I'd keep for any exam:
+
+- **Option length never gives the answer away.** The correct option is never the longest; all options match in length and grammar, and the correct letters are spread across A–D.
+- **New, everyday scenarios**: campus life, games, roommates, phones. The classic study belongs in the answer key's explanation, not in the question.
+- **Test only what was taught**, and prefer the starred concepts.
+- **Never name the graded concept in the prompt** when naming it earns points.
+- **Single-concept questions first, then integrative ones** that combine two or more concepts.
+- **Put the rubric in the student-facing prompt**, worded so it doesn't reveal the answer.
+- **Two versions with the same questions**: multiple-choice options and matching lists reshuffled so every correct letter differs, with each key checked against its own version.
+- **Answer keys are written for students**, because they're released after the exam: explanations refer to content, not to option letters.
+- **Practice questions never leak exam content.**
+- **A hand-edited Word file is the master.** Changes are inserted into it, never regenerated over it.
+
+The final added more points (160), a 2×2-table question type borrowed from the in-class quiz, sketch problems, and a bonus question:
+
+::: {.prompt data-tool="Claude Code"}
+Now let's work on generating questions for final exam. […]
+
+- For the final exam, it lasts 80 mins and more points (160 total points), covering most key concepts after mid-term (lecture 14 - 24).
+- I want to include more multiple choice and a new type of question: 2x2 table and fill-in examples (similar to quiz 2 in […]Lec21_Judgment_and_Reasoning.pdf ), and probably one more sketch problem
+- the final exam only tests on key concepts after mid-term, but the problem description phrases/background could still base on concepts from earlier lectures.
+- […]
+
+Now propose your planed questions
+:::
+
+### Study maps
+
+For review, I didn't want another summary PDF. I asked for an interactive map of the whole course:
+
+::: {.prompt data-tool="Claude Code"}
+You are building an interactive study tool for an undergraduate cognitive psychology midterm. The contents cover from lecture 01 to lecture 13. Step one: Read the concept maps and review page for key concepts. Step two: combine all 13 maps into one master knowledge graph, explicitly linking cross-chapter concepts, for example double dissociation appearing in both cognitive neuroscience and memory chapters, or attention models connecting to working memory. Step three: The page should include: for each node, click on it (the + sign) to expand to the next level child nodes and click on the node (now - sign) to collapse them. For each key concept with definition, inlcuding flashcards with term on one side and definition on the other, and hyperlinks between related concepts across chapters so clicking a term jumps to its definition elsewhere. […]
+
+- Use a clean, readable layout suitable for a laptop screen.
+- the final html file could run without dependencies.
+- Ask me any clarifying questions before generating.
+:::
+
+The result is one HTML file: the course as a tree you can expand, every lecture's own concept map (copied exactly from the slides, not redrawn), cross-lecture links, and a flashcard study deck with "mark known". For the final I extended it:
+
+::: {.prompt data-tool="Claude Code"}
+similar to \@Mid-term/PSY221_Midterm_Map.html , update the lecture 14-24
+
+- assure the key concepts are marked with star
+- add a tool "in-class quizzes" to call the quizzes from all lecture slides
+- emphasize the connections between basic cognitive functions (chapter 1-8) and high cognitive functions (all later chapters)
+- Put the new chapters (after mid-term) into another layer (hierarchy) for better visualization
+:::
+
+::: {.live-embed}
+```{=html}
+<iframe src="maps/PSY221_Final_Map.html" title="PSY 221 final exam study map" loading="lazy" class="tall"></iframe>
+```
+**Final exam map.** Lectures 1–24 in two layers, cross-links from basic to higher cognition, flashcards, and every in-class quiz in one place. [Open the final exam map in a new page ↗](maps/PSY221_Final_Map.html){target="_blank"}
+:::
+
+::: {.live-embed}
+```{=html}
+<iframe src="maps/PSY221_Midterm_Map.html" title="PSY 221 midterm study map" loading="lazy" class="short"></iframe>
+```
+**Midterm map.** The first version, for Lectures 1–13. [Open the midterm map in a new page ↗](maps/PSY221_Midterm_Map.html){target="_blank"}
+:::
+
+## Final reports for every student
+
+At the end of the semester I wanted every student to get more than a letter in Canvas. The first prompt set up the pipeline:
+
+::: {.prompt data-tool="Claude Code"}
+In this directory, I want to extract my students' final exam scores and update them to the canvas page. Here are the tasks for you:
+
+1. read \@scans/ scans of every student's final exam first page, read the information: student's first name and last name, sid, class section A or B if included, scores for each part. Assure their name and class section matches the csv files in \@grades/
+2. for each student, generate a report (.pdf) file, named with their first name - last name - section, including their information and the scores table […]
+3. run simple stats to show all students scores on each part. generate report plots to embedded into each student's report file,
+4. todo in the future, draft an email for each student to include their file
+:::
+
+The script reads my handwritten scores from the scanned cover pages, matches each exam to the Canvas roster by student ID (and stops if anything doesn't match), and builds a two-page PDF. Page 1 is the final exam: each part against the class distribution. Page 2 is the whole course: the letter grade, a ring chart of every grading component, the change from midterm to final, and a short written summary.
+
+::: {.prompt data-tool="Claude Code"}
+update students report with complete grades, show their label grade with a huge font-size and colors […]. Write a short summary (2-3 sentences) to summarize each students performance, how their outcome matches the learning objectives, and how their improvements/growth from cognitive lens project part 1 to 2 […]
+:::
+
+I read and edited every summary before anything went out. The AI then drafted one email per student with their report attached, as drafts in my mail app. [Nothing was sent automatically]{.underline}; I checked each one and clicked Send myself.
+
+Here is the report for a student who doesn't exist. *Claude AI*'s own scores are made up. The class it's compared with is my real class, with every name and ID removed, so the means, medians and distributions are close to the real ones. The real script made it.
+
+::: {layout-ncol=2}
+![Page 1: the final exam, part by part, against the class.](images/report-page1.jpg)
+
+![Page 2: the course grade, the grading components, and midterm to final.](images/report-page2.jpg)
+:::
+
+[Download the sample report (PDF)](images/sample-report-Claude-AI.pdf){target="_blank"}
+
+## Lessons and guardrails
+
+### Where AI saved the most time
+
+- **Layout and formatting.** I no longer nudge numbers by hand to make a slide fit. I tell Claude to [fit the page]{.underline}, and the design rules say how.
+- **Programming.** The in-class activities and the labs are real software, and I [didn't write or debug any of it]{.underline} myself.
+
+The time I saved [went back into the teaching]{.underline}: the content, the structure of each lecture, and the ideas behind the activities.
+
+### Where I corrected it most
+
+- **Slides that say too much.** AI-generated slides are [always too dense]{.underline}, with too many words and sentences that run too long. I rewrote and trimmed them until no page felt overwhelming. This was also [my students' most common complaint]{.underline}.
+- **The wrong key concepts.** The AI often [missed the concepts I expected to be the key ones]{.underline}, and I had to point them out myself.
+- **Textbook examples.** Left alone, the AI reaches for the textbook's own examples, which students have already read. I asked for [new, everyday examples]{.underline} more often than for anything else.
+
+### Guardrails
+
+**The rules files are the real product.** A good first prompt helps once. A rule written into `CLAUDE.md` or `DESIGN_SYSTEM.md` [helps every session after it]{.underline}. Whenever I corrected the same thing twice, it became a rule.
+
+**Verify every claim.** Lecture content that cites a study is [checked on the web]{.underline} before it goes on a slide, and the AI says in its reply what it checked. It caught real errors, including one in the textbook.
+
+**Approve one piece at a time.** One slide, one question type, one lab. Generating everything at once is fast for a first draft, but [the teaching happens in the revisions]{.underline}.
+
+**Keep students out of the prompt where you can.** [Student data stayed on my machine]{.underline}. Grading and reports ran as local scripts with privacy rules in the project files, and every message to a student was a draft I sent myself.
+
+## What's next
+
+My [students' feedback]{.underline} gave me a clear list for next time:
+
+- **Shorter slides.** Fewer pages, and fewer words on each page.
+- **Lighter lab reports.** Half the current workload.
+- **Graded quizzes.** A few of the in-class quizzes will count toward the grade.
+- **More activities.** New in-class games to keep students engaged and attending class.
+
+If you teach and want to try any of this, [the rules and template files]{.underline} are the best place to start, and I'll put them on GitHub soon. The course template I now reuse for new courses is already on [GitHub](https://github.com/LixiangXu/teaching), and the labs and in-class games are on the [labs site](https://lixiangxu.github.io/Cognitive-Psychology-labs/).
+
+I'd love to hear from you. [Leave a comment below]{.underline} on how you teach with an AI copilot, or how these approaches could be better.
+
+```{=html}
+<details class="post-appendix">
+<summary>How this post was made: the prompts and rules</summary>
+```
+
+{{< include _how-this-post-was-made.md >}}
+
+```{=html}
+</details>
+```
