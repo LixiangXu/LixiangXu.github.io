@@ -1,0 +1,158 @@
+---
+# Copy this file to blogs/<your-slug>/index.qmd and start writing.
+# The folder name is the post's address: blogs/kyoto-trip/ → lixiangxu.github.io/blogs/kyoto-trip/
+title: "Post title"
+date: 2026-12-19
+categories: [Travel]          # first one is the coloured badge; e.g. Travel, Teaching, AI, Hobbies, Life, Research
+tags: [Japan, food]           # extra search words, optional
+description: "One or two sentences for the blog card, Google and link previews."
+image: cover.jpg              # optional: preview image for WeChat/X/Slack, kept in this folder
+draft: true                   # the live site shows a placeholder; set to false (or delete) to publish
+# toc: true                   # uncomment for a table of contents
+---
+
+Ordinary paragraphs are just text. **Bold**, *italic*, ~~strikethrough~~, `inline code`,
+a [link](https://quarto.org), and a footnote.[^1]
+
+[^1]: Footnotes appear at the bottom and pop up on hover.
+
+## Rich text
+
+[Gold]{.gold}, [teal]{.teal}, [red]{.red}, [violet]{.violet}, [green]{.green}, [muted]{.muted},
+[highlighted]{.mark}, [bigger]{.big}, [smaller]{.small}, [serif]{.serif}, [SMALL CAPS]{.smallcaps}.
+Any CSS works too: [custom colour and size]{style="color:#d6336c; font-size:1.4em; font-weight:700"}.
+
+::: {.lead}
+A lead paragraph, larger and in serif, for openings.
+:::
+
+## Quotes
+
+> A normal block quote.
+
+::: {.pullquote}
+A big centred pull quote for a line worth repeating.
+
+— Someone
+:::
+
+::: {.callout-tip}
+## Travel tip
+Callouts come in five kinds: `callout-note`, `callout-tip`, `callout-warning`, `callout-important`, `callout-caution`.
+:::
+
+::: {.callout-warning title="Heads up"}
+The title can also go in the braces.
+:::
+
+## Images and screenshots
+
+Keep pictures in the post's own folder and refer to them by file name, e.g. `![Caption](photo.jpg)`.
+Click a picture to enlarge it.
+
+![A single picture with a caption](../../assets/profile.jpg){width=60%}
+
+A gallery in three columns (one column on phones):
+
+::: {layout-ncol=3}
+![First](../../assets/projects/threat-imminence.svg)
+
+![Second](../../assets/projects/predation-game.svg)
+
+![Third](../../assets/projects/social-reward-rl.svg)
+:::
+
+![Wider than the text column](../../assets/projects/cortical-geometry.svg){.wide}
+
+## Video
+
+````markdown
+{{</* video clip.mp4 */>}}                                   <!-- a file in this folder -->
+{{</* video https://www.youtube.com/watch?v=VIDEO_ID */>}}   <!-- YouTube or Vimeo -->
+````
+
+For Bilibili, paste its embed code in an `{=html}` block (see below) inside `::: {.embed-16x9}`.
+
+## Another HTML page
+
+```{=html}
+<iframe class="frame" src="../../projects.html" title="Embedded page" loading="lazy"></iframe>
+```
+
+## Animation and interactive HTML
+
+Anything in an `{=html}` block goes into the page as is, scripts included.
+
+```{=html}
+<style>
+  .demo-orbit { position: relative; width: 120px; height: 120px; margin: 24px auto; }
+  .demo-orbit span { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); animation: demo-spin 2.4s linear infinite; transform-origin: 50% 60px; top: -60px; }
+  .demo-orbit span:nth-child(2) { background: var(--teal); animation-delay: -.8s; }
+  .demo-orbit span:nth-child(3) { background: var(--terra); animation-delay: -1.6s; }
+  @keyframes demo-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .demo-orbit span { animation: none; } }
+</style>
+<div class="demo-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+<p style="text-align:center"><button type="button" id="demo-btn" class="btn btn-ghost">Clicked 0 times</button></p>
+<script>
+  (function () {
+    var n = 0, b = document.getElementById("demo-btn");
+    b.addEventListener("click", function () { b.textContent = "Clicked " + (++n) + " times"; });
+  })();
+</script>
+```
+
+## Code
+
+```python
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+```
+
+Code in braces actually runs when the post renders, and its output is shown:
+
+```{python}
+from datetime import date
+print(f"Rendered on {date.today():%B %d, %Y}")
+```
+
+## Tabs and columns
+
+::: {.panel-tabset}
+## Day 1
+Arrived, walked around the old town.
+
+## Day 2
+Museum in the morning, ramen at night.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Left column.
+:::
+::: {.column width="50%"}
+Right column.
+:::
+::::
+
+## Math and tables
+
+Inline $e^{i\pi} + 1 = 0$, and on its own line:
+
+$$
+\hat\beta = (X^\top X + \alpha I)^{-1} X^\top y
+$$
+
+| City  | Days | Rating |
+|-------|-----:|:------:|
+| Kyoto |    4 | ★★★★★ |
+| Osaka |    2 | ★★★★  |
+
+## Lists
+
+- [x] Book flights
+- [ ] Pack the camera
+
+Term
+: A definition list, handy for glossaries.

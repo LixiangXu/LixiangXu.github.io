@@ -1,0 +1,159 @@
+/* =========================================================================
+   Blog post pages (blogs/<slug>/index.html, rendered by Quarto).
+   Loaded after styles.css; styles what Quarto adds to a post's body.
+   ========================================================================= */
+
+/* ---------- Draft banner (quarto preview) and placeholders ---------- */
+#quarto-draft-alert {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 160;
+  padding: 8px 16px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+  color: var(--terra); background: var(--surface); border: 1px solid var(--terra); box-shadow: var(--shadow-md);
+}
+#quarto-draft-alert i { display: none; }
+#quarto-draft-alert::after { content: " · the live site shows a placeholder"; font-weight: 400; color: var(--muted); }
+
+.draft-placeholder {
+  margin: 8px 0 24px; padding: 48px 28px; text-align: center; border-radius: var(--radius);
+  border: 1px dashed var(--line-strong); background: var(--surface-2); color: var(--muted);
+}
+.draft-placeholder p { margin: 0; }
+.draft-placeholder-title { font-family: var(--font-serif); font-size: 1.6rem; color: var(--ink); margin-bottom: 6px !important; }
+
+/* ---------- Text colour helpers: [text]{.red} etc. ---------- */
+.prose .gold   { color: var(--accent-ink); }
+.prose .teal   { color: var(--teal); }
+.prose .red, .prose .terra { color: var(--terra); }
+.prose .violet { color: var(--violet); }
+.prose .green  { color: var(--green); }
+.prose .muted  { color: var(--muted); }
+.prose .mark, .prose mark { background: var(--accent-soft); color: var(--ink); padding: 0 .2em; border-radius: 4px; }
+.prose .big    { font-size: 1.3em; }
+.prose .small  { font-size: .85em; }
+.prose .serif  { font-family: var(--font-serif); }
+.prose .mono   { font-family: var(--font-mono); font-size: .92em; }
+.prose .center { text-align: center; }
+.prose .lead   { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.6; color: var(--ink); }
+.prose .smallcaps { font-variant: small-caps; }
+.prose .underline { text-decoration: underline; text-decoration-color: var(--accent); }
+
+/* ---------- Callouts: ::: {.callout-tip} ---------- */
+.note-box {
+  --note: var(--teal); --note-soft: var(--teal-soft);
+  margin: 1.6em 0; padding: 14px 20px 16px; border-radius: 12px;
+  border: 1px solid var(--line); border-left: 4px solid var(--note); background: var(--note-soft);
+}
+.note-box.note-tip { --note: var(--green); --note-soft: var(--green-soft); }
+.note-box.note-warning, .note-box.note-caution { --note: var(--terra); --note-soft: var(--terra-soft); }
+.note-box.note-important { --note: var(--violet); --note-soft: var(--violet-soft); }
+.note-title { font-family: var(--font-sans); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--note); margin-bottom: 4px; }
+.note-content > :first-child { margin-top: 0; }
+.note-content > :last-child { margin-bottom: 0; }
+
+/* ---------- Pull quote: ::: {.pullquote} ---------- */
+.prose .pullquote {
+  margin: 2em 0; padding: 0 8%; text-align: center; font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.4; font-style: italic; color: var(--ink);
+}
+.prose .pullquote p { margin: 0; }
+.prose .pullquote p + p { margin-top: .5em; font-family: var(--font-sans); font-size: .9rem; font-style: normal; color: var(--muted); }
+
+/* ---------- Figures, galleries, lightbox ---------- */
+.prose figure { margin: 1.8em 0; }
+.prose figure img, .prose .quarto-figure img { margin: 0 auto; display: block; }
+.prose figcaption { margin-top: 10px; text-align: center; font-size: .9rem; color: var(--muted); font-style: normal; }
+.prose .quarto-layout-panel { margin: 1.8em 0; }
+.prose .quarto-layout-row { gap: 14px; }
+.prose .quarto-layout-cell { margin-right: 0; }
+.prose .quarto-layout-cell img { width: 100%; height: auto; margin: 0; }
+.prose .quarto-layout-cell figure { margin: 0; }
+.prose a.lightbox { text-decoration: none; }
+.prose img.img-fluid { max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .prose .quarto-layout-row { flex-direction: column; }
+  .prose .quarto-layout-cell { flex-basis: 100% !important; }
+}
+
+/* Wider than the text column: ::: {.wide} or ![](x.jpg){.wide} */
+.prose .wide, .prose img.wide, .prose .column-page, .prose .column-screen-inset {
+  width: min(1040px, 94vw); max-width: none; position: relative; left: 50%; transform: translateX(-50%);
+}
+.prose .column-screen { width: 100vw; max-width: none; position: relative; left: 50%; transform: translateX(-50%); border-radius: 0; }
+
+/* ---------- Video and embedded pages ---------- */
+.prose .quarto-video, .prose .embed-16x9 { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.8em 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); background: #000; }
+.prose .ratio-4x3 { aspect-ratio: 4 / 3; }
+.prose .ratio-1x1 { aspect-ratio: 1 / 1; }
+.prose .quarto-video iframe, .prose .quarto-video video, .prose .embed-16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; margin: 0; }
+.prose video { max-width: 100%; border-radius: 12px; }
+.prose iframe.frame, .prose .frame iframe {
+  display: block; width: 100%; min-height: 420px; margin: 1.8em 0; border: 1px solid var(--line-strong);
+  border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Tabs: ::: {.panel-tabset} ---------- */
+.prose .panel-tabset { margin: 1.8em 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.prose .panel-tabset-tabby { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 6px 6px 0; list-style: none; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.prose .panel-tabset-tabby li { margin: 0; }
+.prose .panel-tabset-tabby li::marker { content: ""; }
+.prose .panel-tabset-tabby a {
+  display: block; padding: 8px 16px; border-radius: 8px 8px 0 0; text-decoration: none;
+  font-family: var(--font-sans); font-size: .9rem; font-weight: 600; color: var(--muted);
+}
+.prose .panel-tabset-tabby a[aria-selected="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 0 var(--surface); }
+.prose .panel-tabset .tab-content { padding: 4px 20px; }
+.prose .panel-tabset [role="tabpanel"][hidden] { display: none; }
+
+/* ---------- Code: blocks stay dark in both themes ---------- */
+.prose div.sourceCode { margin: 1.5em 0; background: none; border: 0; }
+.prose div.sourceCode pre { margin: 0; }
+.prose .code-copy-outer-scaffold { position: relative; }
+.prose .code-copy-button {
+  position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+  font-family: var(--font-sans); font-size: .72rem; font-weight: 600; opacity: 0; transition: opacity .2s;
+  color: #c9c4b8; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+}
+.prose .code-copy-outer-scaffold:hover .code-copy-button, .prose .code-copy-button:focus-visible { opacity: 1; }
+.prose .code-copy-button i { display: none; }
+.prose .code-copy-button::after { content: "Copy"; }
+.prose .code-copy-button.code-copy-button-checked::after { content: "Copied"; }
+.prose pre > code.sourceCode > span > a:first-child::before { content: none; }
+.prose .code-with-filename-file { padding: 8px 16px; border-radius: 12px 12px 0 0; background: #1b2136; color: #c9c4b8; font-family: var(--font-mono); font-size: .8rem; }
+.prose .code-with-filename-file pre { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.prose .code-with-filename div.sourceCode pre { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 0; }
+.prose details.code-fold > summary { cursor: pointer; font-size: .9rem; color: var(--muted); }
+
+/* Pandoc token colours, matched to the site's palette */
+.prose code.sourceCode span.co, .prose code.sourceCode span.cv, .prose code.sourceCode span.do, .prose code.sourceCode span.an { color: #7d8496; font-style: italic; }
+.prose code.sourceCode span.kw, .prose code.sourceCode span.cf, .prose code.sourceCode span.bu, .prose code.sourceCode span.op, .prose code.sourceCode span.im { color: #e0a96d; font-weight: normal; }
+.prose code.sourceCode span.st, .prose code.sourceCode span.ss, .prose code.sourceCode span.ch, .prose code.sourceCode span.vs, .prose code.sourceCode span.sc { color: #9fd3a8; }
+.prose code.sourceCode span.dv, .prose code.sourceCode span.fl, .prose code.sourceCode span.bn, .prose code.sourceCode span.cn { color: #f28f79; }
+.prose code.sourceCode span.fu, .prose code.sourceCode span.at { color: #8ec5e8; }
+.prose code.sourceCode span.dt, .prose code.sourceCode span.ex { color: #c9b8f5; }
+.prose code.sourceCode span.va, .prose code.sourceCode span.ot, .prose code.sourceCode span.pp, .prose code.sourceCode span.in { color: #e6e1d6; }
+.prose code.sourceCode span.al, .prose code.sourceCode span.er, .prose code.sourceCode span.wa { color: #f28f79; font-weight: 600; }
+
+/* Output of executed code ({python} / {r} cells) */
+.prose .cell-output pre, .prose .cell-output-stdout pre {
+  background: var(--surface-2); box-shadow: none; border: 1px solid var(--line); padding: 14px 18px;
+}
+.prose .cell-output pre code, .prose .cell-output-stdout pre code { color: var(--ink-2); }
+.prose .cell-output-display { margin: 1em 0; }
+
+/* ---------- Contents (toc: true) ---------- */
+.post-toc { margin: 0 0 36px; padding: 16px 22px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-size: .93rem; }
+.post-toc-title { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.post-toc ul { margin: 0; padding-left: 1.1em; }
+.post-toc li { margin: .2em 0; }
+.post-toc a { color: var(--ink-2); }
+.post-toc a:hover { color: var(--accent-ink); }
+
+/* ---------- Footnotes, definition lists, task lists ---------- */
+.prose section.footnotes { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+.prose section.footnotes hr { display: none; }
+.prose a.footnote-ref { text-decoration: none; }
+.prose dt { font-weight: 600; color: var(--ink); }
+.prose dd { margin: 0 0 1em 1.2em; }
+.prose ul.task-list { list-style: none; padding-left: .4em; }
+.prose ul.task-list input { margin-right: .5em; accent-color: var(--accent); }
+.tippy-box[data-theme~="light-border"] { font-size: .88rem; }
+

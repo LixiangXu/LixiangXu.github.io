@@ -2,11 +2,17 @@
    Academic Homepage — shared logic
    - Injects the shared header/footer on every page
    - Light/dark theme toggle (persisted in localStorage)
-   - Loads JSON/Markdown content from /data and /blogs and renders each page
+   - Loads JSON content from /data and renders each page
+   - Blog posts are pre-rendered by Quarto (blogs/<slug>/index.html); see blogs/_blog_template/README.md
    Every page sets <body data-page="..."> to pick its renderer.
    ========================================================================= */
 (() => {
   "use strict";
+
+  /** Site root, worked out from this script's own URL (js/main.js), so pages in
+      sub-folders such as blogs/<slug>/ load data and link back correctly. */
+  const ROOT = new URL("../", document.currentScript?.src || location.href).href;
+  const at = (p) => (!p || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(p) ? p : ROOT + p);
 
   /* ------------------------------------------------------------------
      Site navigation (edit here to add/remove pages)
@@ -130,19 +136,16 @@
   const badge = (label, extra = "") => (label ? `<span class="badge ${badgeClass(label)} ${extra}">${esc(label)}</span>` : "");
 
   const jsonCache = new Map();
-  async function loadJSON(path) {
+  /** Fetches a JSON file. Array entries marked draft are dropped unless keepDrafts is set. */
+  async function loadJSON(path, { keepDrafts = false } = {}) {
     if (!jsonCache.has(path)) {
-      jsonCache.set(path, fetch(path).then((r) => {
+      jsonCache.set(path, fetch(at(path)).then((r) => {
         if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
         return r.json();
-      }).then((d) => (Array.isArray(d) ? d.filter((x) => !(x && x.draft)) : d)));
+      }));
     }
-    return jsonCache.get(path);
-  }
-  async function loadText(path) {
-    const r = await fetch(path);
-    if (!r.ok) throw new Error(`${path} → HTTP ${r.status}`);
-    return r.text();
+    const d = await jsonCache.get(path);
+    return Array.isArray(d) && !keepDrafts ? d.filter((x) => !(x && x.draft)) : d;
   }
 
   function showError(el, err) {
@@ -252,14 +255,14 @@
     header.className = "site-header";
     header.innerHTML = `
       <nav class="container nav" aria-label="Main">
-        <a class="brand" href="index.html">
+        <a class="brand" href="${at("index.html")}">
           ${profile.logo
-            ? `<span class="brand-logo" aria-hidden="true"><img class="logo-light" src="${esc(profile.logo.light)}" alt="" width="62" height="42"><img class="logo-dark" src="${esc(profile.logo.dark || profile.logo.light)}" alt="" width="62" height="42"></span>`
+            ? `<span class="brand-logo" aria-hidden="true"><img class="logo-light" src="${esc(at(profile.logo.light))}" alt="" width="62" height="42"><img class="logo-dark" src="${esc(at(profile.logo.dark || profile.logo.light))}" alt="" width="62" height="42"></span>`
             : `<span class="brand-mark" aria-hidden="true">${esc(profile.initials || profile.name.split(" ").map((w) => w[0]).join(""))}</span>`}
           <span class="brand-name">${esc(profile.name)}</span>
         </a>
         <ul class="nav-links" id="nav-links">
-          ${NAV.map((n) => `<li><a href="${n.href}"${n.page === page ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}
+          ${NAV.map((n) => `<li><a href="${at(n.href)}"${n.page === (page === "post" ? "blogs" : page) ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}
         </ul>
         <div class="nav-actions">
           <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">${icon("moon", "icon-moon")}${icon("sun", "icon-sun")}</button>
@@ -301,7 +304,7 @@
     footer.innerHTML = `
       <div class="container footer-inner">
         <div>© ${year} ${esc(profile.name)} · ${esc(profile.affiliation || "")}</div>
-        <nav class="footer-links" aria-label="Footer">${NAV.map((n) => `<a href="${n.href}">${n.label}</a>`).join("")}</nav>
+        <nav class="footer-links" aria-label="Footer">${NAV.map((n) => `<a href="${at(n.href)}">${n.label}</a>`).join("")}</nav>
         <div class="social">${socialLinks(profile.links)}</div>
       </div>`;
     document.body.appendChild(footer);
@@ -931,69 +934,22 @@
   }
 
   /* ==================================================================
-     PAGE: Blog (index + reader)
+     PAGE: Blog index (blogs.html)
+     Posts are pre-rendered by Quarto into blogs/<slug>/index.html;
+     data/blogs.json is generated on every render (see blogs/_blog_template/README.md).
      ================================================================== */
-  /** Parse a simple YAML front-matter block (key: value, [a, b] lists). */
-  function parseFrontMatter(text) {
-    const m = text.match(/^﻿?---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?/);
-    if (!m) return { meta: {}, body: text };
-    const meta = {};
-    m[1].split(/\r?\n/).forEach((line) => {
-      const kv = line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
-      if (!kv) return;
-      let v = kv[2].trim();
-      if (/^\[.*\]$/.test(v)) v = v.slice(1, -1).split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-      else v = v.replace(/^["']|["']$/g, "");
-      meta[kv[1]] = v;
-    });
-    return { meta, body: text.slice(m[0].length) };
-  }
-  const readingTime = (text) => `${Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220))} min read`;
   const fmtReadTime = (rt) => (rt == null || rt === "" ? "" : /min/.test(String(rt)) ? String(rt) : `${rt} min read`);
-
-  /** Pull math out before Markdown parsing so marked doesn't mangle `_` or `\`. Code spans are left untouched. */
-  function protectMath(md) {
-    const store = [];
-    const parts = md.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`)/g);
-    const out = parts
-      .map((part, i) => {
-        if (i % 2) return part;
-        return part
-          .replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => { store.push({ tex, display: true }); return `\n\nMATHBLOCK${store.length - 1}X\n\n`; })
-          .replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => { store.push({ tex, display: true }); return `\n\nMATHBLOCK${store.length - 1}X\n\n`; })
-          .replace(/\\\((.+?)\\\)/g, (_, tex) => { store.push({ tex, display: false }); return `MATHINLINE${store.length - 1}X`; })
-          .replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g, (_, pre, tex) => { store.push({ tex, display: false }); return `${pre}MATHINLINE${store.length - 1}X`; });
-      })
-      .join("");
-    return { out, store };
-  }
-  function restoreMath(html, store) {
-    const render = (i) => {
-      const { tex, display } = store[Number(i)];
-      if (window.katex) {
-        try { return window.katex.renderToString(tex, { displayMode: display, throwOnError: false }); } catch (_) { /* fall through */ }
-      }
-      return `<code>${esc(tex)}</code>`;
-    };
-    return html
-      .replace(/<p>\s*MATHBLOCK(\d+)X\s*<\/p>/g, (_, i) => render(i))
-      .replace(/MATHBLOCK(\d+)X/g, (_, i) => render(i))
-      .replace(/MATHINLINE(\d+)X/g, (_, i) => render(i));
-  }
+  const postHref = (slug) => at(`blogs/${encodeURIComponent(slug)}/`);
+  const byDateDesc = (a, b) => parseDate(b.date || "0").t - parseDate(a.date || "0").t;
 
   async function renderBlogs() {
-    const slug = new URLSearchParams(location.search).get("post");
-    if (slug) {
-      // Each post is its own page for search engines.
-      const url = `https://lixiangxu.github.io/blogs.html?post=${encodeURIComponent(slug)}`;
-      document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
-      document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-      return renderPost(slug);
-    }
+    // Old links were blogs.html?post=<slug>; posts now have their own pages.
+    const legacy = new URLSearchParams(location.search).get("post");
+    if (legacy && /^[A-Za-z0-9._-]+$/.test(legacy)) { location.replace(postHref(legacy)); return; }
 
     const grid = $("#posts-grid");
     try {
-      const posts = (await loadJSON("data/blogs.json")).slice().sort((a, b) => parseDate(b.date).t - parseDate(a.date).t);
+      const posts = (await loadJSON("data/blogs.json", { keepDrafts: true })).slice().sort(byDateDesc);
       const state = { q: "", cat: "" };
       const cats = unique(posts.map((p) => p.category));
       const counts = { __all: posts.length };
@@ -1001,8 +957,15 @@
       chipGroup($("#cat-filter"), cats, (v) => { state.cat = v; draw(); }, { counts });
       $("#search").addEventListener("input", debounce((e) => { state.q = norm(e.target.value.trim()); draw(); }));
 
-      const card = (p, i, featured) => `
-        <a class="card hoverable post-card filter-item${featured ? " featured" : ""}" href="blogs.html?post=${encodeURIComponent(p.slug)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+      const card = (p, i, featured) => p.draft
+        ? `
+        <div class="card post-card draft-card filter-item" style="animation-delay:${Math.min(i, 8) * 45}ms">
+          <div class="post-meta">${badge(p.category)}<span class="badge plain draft-badge">Coming soon</span></div>
+          <h3>${esc(p.title)}</h3>
+          <p>Still being written.</p>
+        </div>`
+        : `
+        <a class="card hoverable post-card filter-item${featured ? " featured" : ""}" href="${postHref(p.slug)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
           <div class="post-meta">${badge(p.category)}<span>${fmtDate(p.date, true)}</span>${p.readTime ? `<span class="dot"></span><span>${esc(fmtReadTime(p.readTime))}</span>` : ""}</div>
           <h3>${esc(p.title)}</h3>
           <p>${inlineMd(p.summary)}</p>
@@ -1014,63 +977,58 @@
           (!state.cat || p.category === state.cat) &&
           (!state.q || norm([p.title, p.summary, p.category, ...(p.tags || [])].join(" ")).includes(state.q)));
         $("#result-count").textContent = countLabel(list.length, posts.length, "post");
-        const featureFirst = !state.cat && !state.q;
-        grid.innerHTML = list.length ? list.map((p, i) => card(p, i, featureFirst && i === 0)).join("") : emptyState("posts");
+        const featuredSlug = !state.cat && !state.q ? list.find((p) => !p.draft)?.slug : null;
+        // Published posts first, drafts (placeholders) after them.
+        const ordered = [...list.filter((p) => !p.draft), ...list.filter((p) => p.draft)];
+        grid.innerHTML = ordered.length ? ordered.map((p, i) => card(p, i, p.slug === featuredSlug)).join("") : emptyState("posts");
       };
       draw();
     } catch (err) { showError(grid, err); }
   }
 
-  async function renderPost(slug) {
-    $("#blog-index").hidden = true;
+  /* ==================================================================
+     PAGE: Blog post (blogs/<slug>/index.html, rendered by Quarto)
+     The article itself is static HTML; this adds the meta line,
+     previous/next links, comments and the reading-progress bar.
+     ================================================================== */
+  async function renderPost() {
     const reader = $("#reader");
-    reader.hidden = false;
-    const body = $("#post-body");
+    if (!reader) return;
+    const slug = reader.dataset.slug;
+    const isDraft = reader.dataset.draft === "true";
+
+    const meta = $("#post-header .post-meta");
+    if (meta) {
+      const { category, date, readtime } = meta.dataset;
+      const bits = [badge(category)];
+      if (isDraft) bits.push('<span class="badge plain draft-badge">Draft</span>');
+      if (date) bits.push(`<span>${fmtDate(date, true)}</span>`);
+      if (readtime && !isDraft) bits.push(`<span class="dot"></span><span>${esc(fmtReadTime(readtime))}</span>`);
+      meta.innerHTML = bits.join("");
+    }
+
     try {
-      if (!/^[A-Za-z0-9._-]+$/.test(slug)) throw new Error("Invalid post name.");
-      const [index, raw] = await Promise.all([loadJSON("data/blogs.json").catch(() => []), loadText(`blogs/${slug}.md`)]);
-      const { meta, body: md } = parseFrontMatter(raw);
-      const entry = index.find((p) => p.slug === slug) || {};
-      const info = { ...entry, ...meta };
-
-      document.title = `${info.title || slug} · ${document.title.split("·").pop().trim()}`;
-      $("#post-header").innerHTML = `
-        <div class="post-meta">${badge(info.category)}<span>${info.date ? fmtDate(info.date, true) : ""}</span><span class="dot"></span><span>${esc(fmtReadTime(info.readTime) || readingTime(md))}</span></div>
-        <h1>${esc(info.title || slug)}</h1>
-        ${info.summary ? `<p class="summary">${inlineMd(info.summary)}</p>` : ""}`;
-
-      const { out, store } = protectMath(md);
-      let html = window.marked ? window.marked.parse(out, { gfm: true }) : `<pre>${esc(out)}</pre>`;
-      html = restoreMath(html, store);
-      body.innerHTML = html;
-      $$("a[href^='http']", body).forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
-      if (window.hljs) $$("pre code", body).forEach((el) => window.hljs.highlightElement(el));
-
-      // Previous / next navigation
-      const sorted = index.slice().sort((a, b) => parseDate(b.date).t - parseDate(a.date).t);
+      const sorted = (await loadJSON("data/blogs.json")).slice().sort(byDateDesc);
       const pos = sorted.findIndex((p) => p.slug === slug);
       if (pos !== -1) {
         const newer = sorted[pos - 1];
         const older = sorted[pos + 1];
         $("#post-nav").innerHTML = `
-          <div>${older ? `<a class="back-link" href="blogs.html?post=${encodeURIComponent(older.slug)}">${icon("arrowLeft")}${esc(older.title)}</a>` : ""}</div>
-          <div>${newer ? `<a class="back-link" href="blogs.html?post=${encodeURIComponent(newer.slug)}">${esc(newer.title)}${icon("arrowRight")}</a>` : ""}</div>`;
+          <div>${older ? `<a class="back-link" href="${postHref(older.slug)}">${icon("arrowLeft")}${esc(older.title)}</a>` : ""}</div>
+          <div>${newer ? `<a class="back-link" href="${postHref(newer.slug)}">${esc(newer.title)}${icon("arrowRight")}</a>` : ""}</div>`;
       }
+    } catch (err) { console.error(err); }
 
-      loadComments(slug);
+    if (!isDraft) loadComments(slug);
 
-      const bar = $(".reader-progress");
-      const onScroll = () => {
-        const rect = reader.getBoundingClientRect();
-        const total = reader.offsetHeight - window.innerHeight;
-        bar.style.width = `${Math.min(100, Math.max(0, (-rect.top / Math.max(total, 1)) * 100))}%`;
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    } catch (err) {
-      $("#post-header").innerHTML = "<h1>Post not found</h1>";
-      showError(body, err);
-    }
+    const bar = $(".reader-progress");
+    const onScroll = () => {
+      const rect = reader.getBoundingClientRect();
+      const total = reader.offsetHeight - window.innerHeight;
+      bar.style.width = `${Math.min(100, Math.max(0, (-rect.top / Math.max(total, 1)) * 100))}%`;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
   }
 
   /* ==================================================================
@@ -1188,6 +1146,7 @@
     courses: renderCourses,
     publications: renderPublications,
     blogs: renderBlogs,
+    post: renderPost,
     cv: renderCV,
   };
 

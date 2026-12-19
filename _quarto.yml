@@ -1,0 +1,32 @@
+# Quarto builds the blog posts only. Every other page on the site is plain HTML.
+# Each post lives in blogs/<slug>/index.qmd (or index.md) and renders next to itself
+# as blogs/<slug>/index.html. Guide: blogs/_blog_template/README.md
+project:
+  type: default
+  render:
+    - "blogs/*/index.qmd"
+    - "blogs/*/index.md"
+  post-render: blogs/_blog_template/build-index.ts
+
+execute:
+  freeze: auto          # code in a post re-runs only when that post changes
+  echo: true
+  warning: false
+
+format:
+  html:
+    template: blogs/_blog_template/post.html
+    theme: none         # the site's own CSS styles the page, not Bootstrap
+    document-css: false
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
+    highlight-style: pygments
+    code-copy: true
+    anchor-sections: false
+    link-external-newwindow: true
+    lightbox: auto
+    fig-responsive: true
+    lang: en
+    filters:
+      - blogs/_blog_template/blog.lua

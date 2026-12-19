@@ -663,6 +663,10 @@ button { font: inherit; color: inherit; }
 .post-card:hover .read-link svg { transform: translateX(4px); }
 .post-card.featured { grid-column: 1 / -1; padding: 36px; background: linear-gradient(135deg, var(--surface), var(--surface-2)); }
 .post-card.featured h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.draft-card { border-style: dashed; background: transparent; box-shadow: none; }
+.draft-card h3 { color: var(--muted); }
+.draft-card p { font-style: italic; }
+.draft-badge { color: var(--muted); background: var(--surface-2); border: 1px dashed var(--line-strong); }
 
 .reader { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
 .reader-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 150; background: linear-gradient(90deg, var(--accent), var(--terra)); transition: width .1s linear; }
