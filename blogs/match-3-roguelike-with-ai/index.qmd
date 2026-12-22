@@ -19,7 +19,7 @@ I wanted to make a match-3 roguelike game. I use Python every day, but I had lit
 Play it in the browser: [English](https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/) or [中文 (三消肉鸽)](https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/CN/). The prompts below are the ones I typed, typos included; […] marks a cut.
 
 ::: {layout-ncol=3}
-![A floor: match tiles, reach the target.](images/board.webp){fig-alt="A 12 by 12 board of coloured gems, with moves and score above it and skill buttons below it."}
+![A floor: match tiles, reach the target.](images/one-move-clear.webp){data-video="images/one-move-clear.mp4" fig-alt="Animation: a single swap sets off a chain reaction. The combo counter climbs to 12, the score pop-ups grow into the millions, and the floor is cleared."}
 
 ![The shop, between floors.](images/shop.webp){fig-alt="The shop: four upgrades and two Spirits for sale, three active Spirits and a den for spare ones."}
 
