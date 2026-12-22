@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="quarto-1.9.38">
+  <title>Making a Game Without Coding: How I Prompted Claude to Build a Match-3 Roguelike · Lixiang Xu</title>
+  <meta name="description" content="I had an idea for a game and little experience in Godot. Five days of prompts later, it runs in the browser. The rules I set, how the game is built, and the prompts I typed.">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1020" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://lixiangxu.github.io/blogs/match-3-roguelike-with-ai/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Making a Game Without Coding: How I Prompted Claude to Build a Match-3 Roguelike">
+  <meta property="og:description" content="I had an idea for a game and little experience in Godot. Five days of prompts later, it runs in the browser. The rules I set, how the game is built, and the prompts I typed.">
+  <meta property="og:url" content="https://lixiangxu.github.io/blogs/match-3-roguelike-with-ai/">
+  <meta property="og:site_name" content="Lixiang Xu">
+  <meta property="og:image" content="https://lixiangxu.github.io/blogs/match-3-roguelike-with-ai/images/cover.jpg">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-html-e82cabd1c1379058ebcaccc337c10230.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-c875dbb4c9335aca9cc352e974a4ec92.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="index_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="index_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/post.css">
+  <link rel="stylesheet" href="diagrams.css">
+</head>
+<body data-page="post">
+  <div class="reader-progress" aria-hidden="true"></div>
+  <main id="main">
+    <article class="reader" id="reader" data-slug="match-3-roguelike-with-ai">
+      <a class="back-link" href="../../blogs.html"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>All posts</a>
+      <header id="post-header">
+        <div class="post-meta" data-category="Game Dev" data-date="2026-12-21" data-readtime="5">Game Dev · 2026-12-21</div>
+        <h1>Making a Game Without Coding: How I Prompted Claude to Build a Match-3 Roguelike</h1>
+<!--post-summary-start-->
+        <p class="summary">I had an idea for a game and little experience in Godot. Five days of prompts later, it runs in the browser. The rules I set, how the game is built, and the prompts I typed.</p>
+<!--post-summary-end-->
+      </header>
+<!--post-body-start-->
+      <nav class="post-toc" aria-label="Contents">
+        <div class="post-toc-title">Contents</div>
+<ul>
+<li><a href="#motivation" id="toc-motivation">Motivation</a></li>
+<li><a href="#what-i-wanted-the-game-to-be" id="toc-what-i-wanted-the-game-to-be">What I wanted the game to be</a></li>
+<li><a href="#the-rules-i-set" id="toc-the-rules-i-set">The rules I set</a></li>
+<li><a href="#how-the-game-is-designed" id="toc-how-the-game-is-designed">How the game is designed</a></li>
+<li><a href="#examples-of-prompts" id="toc-examples-of-prompts">Examples of prompts</a></li>
+<li><a href="#whats-next" id="toc-whats-next">What’s next</a></li>
+</ul>
+      </nav>
+      <div class="prose" id="post-body">
+<div class="lead">
+<p>I wanted to make a match-3 roguelike game. I use Python every day, but I had little experience in Godot, the game engine. So I described the game to Claude Code and let it write the code. Three days later, the game was online.</p>
+</div>
+<p>Play it in the browser: <a href="https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/">English</a> or <a href="https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/CN/">中文 (三消肉鸽)</a>. The prompts below are the ones I typed, typos included; […] marks a cut.</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/board.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="A floor: match tiles, reach the target."><img src="images/board.webp" class="img-fluid" alt="A 12 by 12 board of coloured gems, with moves and score above it and skill buttons below it."></a></p>
+<figcaption>A floor: match tiles, reach the target.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/shop.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The shop, between floors."><img src="images/shop.webp" class="img-fluid" alt="The shop: four upgrades and two Spirits for sale, three active Spirits and a den for spare ones."></a></p>
+<figcaption>The shop, between floors.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/boss.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="A boss that freezes and locks tiles."><img src="images/boss.webp" class="img-fluid" alt="The Frost Wyrm boss with a health bar. Some tiles are frozen and the blue ones are chained."></a></p>
+<figcaption>A boss that freezes and locks tiles.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<h2 id="motivation">Motivation</h2>
+<p>I had three questions, from small to big.</p>
+<ul>
+<li><strong>Can I make a whole game without coding?</strong> Not a one-screen demo, but a game with menus, saves, sound, a tutorial and enough to keep players coming back. I would only <u>describe, play, and ask for changes</u>.</li>
+<li><strong>How good is Claude Code at a Godot project?</strong> I had mostly used AI for Python, data analysis and web pages. A game engine adds scenes, animation and timing, and some bugs only show up while playing.</li>
+<li><strong>Can AI help people get past the skill-learning barrier?</strong> This is the big dream. Many ideas never start because the tool takes months to learn. With AI, <u>the idea becomes the starting point</u>: a 3D-printable model without learning CAD first, or a web app without JavaScript.</li>
+</ul>
+<h2 id="what-i-wanted-the-game-to-be">What I wanted the game to be</h2>
+<ul>
+<li><strong>Match-3.</strong> Swap tiles, match three or more, watch the chain reactions.</li>
+<li><strong>Roguelike.</strong> Every run is different and ends when I lose. There is a shop between floors and a boss every third floor.</li>
+<li><strong>Incremental.</strong> Something always carries over: permanent upgrades, and an AI that plays for me while I’m away.</li>
+</ul>
+<p>I named games I admire to explain what I meant: the Jokers in <em>Balatro</em>, the upgrade tree in <em>Path of Exile</em>, the scripted auto-play in <em>Stone Story RPG</em>.</p>
+<p>My first brief also asked for accounts, cloud saves and leaderboards. None of that was needed to find out whether the game was fun, so I cut it:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>for the “Backend stack”, let’s keep the game running locally as well as player’s savings (resources). Leave all the online and login features in the future. For now, build the game only for guest players.</p>
+</div>
+<p>So there is <u>no server to run</u>. GitHub Pages hosts the game, and each player’s profile stays in their browser.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What I first asked for</th>
+<th>What the game has now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accounts and login</td>
+<td>Guest players with a pixel-art avatar</td>
+</tr>
+<tr class="even">
+<td>Cloud saves</td>
+<td>One save file, with Export and Import</td>
+</tr>
+<tr class="odd">
+<td>Online leaderboards</td>
+<td>A <strong>Daily Omen</strong>: one shared seed a day</td>
+</tr>
+<tr class="even">
+<td>Equipment with better stats</td>
+<td><strong>Divine Weapons</strong> that counter boss abilities</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-rules-i-set">The rules I set</h2>
+<h3 id="design">Design</h3>
+<ul>
+<li><strong>Mechanisms first, stats second.</strong> An upgrade must change <u>what happens on the board</u>. “Bombs throw sparks” is good; “+5% damage” is boring.</li>
+<li><strong>Counters, not bigger numbers.</strong> One weapon melts ice, another puts out fire.</li>
+<li><strong>Unlock one thing at a time</strong>, each with a short tutorial.</li>
+<li><strong>Balance at the end.</strong> I tuned the difficulty early. Then the board grew from 8×8 to 12×12, and that tuning was useless.</li>
+</ul>
+<h3 id="look">Look</h3>
+<ul>
+<li><strong>Pixel art, placeholders first</strong>, so that art never holds up the gameplay.</li>
+<li><strong>Art made by code.</strong> Python scripts draw the bosses, icons and backgrounds. The player’s avatar is built from 16×16 grids of letters, which the game colors and stacks.</li>
+<li><strong>Visual effects belong to the player.</strong> I asked for a slider, so anyone can turn them down or off.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="images/heroes.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Five heroes drawn by the game from the same small set of letter grids."><img src="images/heroes.webp" class="img-fluid" alt="Five pixel-art heroes: a wizard with a staff, a knight with a sword, a hooded archer, a crowned mage with an orb, and a green-skinned hero with blue hair."></a></p>
+<figcaption>Five heroes drawn by the game from the same small set of letter grids.</figcaption>
+</figure>
+</div>
+<h3 id="project">Project</h3>
+<ul>
+<li><strong>Plan before code.</strong> I asked for a roadmap and a list of questions first.</li>
+<li><strong>A test mode.</strong> Every feature comes with a shortcut: <code>boss=wyrm</code> starts that boss fight, <code>auto=greedy</code> lets a bot play.</li>
+<li><strong>Write it down.</strong> A design document holds every decision, and <a href="https://github.com/LixiangXu/Match-3-Roguelike-Incremental-Game/tree/main/docs">26 walkthroughs</a> explain each step with Python comparisons.</li>
+<li><strong>A fixed file structure.</strong> A new boss is <u>one small file</u> in <code>content/</code>, not a change in ten places.</li>
+</ul>
+<pre class="text"><code>core/       the rules: board, bosses, weapons, AI
+content/    9 bosses, 16 Spirits, 60 upgrades, 10 weapons
+scenes/     what appears on screen
+ui/         the shop, menus and panels
+autoload/   managers: run, progress, save, sound
+tests/      25 test scripts
+docs/       the design and the walkthroughs</code></pre>
+<h2 id="how-the-game-is-designed">How the game is designed</h2>
+<p>The three genres work together. Match-3 is what I do on every move, the roguelike makes each run different, and the incremental part gives me a reason to start the next one. Bosses, Spirits and the AI script sit where two genres overlap, and the upgrade tree connects all three.</p>
+<div class="gs" aria-label="Match-3, roguelike and incremental: where each mechanism sits">
+<div class="gs-map"><svg viewbox="0 0 500 452" role="group" aria-label="Venn diagram of match-3, roguelike and incremental">
+<circle class="vc m" cx="178" cy="165" r="150"></circle><circle class="vc r" cx="322" cy="165" r="150"></circle><circle class="vc i" cx="250" cy="290" r="150"></circle>
+<text class="vt m" x="124" y="78">Match-3</text><text class="vt r" x="376" y="78">Roguelike</text><text class="vt i" x="250" y="420">Incremental</text>
+<g class="gs-node m" role="button" tabindex="0" aria-pressed="false" aria-label="Floor" data-shot="images/board.webp" data-title="Floor" data-text="A match-3 board with a goal and a move limit." data-code="core/board/ · scenes/board/"><rect x="48" y="128" width="104" height="32" rx="10"></rect><text x="100.0" y="144.0">Board</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Daily Omen" data-shot="images/daily-omen.webp" data-title="Daily Omen" data-text="One seed a day, the same for every player." data-code="core/meta/daily_omen.gd"><rect x="342" y="112" width="116" height="32" rx="10"></rect><text x="400.0" y="128.0">Seeded runs</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Run over" data-shot="images/run-over.webp" data-title="Run over" data-text="The run is lost, but its rewards go back to the hub." data-code="ui/result_panel/"><rect x="362" y="150" width="92" height="32" rx="10"></rect><text x="408.0" y="166.0">Run over</text></g>
+<g class="gs-node i" role="button" tabindex="0" aria-pressed="false" aria-label="Expeditions" data-shot="images/expeditions.webp" data-title="Expeditions" data-text="Six regions the AI farms in the background." data-code="autoload/expedition_manager.gd"><rect x="192" y="318" width="116" height="32" rx="10"></rect><text x="250.0" y="334.0">Expeditions</text></g>
+<g class="gs-node i" role="button" tabindex="0" aria-pressed="false" aria-label="Spirit puzzles" data-shot="images/spirit-puzzles.webp" data-title="Spirit puzzles" data-text="Collected pieces complete a picture, and its Spirit evolves." data-code="scenes/hub/puzzle_panel.gd"><rect x="183" y="357" width="134" height="32" rx="10"></rect><text x="250.0" y="373.0">Spirit puzzles</text></g>
+<g class="gs-node mr" role="button" tabindex="0" aria-pressed="false" aria-label="Boss" data-shot="images/boss.webp" data-title="Boss" data-text="Every third floor. Bosses freeze, lock or burn the board." data-code="core/boss/ · content/bosses/"><rect x="204" y="72" width="92" height="32" rx="10"></rect><text x="250.0" y="88.0">Bosses</text></g>
+<g class="gs-node mr" role="button" tabindex="0" aria-pressed="false" aria-label="Shop" data-shot="images/shop.webp" data-title="Shop" data-text="Gold buys skills, upgrades and Spirits for this run only." data-code="ui/shop/ · content/spirits/"><rect x="204" y="112" width="92" height="32" rx="10"></rect><text x="250.0" y="128.0">Spirits</text></g>
+<g class="gs-node mi" role="button" tabindex="0" aria-pressed="false" aria-label="AI script" data-shot="images/ai-script.webp" data-title="AI script" data-text="IF … THEN rules that let the game play itself." data-code="core/ai/"><rect x="122" y="238" width="92" height="32" rx="10"></rect><text x="168.0" y="254.0">AI script</text></g>
+<g class="gs-node ri" role="button" tabindex="0" aria-pressed="false" aria-label="Records &amp; achievements" data-shot="images/records.webp" data-title="Records &amp; achievements" data-text="Lifetime goals that unlock upgrades and Spirits." data-code="core/meta/achievements.gd"><rect x="278" y="238" width="106" height="32" rx="10"></rect><text x="331.0" y="254.0">Achievements</text></g>
+<g class="gs-node c on" role="button" tabindex="0" aria-pressed="true" aria-label="Upgrade tree" data-shot="images/tree.webp" data-title="Upgrade tree" data-text="Permanent upgrades. Six colored branches change the rules of the board." data-code="content/meta/upgrades/"><rect x="190" y="188" width="120" height="32" rx="10"></rect><text x="250.0" y="204.0">Upgrade tree</text></g>
+</svg></div>
+<div class="gs-panel" aria-live="polite">
+<a class="gs-shot" href="images/tree.webp" target="_blank" rel="noopener"><img src="images/tree.webp" width="720" height="1280" alt="Game page: Upgrade tree"></a>
+<div class="gs-info"><strong class="gs-title">Upgrade tree</strong><span class="gs-text">Permanent upgrades. Six colored branches change the rules of the board.</span><code class="gs-code">content/meta/upgrades/</code></div>
+</div>
+</div>
+
+<p>Behind the screens, a few managers pass things to each other. A run takes my build from the hub, ends, and sends its rewards back for the next one.</p>
+<div class="gs" aria-label="How the game is put together">
+<div class="gs-map"><svg viewbox="0 0 500 624" role="group" aria-label="Flowchart of the game’s structure">
+<defs><marker id="gs-ah" viewbox="0 0 8 8" refx="7" refy="4" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z"></path></marker></defs>
+<rect class="gb s" x="4" y="4" width="492" height="78" rx="14"></rect><text class="gbt s" x="18" y="24">Save<tspan class="gbs" dx="8">SaveManager</tspan></text>
+<g class="gs-node s" role="button" tabindex="0" aria-pressed="false" aria-label="Save file" data-shot="images/menu-save.webp" data-title="Save file" data-text="One file in the browser, with export and import." data-code="autoload/save_manager.gd"><rect x="20" y="32" width="146" height="38" rx="10"></rect><text x="93.0" y="51.0">Save file</text></g>
+<text class="gn" x="184" y="46">one JSON file per player,</text><text class="gn" x="184" y="63">kept in the browser, no server</text>
+<path class="ga" d="M93 86V120" marker-end="url(#gs-ah)" marker-start="url(#gs-ah)"></path>
+<text class="gl" x="104" y="107" text-anchor="start">the whole profile</text>
+<rect class="gb h" x="4" y="124" width="492" height="190" rx="14"></rect><text class="gbt h" x="18" y="144">Between runs<tspan class="gbs" dx="8">MetaProgression</tspan></text>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Player profile" data-shot="images/avatar.webp" data-title="Player profile" data-text="A new player makes a hero first: a name, an outfit, colors." data-code="core/meta/avatar.gd"><rect x="20" y="154" width="146" height="40" rx="10"></rect><text x="93.0" y="174.0">Player profile</text></g>
+<g class="gs-node h on" role="button" tabindex="0" aria-pressed="true" aria-label="Hub" data-shot="images/hub.webp" data-title="Hub" data-text="The front page between runs." data-code="scenes/hub/"><rect x="177" y="154" width="146" height="40" rx="10"></rect><text x="250.0" y="174.0">Hub</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Daily Omen" data-shot="images/daily-omen.webp" data-title="Daily Omen" data-text="One seed a day, the same for every player." data-code="core/meta/daily_omen.gd"><rect x="334" y="154" width="146" height="40" rx="10"></rect><text x="407.0" y="174.0">Daily Omen</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Upgrade tree" data-shot="images/tree.webp" data-title="Upgrade tree" data-text="Permanent upgrades. Six colored branches change the rules of the board." data-code="content/meta/upgrades/"><rect x="20" y="205" width="146" height="40" rx="10"></rect><text x="93.0" y="225.0">Upgrade tree</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Constellations" data-shot="images/constellations.webp" data-title="Constellations" data-text="Upgrades in one color plant that color’s pattern on new boards." data-code="core/board/board_patterns.gd"><rect x="177" y="205" width="146" height="40" rx="10"></rect><text x="250.0" y="225.0">Constellations</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Records &amp; achievements" data-shot="images/records.webp" data-title="Records &amp; achievements" data-text="Lifetime goals that unlock upgrades and Spirits." data-code="core/meta/achievements.gd"><rect x="334" y="205" width="146" height="40" rx="10"></rect><text x="407.0" y="225.0">Achievements</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Forge" data-shot="images/forge.webp" data-title="Forge" data-text="Weapons that counter specific boss abilities." data-code="core/weapons/"><rect x="20" y="256" width="146" height="40" rx="10"></rect><text x="93.0" y="276.0">Forge</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Spirit puzzles" data-shot="images/spirit-puzzles.webp" data-title="Spirit puzzles" data-text="Collected pieces complete a picture, and its Spirit evolves." data-code="scenes/hub/puzzle_panel.gd"><rect x="177" y="256" width="146" height="40" rx="10"></rect><text x="250.0" y="276.0">Spirit puzzles</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="AI script" data-shot="images/ai-script.webp" data-title="AI script" data-text="IF … THEN rules that let the game play itself." data-code="core/ai/"><rect x="334" y="256" width="146" height="40" rx="10"></rect><text x="407.0" y="276.0">AI script</text></g>
+<path class="ga" d="M40 318V372" marker-end="url(#gs-ah)"></path>
+<text class="gl" x="50" y="340" text-anchor="start">my build:</text>
+<text class="gl" x="50" y="356" text-anchor="start">upgrades, weapons</text>
+<path class="ga" d="M206 372V318" marker-end="url(#gs-ah)"></path>
+<text class="gl" x="216" y="340" text-anchor="start">Skill Points,</text>
+<text class="gl" x="216" y="356" text-anchor="start">materials</text>
+<path class="ga" d="M352 318V372" marker-end="url(#gs-ah)"></path>
+<text class="gl" x="361" y="349" text-anchor="start">AI script</text>
+<path class="ga" d="M436 372V318" marker-end="url(#gs-ah)"></path>
+<text class="gl" x="445" y="340" text-anchor="start">loot,</text>
+<text class="gl" x="445" y="356" text-anchor="start">pieces</text>
+<rect class="gb r" x="4" y="376" width="318" height="196" rx="14"></rect><text class="gbt r" x="18" y="396">A run<tspan class="gbs" dx="8">RunManager</tspan></text>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Floor" data-shot="images/board.webp" data-title="Floor" data-text="A match-3 board with a goal and a move limit." data-code="core/board/ · scenes/board/"><rect x="20" y="410" width="118" height="44" rx="10"></rect><text x="79.0" y="432.0">Floor</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Shop" data-shot="images/shop.webp" data-title="Shop" data-text="Gold buys skills, upgrades and Spirits for this run only." data-code="ui/shop/ · content/spirits/"><rect x="188" y="410" width="118" height="44" rx="10"></rect><text x="247.0" y="432.0">Shop</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Boss" data-shot="images/boss.webp" data-title="Boss" data-text="Every third floor. Bosses freeze, lock or burn the board." data-code="core/boss/ · content/bosses/"><rect x="20" y="510" width="118" height="44" rx="10"></rect><text x="79.0" y="532.0">Boss</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Run over" data-shot="images/run-over.webp" data-title="Run over" data-text="The run is lost, but its rewards go back to the hub." data-code="ui/result_panel/"><rect x="188" y="510" width="118" height="44" rx="10"></rect><text x="247.0" y="532.0">Run over</text></g>
+<path class="ga" d="M140 423H185" marker-end="url(#gs-ah)"></path>
+<path class="ga" d="M186 441H141" marker-end="url(#gs-ah)"></path>
+<path class="ga" d="M79 456V507" marker-end="url(#gs-ah)" marker-start="url(#gs-ah)"></path>
+<text class="gl" x="90" y="486" text-anchor="start">every 3rd floor</text>
+<path class="ga" d="M140 532H185" marker-end="url(#gs-ah)"></path>
+<text class="gl" x="163" y="524" text-anchor="middle">lost</text>
+<rect class="gb x" x="334" y="376" width="162" height="196" rx="14"></rect><text class="gbt x" x="348" y="396">While away<tspan class="gbs" dx="8"></tspan></text>
+<text class="gbs" x="348" y="414">ExpeditionManager</text>
+<g class="gs-node x" role="button" tabindex="0" aria-pressed="false" aria-label="Expeditions" data-shot="images/expeditions.webp" data-title="Expeditions" data-text="Six regions the AI farms in the background." data-code="autoload/expedition_manager.gd"><rect x="348" y="428" width="134" height="44" rx="10"></rect><text x="415.0" y="450.0">Expeditions</text></g>
+<g class="gs-node x" role="button" tabindex="0" aria-pressed="false" aria-label="Watch a trip" data-shot="images/watch.webp" data-title="Watch a trip" data-text="The AI script playing on the real board." data-code="scenes/main/auto_player.gd"><rect x="348" y="510" width="134" height="44" rx="10"></rect><text x="415.0" y="532.0">Watch a trip</text></g>
+<path class="ga" d="M415 474V507" marker-end="url(#gs-ah)"></path>
+<rect class="gbus" x="4" y="586" width="492" height="32" rx="10"></rect><text class="gn" x="250" y="607" text-anchor="middle"><tspan class="gbb">EventBus</tspan> · gameplay sends signals; screens, sound and effects listen</text>
+</svg></div>
+<div class="gs-panel" aria-live="polite">
+<a class="gs-shot" href="images/hub.webp" target="_blank" rel="noopener"><img src="images/hub.webp" width="720" height="1280" alt="Game page: Hub"></a>
+<div class="gs-info"><strong class="gs-title">Hub</strong><span class="gs-text">The front page between runs.</span><code class="gs-code">scenes/hub/</code></div>
+</div>
+</div>
+
+<p><u>The rules don’t know about the graphics</u>. That is why a bot can play hundreds of test runs without drawing anything.</p>
+<h2 id="examples-of-prompts">Examples of prompts</h2>
+<p><strong>The opening brief</strong> was long. Its best part asked Claude to plan and ask before building:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>Act as an expert Game Designer, Senior Godot 4 (GDScript) Developer, and Online Game Systems Architect. […]</p>
+<p>Do not write the full game code yet. For this first response, please: […]</p>
+<ul>
+<li><strong>Propose a Phased Development Roadmap</strong> that gets the core Match-3 loop playable first […]</li>
+<li><strong>Ask any clarifying questions</strong> about scope, grid size, visual style, or my experience level with Godot before we start building Phase 1.</li>
+</ul>
+</div>
+<p><strong>The brainstorm</strong> gave a rule and a few examples, and Claude proposed the rest:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>For design, all skills and permanent upgrades, mechanics fist, stats second […]</p>
+<p>players can buy “Mythical Beasts” (spirit companions) that provide rule-bending mechanics, such as:</p>
+<ul>
+<li>Combos triggering chain lightning</li>
+<li>Special matches spawning bombs […]</li>
+</ul>
+</div>
+<p><strong>The open question</strong> was for problems I couldn’t solve myself:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>[…] How should we design Boss mechanics and requirements to force meaningful strategy shifts? […]</p>
+</div>
+<p><strong>Notes from playing</strong> were the most common, and the part I <u>couldn’t hand over</u>. Some were bugs that only show up on the screen:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>fix the display error: when menu pop up, the gold and score texts should be below the menu layer</p>
+</div>
+<p>Others were about how the game feels:</p>
+<div class="prompt" data-tool="Claude Code">
+<p>for the spirits in the inventory or slot, use drag/hold/place/replace instead of the arrows</p>
+</div>
+<div class="prompt" data-tool="Claude Code">
+<p>in settings for visual effect, change it to a slider bar (similar to volume and particle effect) to change the effect size continuously</p>
+</div>
+<h2 id="whats-next">What’s next</h2>
+<p>The game isn’t finished yet. It still needs music, better art and more players to test it. But I have some answers to the questions I started with.</p>
+<p>Can I make a game without coding? Yes. How good is Claude Code at a Godot project? Very good.</p>
+<p>The big question is still open, but I’m hopeful. AI didn’t remove the need for skill; it <u>changed which skills came first</u>: knowing what I want, explaining it clearly, and noticing when something feels wrong.</p>
+<div class="pullquote">
+<p>The human is the helmsman, with the creative ideas. AI is the engine that makes them real.</p>
+</div>
+<p>If you have an idea waiting behind a tool you never learned, write the brief. Then play what comes back.</p>
+      </div>
+<!--post-body-end-->
+      <nav class="post-nav" id="post-nav" aria-label="More posts"></nav>
+      <section class="comments" id="comments" aria-label="Comments" hidden="">
+        <h2>Comments</h2>
+        <div class="giscus"></div>
+      </section>
+    </article>
+  </main>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<script src="diagrams.js" defer=""></script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+  <script src="../../js/main.js" defer=""></script>
+
+
+</body></html>

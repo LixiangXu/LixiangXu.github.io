@@ -1,0 +1,168 @@
+---
+title: "Making a Game Without Coding: How I Prompted Claude to Build a Match-3 Roguelike"
+date: 2026-12-21
+categories: [Game Dev, AI]
+tags: [games, vibe coding, Claude Code, Godot, GDScript, game design, match-3, roguelike, incremental, pixel art, prompts]
+description: "I had an idea for a game and little experience in Godot. Five days of prompts later, it runs in the browser. The rules I set, how the game is built, and the prompts I typed."
+image: images/cover.jpg
+toc: true
+toc-depth: 2
+css: diagrams.css
+include-after-body:
+  text: '<script src="diagrams.js" defer></script>'
+---
+
+::: {.lead}
+I wanted to make a match-3 roguelike game. I use Python every day, but I had little experience in Godot, the game engine. So I described the game to Claude Code and let it write the code. Three days later, the game was online.
+:::
+
+Play it in the browser: [English](https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/) or [中文 (三消肉鸽)](https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/CN/). The prompts below are the ones I typed, typos included; […] marks a cut.
+
+::: {layout-ncol=3}
+![A floor: match tiles, reach the target.](images/board.webp){fig-alt="A 12 by 12 board of coloured gems, with moves and score above it and skill buttons below it."}
+
+![The shop, between floors.](images/shop.webp){fig-alt="The shop: four upgrades and two Spirits for sale, three active Spirits and a den for spare ones."}
+
+![A boss that freezes and locks tiles.](images/boss.webp){fig-alt="The Frost Wyrm boss with a health bar. Some tiles are frozen and the blue ones are chained."}
+:::
+
+## Motivation
+
+I had three questions, from small to big.
+
+- **Can I make a whole game without coding?** Not a one-screen demo, but a game with menus, saves, sound, a tutorial and enough to keep players coming back. I would only [describe, play, and ask for changes]{.underline}.
+- **How good is Claude Code at a Godot project?** I had mostly used AI for Python, data analysis and web pages. A game engine adds scenes, animation and timing, and some bugs only show up while playing.
+- **Can AI help people get past the skill-learning barrier?** This is the big dream. Many ideas never start because the tool takes months to learn. With AI, [the idea becomes the starting point]{.underline}: a 3D-printable model without learning CAD first, or a web app without JavaScript.
+
+## What I wanted the game to be
+
+- **Match-3.** Swap tiles, match three or more, watch the chain reactions.
+- **Roguelike.** Every run is different and ends when I lose. There is a shop between floors and a boss every third floor.
+- **Incremental.** Something always carries over: permanent upgrades, and an AI that plays for me while I'm away.
+
+I named games I admire to explain what I meant: the Jokers in *Balatro*, the upgrade tree in *Path of Exile*, the scripted auto-play in *Stone Story RPG*.
+
+My first brief also asked for accounts, cloud saves and leaderboards. None of that was needed to find out whether the game was fun, so I cut it:
+
+::: {.prompt data-tool="Claude Code"}
+for the "Backend stack", let's keep the game running locally as well as player's savings (resources). Leave all the online and login features in the future. For now, build the game only for guest players.
+:::
+
+So there is [no server to run]{.underline}. GitHub Pages hosts the game, and each player's profile stays in their browser.
+
+| What I first asked for | What the game has now |
+|---|---|
+| Accounts and login | Guest players with a pixel-art avatar |
+| Cloud saves | One save file, with Export and Import |
+| Online leaderboards | A **Daily Omen**: one shared seed a day |
+| Equipment with better stats | **Divine Weapons** that counter boss abilities |
+
+## The rules I set
+
+### Design
+
+- **Mechanisms first, stats second.** An upgrade must change [what happens on the board]{.underline}. "Bombs throw sparks" is good; "+5% damage" is boring.
+- **Counters, not bigger numbers.** One weapon melts ice, another puts out fire.
+- **Unlock one thing at a time**, each with a short tutorial.
+- **Balance at the end.** I tuned the difficulty early. Then the board grew from 8×8 to 12×12, and that tuning was useless.
+
+### Look
+
+- **Pixel art, placeholders first**, so that art never holds up the gameplay.
+- **Art made by code.** Python scripts draw the bosses, icons and backgrounds. The player's avatar is built from 16×16 grids of letters, which the game colors and stacks.
+- **Visual effects belong to the player.** I asked for a slider, so anyone can turn them down or off.
+
+![Five heroes drawn by the game from the same small set of letter grids.](images/heroes.webp){fig-alt="Five pixel-art heroes: a wizard with a staff, a knight with a sword, a hooded archer, a crowned mage with an orb, and a green-skinned hero with blue hair."}
+
+### Project
+
+- **Plan before code.** I asked for a roadmap and a list of questions first.
+- **A test mode.** Every feature comes with a shortcut: `boss=wyrm` starts that boss fight, `auto=greedy` lets a bot play.
+- **Write it down.** A design document holds every decision, and [26 walkthroughs](https://github.com/LixiangXu/Match-3-Roguelike-Incremental-Game/tree/main/docs) explain each step with Python comparisons.
+- **A fixed file structure.** A new boss is [one small file]{.underline} in `content/`, not a change in ten places.
+
+```text
+core/       the rules: board, bosses, weapons, AI
+content/    9 bosses, 16 Spirits, 60 upgrades, 10 weapons
+scenes/     what appears on screen
+ui/         the shop, menus and panels
+autoload/   managers: run, progress, save, sound
+tests/      25 test scripts
+docs/       the design and the walkthroughs
+```
+
+## How the game is designed
+
+The three genres work together. Match-3 is what I do on every move, the roguelike makes each run different, and the incremental part gives me a reason to start the next one. Bosses, Spirits and the AI script sit where two genres overlap, and the upgrade tree connects all three.
+
+```{=html}
+{{< include _diagrams/_venn.html >}}
+```
+
+Behind the screens, a few managers pass things to each other. A run takes my build from the hub, ends, and sends its rewards back for the next one.
+
+```{=html}
+{{< include _diagrams/_flow.html >}}
+```
+
+[The rules don't know about the graphics]{.underline}. That is why a bot can play hundreds of test runs without drawing anything.
+
+## Examples of prompts
+
+**The opening brief** was long. Its best part asked Claude to plan and ask before building:
+
+::: {.prompt data-tool="Claude Code"}
+Act as an expert Game Designer, Senior Godot 4 (GDScript) Developer, and Online Game Systems Architect. […]
+
+Do not write the full game code yet. For this first response, please: […]
+
+- **Propose a Phased Development Roadmap** that gets the core Match-3 loop playable first […]
+- **Ask any clarifying questions** about scope, grid size, visual style, or my experience level with Godot before we start building Phase 1.
+:::
+
+**The brainstorm** gave a rule and a few examples, and Claude proposed the rest:
+
+::: {.prompt data-tool="Claude Code"}
+For design, all skills and permanent upgrades, mechanics fist, stats second […]
+
+players can buy "Mythical Beasts" (spirit companions) that provide rule-bending mechanics, such as:
+
+- Combos triggering chain lightning
+- Special matches spawning bombs […]
+:::
+
+**The open question** was for problems I couldn't solve myself:
+
+::: {.prompt data-tool="Claude Code"}
+[…] How should we design Boss mechanics and requirements to force meaningful strategy shifts? […]
+:::
+
+**Notes from playing** were the most common, and the part I [couldn't hand over]{.underline}. Some were bugs that only show up on the screen:
+
+::: {.prompt data-tool="Claude Code"}
+fix the display error: when menu pop up, the gold and score texts should be below the menu layer
+:::
+
+Others were about how the game feels:
+
+::: {.prompt data-tool="Claude Code"}
+for the spirits in the inventory or slot, use drag/hold/place/replace instead of the arrows
+:::
+
+::: {.prompt data-tool="Claude Code"}
+in settings for visual effect, change it to a slider bar (similar to volume and particle effect) to change the effect size continuously
+:::
+
+## What's next
+
+The game isn't finished yet. It still needs music, better art and more players to test it. But I have some answers to the questions I started with.
+
+Can I make a game without coding? Yes. How good is Claude Code at a Godot project? Very good.
+
+The big question is still open, but I'm hopeful. AI didn't remove the need for skill; it [changed which skills came first]{.underline}: knowing what I want, explaining it clearly, and noticing when something feels wrong.
+
+::: {.pullquote}
+The human is the helmsman, with the creative ideas. AI is the engine that makes them real.
+:::
+
+If you have an idea waiting behind a tool you never learned, write the brief. Then play what comes back.

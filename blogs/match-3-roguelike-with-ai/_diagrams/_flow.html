@@ -1,0 +1,52 @@
+<div class="gs" aria-label="How the game is put together">
+<div class="gs-map"><svg viewBox="0 0 500 624" role="group" aria-label="Flowchart of the game’s structure">
+<defs><marker id="gs-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z"/></marker></defs>
+<rect class="gb s" x="4" y="4" width="492" height="78" rx="14"/><text class="gbt s" x="18" y="24">Save<tspan class="gbs" dx="8">SaveManager</tspan></text>
+<g class="gs-node s" role="button" tabindex="0" aria-pressed="false" aria-label="Save file" data-shot="images/menu-save.webp" data-title="Save file" data-text="One file in the browser, with export and import." data-code="autoload/save_manager.gd"><rect x="20" y="32" width="146" height="38" rx="10"/><text x="93.0" y="51.0">Save file</text></g>
+<text class="gn" x="184" y="46">one JSON file per player,</text><text class="gn" x="184" y="63">kept in the browser, no server</text>
+<path class="ga" d="M93 86V120" marker-end="url(#gs-ah)" marker-start="url(#gs-ah)"/>
+<text class="gl" x="104" y="107" text-anchor="start">the whole profile</text>
+<rect class="gb h" x="4" y="124" width="492" height="190" rx="14"/><text class="gbt h" x="18" y="144">Between runs<tspan class="gbs" dx="8">MetaProgression</tspan></text>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Player profile" data-shot="images/avatar.webp" data-title="Player profile" data-text="A new player makes a hero first: a name, an outfit, colors." data-code="core/meta/avatar.gd"><rect x="20" y="154" width="146" height="40" rx="10"/><text x="93.0" y="174.0">Player profile</text></g>
+<g class="gs-node h on" role="button" tabindex="0" aria-pressed="true" aria-label="Hub" data-shot="images/hub.webp" data-title="Hub" data-text="The front page between runs." data-code="scenes/hub/"><rect x="177" y="154" width="146" height="40" rx="10"/><text x="250.0" y="174.0">Hub</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Daily Omen" data-shot="images/daily-omen.webp" data-title="Daily Omen" data-text="One seed a day, the same for every player." data-code="core/meta/daily_omen.gd"><rect x="334" y="154" width="146" height="40" rx="10"/><text x="407.0" y="174.0">Daily Omen</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Upgrade tree" data-shot="images/tree.webp" data-title="Upgrade tree" data-text="Permanent upgrades. Six colored branches change the rules of the board." data-code="content/meta/upgrades/"><rect x="20" y="205" width="146" height="40" rx="10"/><text x="93.0" y="225.0">Upgrade tree</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Constellations" data-shot="images/constellations.webp" data-title="Constellations" data-text="Upgrades in one color plant that color’s pattern on new boards." data-code="core/board/board_patterns.gd"><rect x="177" y="205" width="146" height="40" rx="10"/><text x="250.0" y="225.0">Constellations</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Records &amp; achievements" data-shot="images/records.webp" data-title="Records &amp; achievements" data-text="Lifetime goals that unlock upgrades and Spirits." data-code="core/meta/achievements.gd"><rect x="334" y="205" width="146" height="40" rx="10"/><text x="407.0" y="225.0">Achievements</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Forge" data-shot="images/forge.webp" data-title="Forge" data-text="Weapons that counter specific boss abilities." data-code="core/weapons/"><rect x="20" y="256" width="146" height="40" rx="10"/><text x="93.0" y="276.0">Forge</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="Spirit puzzles" data-shot="images/spirit-puzzles.webp" data-title="Spirit puzzles" data-text="Collected pieces complete a picture, and its Spirit evolves." data-code="scenes/hub/puzzle_panel.gd"><rect x="177" y="256" width="146" height="40" rx="10"/><text x="250.0" y="276.0">Spirit puzzles</text></g>
+<g class="gs-node h" role="button" tabindex="0" aria-pressed="false" aria-label="AI script" data-shot="images/ai-script.webp" data-title="AI script" data-text="IF … THEN rules that let the game play itself." data-code="core/ai/"><rect x="334" y="256" width="146" height="40" rx="10"/><text x="407.0" y="276.0">AI script</text></g>
+<path class="ga" d="M40 318V372" marker-end="url(#gs-ah)"/>
+<text class="gl" x="50" y="340" text-anchor="start">my build:</text>
+<text class="gl" x="50" y="356" text-anchor="start">upgrades, weapons</text>
+<path class="ga" d="M206 372V318" marker-end="url(#gs-ah)"/>
+<text class="gl" x="216" y="340" text-anchor="start">Skill Points,</text>
+<text class="gl" x="216" y="356" text-anchor="start">materials</text>
+<path class="ga" d="M352 318V372" marker-end="url(#gs-ah)"/>
+<text class="gl" x="361" y="349" text-anchor="start">AI script</text>
+<path class="ga" d="M436 372V318" marker-end="url(#gs-ah)"/>
+<text class="gl" x="445" y="340" text-anchor="start">loot,</text>
+<text class="gl" x="445" y="356" text-anchor="start">pieces</text>
+<rect class="gb r" x="4" y="376" width="318" height="196" rx="14"/><text class="gbt r" x="18" y="396">A run<tspan class="gbs" dx="8">RunManager</tspan></text>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Floor" data-shot="images/board.webp" data-title="Floor" data-text="A match-3 board with a goal and a move limit." data-code="core/board/ · scenes/board/"><rect x="20" y="410" width="118" height="44" rx="10"/><text x="79.0" y="432.0">Floor</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Shop" data-shot="images/shop.webp" data-title="Shop" data-text="Gold buys skills, upgrades and Spirits for this run only." data-code="ui/shop/ · content/spirits/"><rect x="188" y="410" width="118" height="44" rx="10"/><text x="247.0" y="432.0">Shop</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Boss" data-shot="images/boss.webp" data-title="Boss" data-text="Every third floor. Bosses freeze, lock or burn the board." data-code="core/boss/ · content/bosses/"><rect x="20" y="510" width="118" height="44" rx="10"/><text x="79.0" y="532.0">Boss</text></g>
+<g class="gs-node r" role="button" tabindex="0" aria-pressed="false" aria-label="Run over" data-shot="images/run-over.webp" data-title="Run over" data-text="The run is lost, but its rewards go back to the hub." data-code="ui/result_panel/"><rect x="188" y="510" width="118" height="44" rx="10"/><text x="247.0" y="532.0">Run over</text></g>
+<path class="ga" d="M140 423H185" marker-end="url(#gs-ah)"/>
+<path class="ga" d="M186 441H141" marker-end="url(#gs-ah)"/>
+<path class="ga" d="M79 456V507" marker-end="url(#gs-ah)" marker-start="url(#gs-ah)"/>
+<text class="gl" x="90" y="486" text-anchor="start">every 3rd floor</text>
+<path class="ga" d="M140 532H185" marker-end="url(#gs-ah)"/>
+<text class="gl" x="163" y="524" text-anchor="middle">lost</text>
+<rect class="gb x" x="334" y="376" width="162" height="196" rx="14"/><text class="gbt x" x="348" y="396">While away<tspan class="gbs" dx="8"></tspan></text>
+<text class="gbs" x="348" y="414">ExpeditionManager</text>
+<g class="gs-node x" role="button" tabindex="0" aria-pressed="false" aria-label="Expeditions" data-shot="images/expeditions.webp" data-title="Expeditions" data-text="Six regions the AI farms in the background." data-code="autoload/expedition_manager.gd"><rect x="348" y="428" width="134" height="44" rx="10"/><text x="415.0" y="450.0">Expeditions</text></g>
+<g class="gs-node x" role="button" tabindex="0" aria-pressed="false" aria-label="Watch a trip" data-shot="images/watch.webp" data-title="Watch a trip" data-text="The AI script playing on the real board." data-code="scenes/main/auto_player.gd"><rect x="348" y="510" width="134" height="44" rx="10"/><text x="415.0" y="532.0">Watch a trip</text></g>
+<path class="ga" d="M415 474V507" marker-end="url(#gs-ah)"/>
+<rect class="gbus" x="4" y="586" width="492" height="32" rx="10"/><text class="gn" x="250" y="607" text-anchor="middle"><tspan class="gbb">EventBus</tspan> · gameplay sends signals; screens, sound and effects listen</text>
+</svg></div>
+<div class="gs-panel" aria-live="polite">
+<a class="gs-shot" href="images/hub.webp" target="_blank" rel="noopener"><img src="images/hub.webp" width="720" height="1280" alt="Game page: Hub"></a>
+<div class="gs-info"><strong class="gs-title">Hub</strong><span class="gs-text">The front page between runs.</span><code class="gs-code">scenes/hub/</code></div>
+</div>
+</div>

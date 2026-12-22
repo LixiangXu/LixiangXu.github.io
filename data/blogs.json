@@ -1,5 +1,28 @@
 [
   {
+    "category": "Game Dev",
+    "date": "2026-12-21",
+    "image": "https://lixiangxu.github.io/blogs/match-3-roguelike-with-ai/images/cover.jpg",
+    "readTime": 5,
+    "slug": "match-3-roguelike-with-ai",
+    "summary": "I had an idea for a game and little experience in Godot. Five days of prompts later, it runs in the browser. The rules I set, how the game is built, and the prompts I typed.",
+    "tags": [
+      "AI",
+      "games",
+      "vibe coding",
+      "Claude Code",
+      "Godot",
+      "GDScript",
+      "game design",
+      "match-3",
+      "roguelike",
+      "incremental",
+      "pixel art",
+      "prompts"
+    ],
+    "title": "Making a Game Without Coding: How I Prompted Claude to Build a Match-3 Roguelike"
+  },
+  {
     "category": "Teaching",
     "date": "2026-12-19",
     "image": "https://lixiangxu.github.io/blogs/teaching-in-ai-age/images/slide-todays-map.jpg",

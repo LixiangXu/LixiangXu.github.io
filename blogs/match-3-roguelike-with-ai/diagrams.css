@@ -1,0 +1,28 @@
+/* The two interactive diagrams: a map of the game, and the game page of the selected part next to it. */
+.prose .gs { display: grid; grid-template-columns: minmax(0, 1fr) 214px; gap: 22px; align-items: start; margin: 1.8em 0 .8em; }
+.gs-map svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); overflow: visible; }
+.gs-node { cursor: pointer; outline: none; --c: var(--accent); --cs: var(--accent-soft); }
+.gs-node rect { fill: var(--surface); stroke: var(--c); stroke-width: 1.4; transition: fill .15s, stroke-width .15s; }
+.gs-node text { font-size: 14px; font-weight: 600; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.gs-node:hover rect, .gs-node:focus-visible rect { stroke-width: 2.6; }
+.gs-node.on rect { fill: var(--c); stroke-width: 2.6; }
+.gs-node.on text { fill: var(--bg); }
+.gs-node.m, .gs-node.h { --c: var(--teal); } .gs-node.r { --c: var(--terra); } .gs-node.i, .gs-node.x { --c: var(--violet); }
+.gs-node.s, .gs-node.mr, .gs-node.mi, .gs-node.ri { --c: var(--muted); } .gs-node.c { --c: var(--accent); }
+.vc { stroke-width: 1.4; } .vc.m { fill: var(--teal-soft); stroke: var(--teal); } .vc.r { fill: var(--terra-soft); stroke: var(--terra); } .vc.i { fill: var(--violet-soft); stroke: var(--violet); }
+.vt { font-family: var(--font-serif); font-size: 21px; font-weight: 600; text-anchor: middle; } .vt.m { fill: var(--teal); } .vt.r { fill: var(--terra); } .vt.i { fill: var(--violet); }
+.gb { stroke-width: 1.2; } .gb.h { fill: var(--teal-soft); stroke: var(--teal); } .gb.r { fill: var(--terra-soft); stroke: var(--terra); } .gb.x { fill: var(--violet-soft); stroke: var(--violet); } .gb.s { fill: var(--surface-2); stroke: var(--line-strong); }
+.gbt { font-size: 14px; font-weight: 700; fill: var(--ink); } .gbt.h { fill: var(--teal); } .gbt.r { fill: var(--terra); } .gbt.x { fill: var(--violet); }
+.gbs, .gbb { font-family: var(--font-mono); font-size: 12px; font-weight: 400; fill: var(--ink-2); } .gbb { font-weight: 600; fill: var(--ink); }
+.gn, .gl { font-size: 12.5px; fill: var(--ink-2); } .gbus { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 4; }
+.ga { fill: none; stroke: var(--ink-2); stroke-width: 1.5; } #gs-ah path { fill: var(--ink-2); }
+.gs-panel { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+.gs-shot { display: block; background: #18141f; }
+.prose .gs-shot img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+.gs-info { padding: 10px 13px 12px; font-size: .82rem; line-height: 1.5; color: var(--ink-2); min-height: 9em; }
+.gs-title { display: block; color: var(--ink); font-size: .92rem; } .gs-text { display: block; margin: 2px 0 8px; }
+.prose .gs-code { font-size: .7rem; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .prose .gs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .gs-panel { display: grid; grid-template-columns: 42% 1fr; }
+}
