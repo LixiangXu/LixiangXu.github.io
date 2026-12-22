@@ -960,7 +960,7 @@
       chipGroup($("#cat-filter"), cats, (v) => { state.cat = v; draw(); }, { counts });
       $("#search").addEventListener("input", debounce((e) => { state.q = norm(e.target.value.trim()); draw(); }));
 
-      const card = (p, i, featured) => p.draft
+      const card = (p, i) => p.draft
         ? `
         <div class="card post-card draft-card filter-item" style="animation-delay:${Math.min(i, 8) * 45}ms">
           <div class="post-meta">${badge(p.category)}<span class="badge plain draft-badge">Coming soon</span></div>
@@ -968,7 +968,7 @@
           <p>Still being written.</p>
         </div>`
         : `
-        <a class="card hoverable post-card filter-item${featured ? " featured" : ""}" href="${postHref(p.slug)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
+        <a class="card hoverable post-card filter-item" href="${postHref(p.slug)}" style="animation-delay:${Math.min(i, 8) * 45}ms">
           <div class="post-meta">${badge(p.category)}<span>${fmtDate(p.date, true)}</span>${p.readTime ? `<span class="dot"></span><span>${esc(fmtReadTime(p.readTime))}</span>` : ""}</div>
           <h3>${esc(p.title)}</h3>
           <p>${inlineMd(p.summary)}</p>
@@ -980,10 +980,9 @@
           (!state.cat || p.category === state.cat) &&
           (!state.q || norm([p.title, p.summary, p.category, ...(p.tags || [])].join(" ")).includes(state.q)));
         $("#result-count").textContent = countLabel(list.length, posts.length, "post");
-        const featuredSlug = !state.cat && !state.q ? list.find((p) => !p.draft)?.slug : null;
         // Published posts first, drafts (placeholders) after them.
         const ordered = [...list.filter((p) => !p.draft), ...list.filter((p) => p.draft)];
-        grid.innerHTML = ordered.length ? ordered.map((p, i) => card(p, i, p.slug === featuredSlug)).join("") : emptyState("posts");
+        grid.innerHTML = ordered.length ? ordered.map((p, i) => card(p, i)).join("") : emptyState("posts");
       };
       draw();
     } catch (err) { showError(grid, err); }

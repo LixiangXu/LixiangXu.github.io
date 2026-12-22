@@ -682,8 +682,6 @@ button { font: inherit; color: inherit; }
 .read-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .88rem; color: var(--accent-ink); }
 .read-link svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
 .post-card:hover .read-link svg { transform: translateX(4px); }
-.post-card.featured { grid-column: 1 / -1; padding: 36px; background: linear-gradient(135deg, var(--surface), var(--surface-2)); }
-.post-card.featured h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .draft-card { border-style: dashed; background: transparent; box-shadow: none; }
 .draft-card h3 { color: var(--muted); }
 .draft-card p { font-style: italic; }
