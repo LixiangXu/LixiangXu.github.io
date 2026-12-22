@@ -24,6 +24,7 @@
     { href: "courses.html", label: "Teaching", page: "courses" },
     { href: "blogs.html", label: "Blog", page: "blogs" },
     { href: "cv.html", label: "CV", page: "cv" },
+    { href: "playground.html", label: "Playground", page: "playground" },
   ];
 
   /* ------------------------------------------------------------------
@@ -43,6 +44,7 @@
     code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
     external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     demo: '<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/>',
+    play: '<path d="M7 4.5v15l12-7.5Z" fill="currentColor"/>',
     slides: '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
     lab: '<path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9.5V3"/><path d="M7 15h10"/>',
     data: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
@@ -988,6 +990,51 @@
   }
 
   /* ==================================================================
+     PAGE: Playground (games, tools, art and other side projects)
+     One entry per card in data/playground.json, shown in the order of the file:
+       title, category, date (for reference, not shown), cover (16:9 image), summary, tags,
+       href: a page on this site ("playground/<name>/") or a full URL (opens in a new tab).
+     The category chips come from the entries; "draft": true hides an entry.
+     ================================================================== */
+  const PLAY_ICONS = { games: "play", recordings: "play" }; // icon shown over the cover; others get an arrow
+
+  async function renderPlayground() {
+    const grid = $("#playground-grid");
+    try {
+      const items = await loadJSON("data/playground.json");
+      const state = { q: "", cat: "" };
+      const cats = unique(items.map((p) => p.category));
+      const counts = { __all: items.length };
+      cats.forEach((c) => (counts[c] = items.filter((p) => p.category === c).length));
+      chipGroup($("#category-filter"), cats, (v) => { state.cat = v; draw(); }, { counts });
+      $("#search").addEventListener("input", debounce((e) => { state.q = norm(e.target.value.trim()); draw(); }));
+
+      const card = (p, i) => `
+        <a class="card hoverable project-card play-card filter-item" href="${esc(at(p.href))}"${/^https?:/.test(p.href) ? ' target="_blank" rel="noopener"' : ""} style="animation-delay:${Math.min(i, 8) * 45}ms">
+          <div class="project-thumb">
+            ${p.cover ? `<img src="${esc(at(p.cover))}" alt="" loading="lazy">` : ""}
+            ${badge(p.category)}
+            <span class="play-open" aria-hidden="true">${icon(PLAY_ICONS[norm(p.category)] || "arrowRight")}</span>
+          </div>
+          <div class="card-body">
+            <h3>${esc(p.title)}</h3>
+            <p>${inlineMd(p.summary)}</p>
+            <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+          </div>
+        </a>`;
+
+      const draw = () => {
+        const list = items.filter((p) =>
+          (!state.cat || p.category === state.cat) &&
+          (!state.q || norm([p.title, p.summary, p.category, ...(p.tags || [])].join(" ")).includes(state.q)));
+        $("#result-count").textContent = countLabel(list.length, items.length, "project");
+        grid.innerHTML = list.length ? list.map(card).join("") : emptyState("projects");
+      };
+      draw();
+    } catch (err) { showError(grid, err); }
+  }
+
+  /* ==================================================================
      PAGE: Blog post (blogs/<slug>/index.html, rendered by Quarto)
      The article itself is static HTML; this adds the meta line,
      previous/next links, comments and the reading-progress bar.
@@ -1208,6 +1255,7 @@
     publications: renderPublications,
     blogs: renderBlogs,
     post: renderPost,
+    playground: renderPlayground,
     cv: renderCV,
   };
 

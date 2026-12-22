@@ -175,7 +175,7 @@ button { font: inherit; color: inherit; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .menu-toggle { display: grid; }
   .nav-links {
     position: fixed; top: var(--header-h); left: 0; right: 0;
@@ -508,6 +508,27 @@ button { font: inherit; color: inherit; }
 .project-card h3 { margin: 0; }
 .project-card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
 .card-footer { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* Playground cards: the project card as one link, with an icon over the cover on hover */
+.play-card, .play-card:hover { color: inherit; }
+.play-card:focus-visible { border-radius: var(--radius); }
+.play-card h3 { transition: color .2s; }
+.play-card .project-thumb::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(to top, rgba(12, 16, 32, .6), rgba(12, 16, 32, .1));
+  transition: opacity .35s var(--ease);
+}
+.play-card .badge { z-index: 1; }
+.play-open {
+  position: absolute; z-index: 1; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--bg); background: var(--accent); box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(8px) scale(.85);
+  transition: opacity .3s var(--ease), transform .35s var(--ease);
+}
+.play-open svg { width: 20px; height: 20px; }
+.play-card:is(:hover, :focus-visible) h3 { color: var(--accent-ink); }
+.play-card:is(:hover, :focus-visible) .project-thumb::after { opacity: 1; }
+.play-card:is(:hover, :focus-visible) .play-open { opacity: 1; transform: none; }
 
 /* ---------- 12. Course cards (teaching hub) ---------- */
 .course-card { overflow: hidden; }
