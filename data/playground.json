@@ -16,5 +16,14 @@
     "summary": "A match-3 puzzle game crossed with a roguelike. Beat each floor's score target and its bosses, buy weapons and spirits, and carry upgrades from run to run. Playable in the browser, in English and Chinese.",
     "tags": ["Godot", "Match-3", "Roguelike", "Incremental", "Pixel art", "Claude Code"],
     "href": "https://lixiangxu.github.io/Match-3-Roguelike-Incremental-Game/"
+  },
+  {
+    "title": "Long Way to Water",
+    "category": "Games",
+    "date": "2026-12-23",
+    "cover": "assets/playground/long-way-to-water.webp",
+    "summary": "A cozy fishing road trip across the US. Ride a self-driving RV between 20 real lakes, rivers and coasts, catch 53 real species, and camp and cook along the way as the weather and seasons change. Playable in the browser.",
+    "tags": ["Godot", "Fishing", "Road trip", "Cozy", "Low-poly 3D", "Claude Code"],
+    "href": "https://lixiangxu.github.io/Long-Way-to-Water-Game/"
   }
 ]
